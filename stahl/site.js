@@ -2,7 +2,7 @@
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  let seen = false; try { seen = sessionStorage.getItem('stahl-intro') === '1'; } catch (e) {}
+  let seen = false; try { seen = (document.referrer.indexOf(location.origin)===0) === '1'; } catch (e) {}
   if (seen || rm) document.documentElement.classList.add('no-intro');
 
   /* Vorher/Nachher */
@@ -56,7 +56,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro')) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('stahl-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .to('.i-stripes i', { scaleX: 1, duration: .8, ease: 'power3.inOut', stagger: .1 })
       .to('.i-txt', { opacity: 1, duration: .01 }, '-=.2')
       .from('.i-txt span, .i-txt b', { y: 40, opacity: 0, duration: .8, ease: 'expo.out', stagger: .1 }, '<')

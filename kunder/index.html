@@ -10,7 +10,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="img/h-blutorange-vanille.webp" as="image">
 <link rel="stylesheet" href="site.css">
-<script>try{if(sessionStorage.getItem('kd-intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{if((document.referrer.indexOf(location.origin)===0))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>

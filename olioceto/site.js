@@ -102,7 +102,7 @@
   if (rm || document.documentElement.classList.contains('no-intro')) { intro && intro.remove(); if (!rm) heroIn(); }
   else {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('oc-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .from('#intro img', { y: 24, scale: .8, opacity: 0, duration: 1.3, ease: 'expo.out' })
       .from('#intro p', { y: 20, opacity: 0, duration: .9, ease: 'expo.out' }, .5)
       .to('#intro', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, 1.7)

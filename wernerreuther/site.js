@@ -67,7 +67,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro') && !rm) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('wr-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .from('.i-word > *', { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .1 })
       .to('.i-word', { opacity: 0, duration: .4, delay: .5 })
       .to('.i-c.l', { xPercent: -100, duration: 1.2, ease: 'expo.inOut' }, '-=.1')

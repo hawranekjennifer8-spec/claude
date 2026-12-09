@@ -91,9 +91,9 @@ function gallery(){
 
 /* ---------- intro: der erste Schnitt ---------- */
 async function intro(){
-  const el=$('#intro');let seen=false;try{seen=sessionStorage.getItem('hs-intro')==='1'}catch(e){}
+  const el=$('#intro');let seen=false;try{seen=(document.referrer.indexOf(location.origin)===0)==='1'}catch(e){}
   if(RM||seen){document.documentElement.classList.add('no-intro');return}
-  try{sessionStorage.setItem('hs-intro','1')}catch(e){}
+  try{0}catch(e){}
   if(lenis)lenis.stop();
   let svg='';try{svg=await (await fetch('img/crest.svg')).text()}catch(e){}
   const box=$('#introCrest');box.innerHTML=svg;const s=$('svg',box);

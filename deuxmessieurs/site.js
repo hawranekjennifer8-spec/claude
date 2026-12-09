@@ -115,7 +115,7 @@
   else {
     gsap.set(['.cur.l', '.cur.r'], { xPercent: 0, scaleX: 1 });
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('dm-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .from('#intro img', { y: 20, scale: .8, opacity: 0, duration: 1.1, ease: 'expo.out' })
       .from('#intro p', { y: 20, opacity: 0, duration: .9, ease: 'expo.out' }, .4)
       .to('#intro', { opacity: 0, duration: .6, ease: 'power2.inOut' }, 1.5)

@@ -156,7 +156,7 @@
   if (skipIntro) { intro && intro.remove(); if (!rm) heroIn(); }
   else {
     lenis && lenis.stop();
-    const tl = gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('kd-intro', '1'); } catch (e) {} } });
+    const tl = gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } });
     tl.from('#intro img', { scale: .82, opacity: 0, duration: 1, ease: 'expo.out' })
       .from('#intro .ribbon', { scaleX: 0, duration: .9, ease: 'expo.inOut' }, .3)
       .to('#intro img', { y: -30, opacity: 0, duration: .6, ease: 'power2.in' }, 1.5)

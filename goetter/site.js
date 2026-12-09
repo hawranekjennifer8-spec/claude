@@ -17,9 +17,9 @@ const heroIn = () => {
   gsap.from('.tones', {x:20, opacity:0, duration:1, delay:.6});
   gsap.from('.facts li', {y:24, opacity:0, stagger:.07, duration:.8, delay:.5});
 };
-if (sessionStorage.getItem('gt-intro') || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
+if ((document.referrer.indexOf(location.origin)===0) || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
 else {
-  sessionStorage.setItem('gt-intro', '1'); lenis && lenis.stop();
+  0; lenis && lenis.stop();
   gsap.timeline({onComplete(){ $('#intro').remove(); lenis && lenis.start(); }})
     .to('.i-mist', {x:'160vw', duration:1.5, ease:'power2.inOut'})
     .to('.i-logo', {clipPath:'inset(0 0% 0 0)', duration:1.25, ease:'power2.inOut'}, .15)

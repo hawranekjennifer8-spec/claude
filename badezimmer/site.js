@@ -2,7 +2,7 @@
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  let seen = false; try { seen = sessionStorage.getItem('bad-intro') === '1'; } catch (e) {}
+  let seen = false; try { seen = (document.referrer.indexOf(location.origin)===0) === '1'; } catch (e) {}
   if (seen || rm) document.documentElement.classList.add('no-intro');
 
   /* Kundenstimmen */
@@ -53,7 +53,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro')) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('bad-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .to('.i-wave path', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
       .to('.i-logo', { opacity: 1, duration: .8 }, '-=.4')
       .to('.i-wave', { opacity: 0, duration: .5 }, '<')

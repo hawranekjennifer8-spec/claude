@@ -2,7 +2,7 @@
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  let seen = false; try { seen = sessionStorage.getItem('maus-intro') === '1'; } catch (e) {}
+  let seen = false; try { seen = (document.referrer.indexOf(location.origin)===0) === '1'; } catch (e) {}
   if (seen || rm) document.documentElement.classList.add('no-intro');
 
   /* Anfrage-Formular (funktioniert auch ohne Animation) */
@@ -56,7 +56,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro')) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('maus-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .to('.i-frame rect, .i-frame path', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .15 })
       .to('.i-sash.l', { rotateY: -70, duration: .9, ease: 'power3.inOut' }, '-=.2')
       .to('.i-sash.r', { rotateY: 70, duration: .9, ease: 'power3.inOut' }, '<')

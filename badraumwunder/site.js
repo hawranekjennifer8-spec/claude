@@ -17,9 +17,9 @@ const heroIn = () => {
   gsap.from('.tag', {y:20, opacity:0, duration:.8, delay:1.4});
   gsap.from('.facts li', {y:30, opacity:0, stagger:.08, duration:.9, delay:.6, ease:'power3.out'});
 };
-if (sessionStorage.getItem('brw-intro') || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
+if ((document.referrer.indexOf(location.origin)===0) || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
 else {
-  sessionStorage.setItem('brw-intro', '1'); lenis && lenis.stop();
+  0; lenis && lenis.stop();
   const r = $('.i-rect'), d = $('.i-dim'), Lr = r.getTotalLength(), Ld = d.getTotalLength(), n = {v:3};
   gsap.set(r, {strokeDasharray:Lr, strokeDashoffset:Lr}); gsap.set(d, {strokeDasharray:Ld, strokeDashoffset:Ld});
   gsap.timeline({onComplete(){ $('#intro').remove(); lenis && lenis.start(); }})

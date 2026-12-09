@@ -18,11 +18,11 @@ if (!RM) { lenis = new Lenis({lerp:.09}); lenis.on('scroll', ScrollTrigger.updat
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, {offset: a.getAttribute('href') === '#top' ? 0 : -70, duration:1.4}) : t.scrollIntoView(); }));
 
 /* intro: Logo wächst ins Bild, Fläche hebt sich */
-const seen = sessionStorage.getItem('ww-intro');
+const seen = (document.referrer.indexOf(location.origin)===0);
 const heroIn = () => gsap.from('.door-txt .h1 span, .door-txt .label', {y:60, opacity:0, duration:1.2, stagger:.12, ease:'power3.out'});
 if (seen || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
 else {
-  sessionStorage.setItem('ww-intro', '1'); lenis && lenis.stop();
+  0; lenis && lenis.stop();
   gsap.timeline({onComplete(){ $('#intro').remove(); lenis && lenis.start(); }})
     .to('.intro-logo', {clipPath:'inset(0% 0 0 0)', duration:1.5, ease:'power2.inOut'})
     .to('#intro p', {opacity:1, duration:.6}, '-=.3')

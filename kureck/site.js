@@ -49,7 +49,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro') && !rm) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('ku-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .from('#intro img', { opacity: 0, y: 20, duration: .9, ease: 'expo.out' })
       .to('#intro img', { opacity: 0, duration: .4, delay: .4 })
       .to('#intro', { clipPath: 'circle(0% at 50% 50%)', duration: 1.1, ease: 'expo.inOut' })

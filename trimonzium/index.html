@@ -10,7 +10,7 @@
 <link rel="icon" href="img/helm.webp">
 <link rel="preload" href="img/feinkost.webp" as="image">
 <link rel="stylesheet" href="site.css">
-<script>try{if(sessionStorage.getItem('tz-intro'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{if((document.referrer.indexOf(location.origin)===0))document.documentElement.classList.add('no-intro')}catch(e){}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>

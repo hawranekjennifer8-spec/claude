@@ -42,9 +42,9 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a
 
 /* Intro: Logo zeichnet sich in Gold, Iris öffnet die Seite */
 const heroIn = () => gsap.from('.hero-txt > *, .hero-art', {y:50, opacity:0, duration:1.3, stagger:.1, ease:'power3.out'});
-if (sessionStorage.getItem('bb-intro') || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
+if ((document.referrer.indexOf(location.origin)===0) || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
 else {
-  sessionStorage.setItem('bb-intro', '1'); lenis && lenis.stop();
+  0; lenis && lenis.stop();
   fetch('img/mark.svg').then(r => r.text()).then(svg => {
     const d = (svg.match(/ d="([^"]+)"/) || [])[1] || '';
     const mark = $('#introMark');

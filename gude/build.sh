@@ -1,5 +1,5 @@
 #!/bin/sh
 set -e
-curl -sSL "https://d2ol7oe51mr4n9.cloudfront.net/user_3DwQyx0Gmhz59plV9eJMlvUOn5h/04450a21-7004-4e3d-9b80-e71ccc18cee7.zip" -o /tmp/site.zip
+curl -sSL "https://d2ol7oe51mr4n9.cloudfront.net/user_3DwQyx0Gmhz59plV9eJMlvUOn5h/9e4e4cd6-a938-480b-b5a7-0a4067f21d33.zip" -o /tmp/site.zip
 unzip -o -q /tmp/site.zip
 ls | wc -l

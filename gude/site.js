@@ -68,7 +68,7 @@
   const intro = $('#intro');
   if (intro && !document.documentElement.classList.contains('no-intro') && !rm) {
     lenis && lenis.stop();
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { sessionStorage.setItem('gude-intro', '1'); } catch (e) {} } })
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis && lenis.start(); try { 0; } catch (e) {} } })
       .from('#intro img', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' })
       .from('#intro img', { scale: .9, duration: 1.8, ease: 'expo.out' }, 0)
       .to('#intro img', { opacity: 0, y: -20, duration: .6, ease: 'power2.in', delay: .2 })

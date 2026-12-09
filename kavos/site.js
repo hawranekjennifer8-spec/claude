@@ -70,9 +70,9 @@ function hero(){
 
 /* intro */
 async function intro(){
-  let seen=false;try{seen=sessionStorage.getItem('kv-intro')==='1'}catch(e){}
+  let seen=false;try{seen=(document.referrer.indexOf(location.origin)===0)==='1'}catch(e){}
   if(RM||seen){document.documentElement.classList.add('no-intro');hero();return}
-  try{sessionStorage.setItem('kv-intro','1')}catch(e){}
+  try{0}catch(e){}
   lenis&&lenis.stop();
   let svg='';try{svg=await(await fetch('img/logo.svg')).text()}catch(e){}
   const box=$('#introLogo');box.innerHTML=svg;const s=$('svg',box);const el=$('#intro');

@@ -12,9 +12,9 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a
 
 /* Intro: Laserlinie, Wappen mit Glanzlicht, Bild teilt sich */
 const heroIn = () => gsap.from('.hero-in > *', {y:50, opacity:0, duration:1.3, stagger:.12, ease:'power3.out'});
-if (sessionStorage.getItem('ll-intro') || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
+if ((document.referrer.indexOf(location.origin)===0) || RM) { document.documentElement.classList.add('no-intro'); heroIn(); }
 else {
-  sessionStorage.setItem('ll-intro', '1'); lenis && lenis.stop();
+  0; lenis && lenis.stop();
   gsap.timeline({onComplete(){ $('#intro').remove(); lenis && lenis.start(); }})
     .to('.i-line', {scaleX:1, duration:.9, ease:'power3.inOut'})
     .to('.i-logo', {opacity:1, duration:.8}, '-=.2')
