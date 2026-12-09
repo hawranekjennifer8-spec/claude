@@ -6,28 +6,24 @@
 
   /* Daten: Namen und Beschreibungen wörtlich von kunder-confiserie.de */
   const HERO = [
-    ['pralilie', 'Pralilie', 'Eine echte Wiesbadenerin: Die mit der Lilie aus dem Stadtwappen verzierte Praline versteckt unter ihrem zartbitteren Schokoladenmantel ein delikates Riesling-Feigenmus.', '60 % Kakaoanteil'],
-    ['barock', 'Barock', 'Prachtvoll gestaltete Praline mit einer feinen Zartbitter-Ganache, abgerundet durch einen vollmundigen Spätburgunder Weinbrand und roten Pfefferbeeren.', '60 % Kakaoanteil'],
-    ['picasso', 'Picasso', 'Eine exotische Komposition aus Orange, Ananas und einem Hauch Chili, im Zaum gehalten von einer kräftigen Zartbittercanache und einem Aufleger aus Schokolade.', '60 % Kakaoanteil'],
+    ['blutorange-vanille', 'Blutorange Vanille', 'Gegensätze ziehen sich an: Gelierter, fruchtig-saurer Blutorangensaft auf einem zarten Vanilletrüffel-Taler in Zartbitterschokolade.', '60 % Kakaoanteil'],
     ['madame-pompadour', 'Toffee Trüffel', 'Eine Toffee-Sahne-Vollmilch-Trüffelfüllung in Zartbitterschokolade, von Hand versehen mit einem Krönchen aus Vollmilchschokolade – Madame hätte sie geliebt.', '60 % Kakaoanteil'],
-    ['panna-cotta', 'Panna Cotta', 'Schmeckt und bringt Glück: Cremige Himbeerzubereitung auf Vanilletrüffel in weißer Schokolade und einem kecken Schokoaufleger.', 'Weiße Schokolade'],
-    ['grand-marnier', 'Grand Marnier', 'Unter der extravaganten Dekoration verbirgt sich eine Trüffelfüllung mit einer Note des feinen französischen Grand-Marnier-Likörs.', '30 % Kakaoanteil'],
-    ['fleur-de-sel-caramel', 'Fleur de Sel Caramel', 'Helle Trüffelcreme mit duftigem Karamell und einer Prise Meersalz in Vollmilchschokolade.', '30 % Kakaoanteil']
+    ['bourbon-cassis', 'Bourbon Cassis', 'Schmackhaft-würziges Fruchtmark der Schwarzen Johannisbeere auf Vanille-Trüffelfüllung, überzogen mit Vollmilchschokolade.', '30 % Kakaoanteil'],
+    ['pralilie', 'Pralilie', 'Eine echte Wiesbadenerin: Die mit der Lilie aus dem Stadtwappen verzierte Praline versteckt unter ihrem zartbitteren Schokoladenmantel ein delikates Riesling-Feigenmus.', '60 % Kakaoanteil'],
+    ['fleur-de-sel-caramel', 'Fleur de Sel Caramel', 'Helle Trüffelcreme mit duftigem Karamell und einer Prise Meersalz in Vollmilchschokolade.', '30 % Kakaoanteil'],
+    ['marzipanherz', 'Marzipanherz', 'Feinstes Lübecker Marzipan in einem Mantel aus knackiger Zartbitterschokolade, dekoriert mit einer ganzen Mandel und Vollmilchschokolade.', '60 % Kakaoanteil'],
+    ['engadiner-nuss', 'Engadiner Nuss', 'Gianduja-Trüffel mit einer halben französischen Walnuss in Vollmilchschokolade.', '30 % Kakaoanteil']
   ];
   const THEKE = [
     ['amarena-kirschherzen', 'Amarena Kirschherzen', 'Feinster Nougat umhüllt eine Amarenakirsche – Liebe auf den ersten Blick.', 'vm', '30 %'],
     ['apfelwein-trueffel', 'Apfelwein Trüffel', 'Weiße Vanillecanache mit echtem Hessischen Apfelwein, umhüllt von weißer Schokolade und feinen Mandelflocken.', 'ws', 'weiß'],
-    ['blutorange-vanille', 'Blutorange Vanille', 'Gelierter, fruchtig-saurer Blutorangensaft auf einem zarten Vanilletrüffel-Taler in Zartbitterschokolade.', 'zb', '60 %'],
-    ['bourbon-cassis', 'Bourbon Cassis', 'Fruchtmark der Schwarzen Johannisbeere auf Vanille-Trüffelfüllung, überzogen mit Vollmilchschokolade.', 'vm', '30 %'],
     ['bourbon-vanille', 'Bourbon Vanille', 'Feinste Bourbon-Vanille in einer Trüffelcreme mit weißer Schokolade in kräftiger Zartbitter-Hülle.', 'zb', '60 %'],
     ['caipirinha-trueffel', 'Caipirinha-Trüffel', 'Weiße Trüffelfüllung, mit Limettensaft und Rum abgeschmeckt, in weißer Schokolade und einem Mantel aus Zuckerkristallen.', 'ws', 'weiß'],
     ['campari-orange', 'Campari Orange', 'Elegant dekorierte, weiße Praline mit halbflüssiger Füllung, abgeschmeckt mit italienischem Bitter-Aperitif und Orangensaft.', 'ws', 'weiß'],
     ['creme-brulee', 'Creme Brulee', 'Vanillesahne und aromatisches Karamell, umhüllt von weißer Schokolade und einem Topping aus braunem Kandis.', 'ws', 'weiß'],
     ['creme-maracuja', 'Creme Maracuja', 'Canache-Füllung mit exotisch-frischer Maracujanote in weißer Schokolade und einem stilvollen Dekor.', 'ws', 'weiß'],
-    ['engadiner-nuss', 'Engadiner Nuss', 'Gianduja-Trüffel mit einer halben französischen Walnuss in Vollmilchschokolade.', 'vm', '30 %'],
     ['holunder-fruchtpraline', 'Holunder Fruchtpraline', 'Die Vollmilch-Schokoladenhülle umschließt eine Trüffelfüllung aus Sahne, Butter und Holundermark.', 'vm', '30 %'],
     ['macadamia-nougat', 'Macadamia Nougat', 'Die Königin der Nüsse in einem Bett aus feinstem Nuss-Nougat, umschlossen von Vollmilchschokolade.', 'vm', '30 %'],
-    ['marzipanherz', 'Marzipanherz', 'Feinstes Lübecker Marzipan in knackiger Zartbitterschokolade, dekoriert mit einer ganzen Mandel.', 'zb', '60 %'],
     ['nougat-crunch-herzen', 'Nougat Crunch Herzen', 'Nuss-Nougatfüllung mit Krokantsplittern in Vollmilchschokolade, gekrönt von einem Dragee-Herzchen.', 'vm', '30 %'],
     ['pistazien-nougat', 'Pistazien Nougat', 'Haselnussnougat mit Pistazien in einem Mantel aus weißer Schokolade, dekoriert mit Vollmilchschokolade.', 'ws', 'weiß'],
     ['rieslingtrueffel', 'Rieslingtrüffel', 'Ein Süßer mit regionalem Charme: Gezuckerter weißer Trüffel mit Riesling und feingehackten Mandeln.', 'ws', 'weiß'],
