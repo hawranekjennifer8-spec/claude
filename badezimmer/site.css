@@ -67,8 +67,8 @@ em{font-style:italic;color:var(--violet);font-weight:400}
 
 .leistungen{background:var(--stone);padding:clamp(90px,11vw,160px) 0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
-.card{background:var(--porc);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(37,36,42,.1)}
+.card{background:var(--porc);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:translate .8s var(--ease),box-shadow .8s var(--ease)}
+.card:hover{translate:0 -8px;box-shadow:0 30px 60px rgba(37,36,42,.1)}
 .card figure{aspect-ratio:4/4.2;overflow:hidden}.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .card:hover img{transform:scale(1.05)}
 .c-body{padding:26px 28px 32px}

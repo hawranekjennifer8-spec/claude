@@ -115,8 +115,8 @@ em{font-style:normal;color:var(--teal)}
 
 .leistungen{padding:clamp(90px,11vw,150px) 0}
 .l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
-.lc{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
-.lc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(12,53,51,.1)}
+.lc{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:translate .7s var(--ease),box-shadow .7s var(--ease)}
+.lc:hover{translate:0 -6px;box-shadow:0 24px 50px rgba(12,53,51,.1)}
 .lc img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .lc div{padding:22px 24px 28px}
 .lc h3{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}

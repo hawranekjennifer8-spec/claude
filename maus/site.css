@@ -99,11 +99,11 @@ button,input,textarea{font:inherit;color:inherit}
 /* Services */
 .services{background:var(--paper);padding:clamp(90px,11vw,150px) 0}
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
-.svc{display:flex;flex-direction:column;background:var(--cream);transition:transform .7s var(--ease)}
+.svc{display:flex;flex-direction:column;background:var(--cream);transition:translate .7s var(--ease)}
 .svc figure{aspect-ratio:3/4;overflow:hidden}
 .svc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .svc:hover img{transform:scale(1.06)}
-.svc:hover{transform:translateY(-6px)}
+.svc:hover{translate:0 -6px}
 .svc .n{font-family:var(--disp);color:var(--berry);font-size:15px;letter-spacing:.1em;padding:20px 20px 0}
 .svc h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:24px;line-height:1.05;padding:8px 20px 8px}
 .svc p{font-size:15px;color:#4c4046;padding:0 20px 24px}

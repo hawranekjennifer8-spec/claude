@@ -112,8 +112,8 @@ button,input,textarea{font:inherit;color:inherit}
 /* Leistungen */
 .leistungen{padding:clamp(90px,11vw,160px) 0}
 .l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
-.l-card{background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
-.l-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.08)}
+.l-card{background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:translate .7s var(--ease),box-shadow .7s var(--ease)}
+.l-card:hover{translate:0 -6px;box-shadow:0 24px 50px rgba(0,0,0,.08)}
 .l-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .l-card div{padding:20px 22px 26px}
 .l-card span{font-family:var(--disp);font-size:13px;color:var(--mut)}

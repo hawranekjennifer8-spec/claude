@@ -28,7 +28,7 @@
   if (form) form.addEventListener('submit', e => { e.preventDefault(); const d = new FormData(form);
     if (!d.get('name')) { form.name.focus(); form.name.setAttribute('aria-invalid', 'true'); return; }
     const body = `Anliegen: ${d.get('art')}\nDatum: ${d.get('datum') || '-'}\nPersonen/Uhrzeit: ${d.get('pers') || '-'}\n\n${d.get('msg') || ''}\n\nName: ${d.get('name')}\nTelefon: ${d.get('tel') || '-'}`;
-    location.href = `mailto:info@maldaner1859.de?subject=${encodeURIComponent(d.get('art'))}&body=${encodeURIComponent(body)}`; });
+    location.href = `mailto:${d.get('art')==='Tisch reservieren'?'reservierung':'info'}@maldaner1859.de?subject=${encodeURIComponent(d.get('art'))}&body=${encodeURIComponent(body)}`; });
 
   /* Hero-Film: Pause-Knopf, spielt nur sichtbar */
   const film = $('#heroFilm'), pp = $('.film-pp');
