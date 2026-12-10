@@ -99,22 +99,31 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--muted)
 .origin li{padding:16px 0;border-top:1px solid rgba(252,248,244,.14);font:400 20px/1.4 var(--serif)}
 .origin span{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 
-/* Theke */
+/* Theke – Vitrine */
 .theke{background:var(--blush);padding:clamp(90px,11vw,150px) 0}
-.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
-.t-ctrl{display:flex;gap:10px;margin-bottom:30px}
-.arw{width:54px;height:54px;border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(35,30,28,.35);cursor:pointer;font-size:18px;transition:background .3s,transform .4s var(--ease)}
-.arw:hover{background:#fff}.arw:active{transform:scale(.94)}
-.rail{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(var(--pad),env(safe-area-inset-left)) 20px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.rail.drag{cursor:grabbing;scroll-snap-type:none}
-.card{margin:0;flex:0 0 clamp(250px,26vw,380px);scroll-snap-align:start;cursor:zoom-in}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;transition:transform 1s var(--ease)}
-.card.tall img{object-fit:cover;object-position:50% 62%}
-.card{overflow:hidden}
-.card:hover img{transform:scale(1.04)}
-.card figcaption{background:transparent;font:400 22px/1.3 var(--serif);letter-spacing:0;color:var(--ink);padding:16px 0 0}
-.t-note{font-size:14px;color:var(--muted);margin-top:20px}
+.vit-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:10px}
+.vit-frame{position:relative;aspect-ratio:1;background:#F8F2F0;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
+.vit-frame .vi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden}
+.vit-frame .vi.on{opacity:1;visibility:visible}
+.vit-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(35,30,28,.14)}
+.vit-count{font:500 12px/1 var(--sans);letter-spacing:.18em;color:var(--muted)}.vit-count b{font-weight:500;color:var(--ink)}
+.vit-name{font:400 clamp(24px,2.2vw,32px)/1.2 var(--serif);overflow:hidden;display:block}
+.vit-name i{display:block;font-style:normal}
+.vit-nav{display:flex;gap:8px}
+.arw{width:52px;height:52px;border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(35,30,28,.3);cursor:pointer;font-size:17px;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.arw:hover{background:var(--ink);color:var(--cream);box-shadow:none}.arw:active{transform:scale(.92)}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:16px}
+.th{padding:0;border:0;background:#F8F2F0;cursor:pointer;aspect-ratio:1;position:relative;opacity:.55;transition:opacity .4s}
+.th img{width:100%;height:100%;object-fit:cover}
+.th::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .5s var(--ease)}
+.th:hover{opacity:.85}.th.on{opacity:1}.th.on::after{transform:scaleX(1)}
+.vit-list{list-style:none;margin:0;padding:0;counter-reset:v;position:sticky;top:120px}
+.nm{width:100%;display:flex;gap:18px;align-items:baseline;text-align:left;padding:14px 0;border:0;border-bottom:1px solid rgba(35,30,28,.12);background:none;cursor:pointer;font:400 22px/1.3 var(--serif);color:rgba(35,30,28,.42);transition:color .4s,padding .5s var(--ease)}
+.nm span{font:500 11px/1 var(--sans);letter-spacing:.16em;color:var(--gold-d);min-width:24px}
+.nm:hover{color:rgba(35,30,28,.75)}
+.nm.on{color:var(--ink);padding-left:8px}
+.t-note{font-size:14px;color:var(--muted);margin-top:30px}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.split .w>span{display:inline-block}
 
 /* Karte */
 .karte{padding:clamp(90px,11vw,160px) 0}
@@ -203,8 +212,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--muted)
   .rue-grid,.m-grid,.k-grid,.b-grid,.j-in,.h-cards,.ft-grid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:16px}.facts b{font-size:44px}.facts span{font-size:13px}
   .m-pic{height:46vh}
-  .t-ctrl{display:none}
-  .card{flex-basis:72vw}
+  .vit-main{grid-template-columns:1fr}.vit-name{font-size:21px}.vit-list{display:none}.thumbs{gap:5px}.arw{width:46px;height:46px}.vit-bar{gap:12px}
   .k-pic{position:relative;top:0}
   .menu{min-height:0}
   .gal{grid-template-columns:1fr 1fr}

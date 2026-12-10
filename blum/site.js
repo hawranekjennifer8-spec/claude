@@ -66,17 +66,41 @@
   const lbList = figs.map(f => { const im = f.querySelector('img'), c = f.querySelector('figcaption'); return { src: im.getAttribute('src'), alt: im.alt, cap: c ? c.textContent : im.alt }; });
   let dragged = false;
   figs.forEach((f, i) => { f.addEventListener('click', () => { if (dragged) return; window.LB && LB.open(lbList, i); }); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } }); });
-  $$('.card').forEach(c => c.tabIndex = 0);
+  /* Vitrine: ein Produkt, immer ganz sichtbar – Wischen, Pfeile, Vorschaubilder, Liste */
+  const vis = $$('.vit-frame .vi'), ths = $$('.th'), nms = $$('.nm'), vNo = $('#vNo'), vName = $('#vName'), frame = $('.vit-frame');
+  const vList = vis.map(v => ({ src: v.getAttribute('src'), alt: v.alt, cap: v.dataset.name }));
+  let vi = 0, busy = false;
+  const go = (n, dir) => {
+    n = (n + vis.length) % vis.length; if (n === vi || busy) return;
+    dir = dir || (n > vi ? 1 : -1);
+    const out = vis[vi], inn = vis[n]; vi = n;
+    ths.forEach((t, k) => t.classList.toggle('on', k === n)); nms.forEach((t, k) => t.classList.toggle('on', k === n));
+    vNo.textContent = String(n + 1).padStart(2, '0');
+    if (rm) { out.classList.remove('on'); inn.classList.add('on'); vName.textContent = inn.dataset.name; return; }
+    busy = true;
+    gsap.set(inn, { autoAlpha: 1, zIndex: 2, clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', scale: 1.06 });
+    gsap.set(out, { zIndex: 1 });
+    gsap.timeline({ onComplete: () => { out.classList.remove('on'); gsap.set(out, { autoAlpha: 0, clearProps: 'transform,zIndex' }); inn.classList.add('on'); busy = false; } })
+      .to(inn, { clipPath: 'inset(0 0% 0 0%)', duration: 1.05, ease: 'expo.inOut' }, 0)
+      .to(inn, { scale: 1, duration: 1.4, ease: 'expo.out' }, .15)
+      .to(out, { scale: .96, duration: 1.05, ease: 'expo.inOut' }, 0);
+    const nameEl = document.createElement('i'); nameEl.textContent = inn.dataset.name;
+    gsap.to(vName.firstElementChild || vName, { yPercent: -100 * dir, opacity: 0, duration: .45, ease: 'power2.in', onComplete: () => { vName.innerHTML = ''; vName.appendChild(nameEl); gsap.fromTo(nameEl, { yPercent: 100 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out' }); } });
+  };
+  vName.innerHTML = `<i>${vName.textContent}</i>`;
+  $$('.vit .arw').forEach(b => b.addEventListener('click', () => go(vi + +b.dataset.d, +b.dataset.d)));
+  ths.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  nms.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  $('#vit').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(vi + 1, 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(vi - 1, -1); } });
+  let px = null, py = 0, moved = false;
+  frame.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; moved = false; });
+  frame.addEventListener('pointerup', e => { if (px === null) return; const dx = e.clientX - px, dy = e.clientY - py; px = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { moved = true; go(vi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
+  frame.addEventListener('click', () => { if (moved) { moved = false; return; } window.LB && LB.open(vList, vi); });
 
-  /* Theke: Wischen, Ziehen mit der Maus, Pfeile */
-  const rail = $('#rail');
-  const step = () => { const c = rail.querySelector('.card'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 20) : 300; };
-  $$('.arw').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: step() * +b.dataset.d, behavior: 'smooth' })));
-  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' }); } });
-  let down = false, sx = 0, sl = 0;
-  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; dragged = false; sx = e.clientX; sl = rail.scrollLeft; });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { dragged = true; rail.classList.add('drag'); } rail.scrollLeft = sl - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('drag'); setTimeout(() => dragged = false, 50); });
+  /* Überschriften Wort für Wort aus der Maske */
+  const split = el => { const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; } const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('span'); i.textContent = p; w.appendChild(i); f.appendChild(w); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); }); }; walk(el); el.classList.add('split'); };
+  if (!rm) $$('.h2').forEach(h => { split(h); gsap.from($$('.w > span', h), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: h, start: 'top 88%' } }); });
 
   /* Hero: Die Raute öffnet sich */
   const DIA = 'polygon(50% 0%,50% 0%,100% 50%,100% 50%,50% 100%,50% 100%,0% 50%,0% 50%)';
@@ -120,10 +144,11 @@
   }
 
   if (!rm) {
-    $$('.facts b').forEach(b => { const n = +b.dataset.n, o = { v: n > 1000 ? 1800 : 0 };
+    $$('.facts b').forEach(b => { const n = +b.dataset.n; if (n > 1000) return; const o = { v: 0 };
       gsap.to(o, { v: n, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => b.textContent = Math.round(o.v) }); });
-    $$('.h2, .rue-txt p:not(.tag), .facts div, .m-txt p, .origin li, .card, .menu, .house, .feiertage, .b-steps li, .j-in > div').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-    $$('.rue-pic, .k-pic, .gal figure').forEach(el => gsap.from(el, { clipPath: 'inset(12% 10% 12% 10%)', opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    $$('.rue-txt p:not(.tag), .facts div, .m-txt p, .origin li, .vit-stage, .vit-list li, .menu, .house, .feiertage, .b-steps li, .j-in > div, .tag').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    $$('.rue-pic, .k-pic, .gal figure').forEach(el => gsap.from(el, { clipPath: 'inset(14% 12% 14% 12%)', duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+    $$('.rue-pic img, .k-pic img, .gal img').forEach(im => gsap.fromTo(im, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 } }));
     gsap.fromTo('.b-pic', { clipPath: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }, { clipPath: 'polygon(50% 0%,100% 50%,50% 100%,0% 50%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: '.b-pic', start: 'top 85%' } });
     gsap.to('.m-pic img', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.m-pic', start: 'top bottom', end: 'bottom top', scrub: .8 } });
   }
