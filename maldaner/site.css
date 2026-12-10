@@ -196,3 +196,23 @@ em{font-style:italic;color:var(--wine-l)}
 .lb-n{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
 html.lb-open{overflow:hidden}
 @media (max-width:780px){.lb-p,.lb-n{top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:none}.lb-p{left:calc(50% - 64px)}.lb-n{right:calc(50% - 64px)}.lb-f img{max-height:70svh}}
+
+/* Mobil: immer genau ein Bild ganz sichtbar (Regel 10.12.2026) */
+@media (max-width:899px){
+  .kd-strip{gap:40px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:0}
+  .kd-strip > *{flex:0 0 100%!important;width:100%!important;max-width:none!important;scroll-snap-align:start!important}
+  .chr-track{gap:40px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:20px}
+  .chr-track > *{flex:0 0 calc(100vw - 40px)!important;width:calc(100vw - 40px)!important;max-width:none!important;scroll-snap-align:start!important}
+  .rdots{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+  .rdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.25;cursor:pointer;transition:opacity .3s,transform .3s}
+  .rdots button.on{opacity:1;transform:scale(1.25)}
+}
+@media (min-width:900px){.rdots{display:none}}
+
+/* Desktop: nur ganze Karten sichtbar, keine angeschnittene Karte am Rand (Regel 10.12.2026) */
+@media (min-width:900px){
+  .kd-strip{gap:24px!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;scroll-padding-inline:0;scroll-snap-type:x mandatory!important}
+  .kd-strip > *{flex:0 0 calc((100% - 48px) / 3)!important;width:calc((100% - 48px) / 3)!important;max-width:none!important;scroll-snap-align:start!important}
+  .chr-track{gap:24px!important;padding-left:0!important;padding-right:0!important;margin-left:var(--pad,48px)!important;margin-right:var(--pad,48px)!important;scroll-padding-inline:0;scroll-snap-type:x mandatory!important}
+  .chr-track > *{flex:0 0 calc((100% - 72px) / 4)!important;width:calc((100% - 72px) / 4)!important;max-width:none!important;scroll-snap-align:start!important}
+}

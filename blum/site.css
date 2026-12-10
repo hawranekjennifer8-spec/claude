@@ -91,7 +91,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--muted)
 /* Manufaktur */
 .manufaktur{background:var(--ink);color:var(--cream);padding:0 0 clamp(90px,11vw,150px)}
 .m-pic{margin:0;cursor:zoom-in;overflow:hidden;height:min(62vh,640px)}
-.m-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.08)}
+.m-pic picture{display:block;width:100%;height:100%}.m-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.08)}
 .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);padding-top:clamp(60px,7vw,100px)}
 .manufaktur .tag,.manufaktur em{color:var(--gold)}
 .m-txt p{color:rgba(252,248,244,.8);margin:0 0 30px}
@@ -211,7 +211,7 @@ figcaption{font:500 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--muted)
   .hero-txt2{top:30px;transform:none;gap:18px}.hero-txt2 .r1878{width:64px}.hero-txt2 p{font-size:24px}
   .rue-grid,.m-grid,.k-grid,.b-grid,.j-in,.h-cards,.ft-grid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:16px}.facts b{font-size:44px}.facts span{font-size:13px}
-  .m-pic{height:46vh}
+  .m-pic{height:auto;aspect-ratio:953/980}
   .vit-main{grid-template-columns:1fr}.vit-name{font-size:21px}.vit-list{display:none}.thumbs{gap:5px}.arw{width:46px;height:46px}.vit-bar{gap:12px}
   .k-pic{position:relative;top:0}
   .menu{min-height:0}

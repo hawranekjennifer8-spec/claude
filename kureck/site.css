@@ -234,3 +234,13 @@ em{font-style:italic;color:var(--rose)}
 .lb-n{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
 html.lb-open{overflow:hidden}
 @media (max-width:780px){.lb-p,.lb-n{top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:none}.lb-p{left:calc(50% - 64px)}.lb-n{right:calc(50% - 64px)}.lb-f img{max-height:70svh}}
+
+/* Mobil: immer genau ein Bild ganz sichtbar (Regel 10.12.2026) */
+@media (max-width:899px){
+  .str-track{gap:40px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:20px}
+  .str-track > *{flex:0 0 calc(100vw - 40px)!important;width:calc(100vw - 40px)!important;max-width:none!important;scroll-snap-align:start!important}
+  .rdots{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+  .rdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.25;cursor:pointer;transition:opacity .3s,transform .3s}
+  .rdots button.on{opacity:1;transform:scale(1.25)}
+}
+@media (min-width:900px){.rdots{display:none}}

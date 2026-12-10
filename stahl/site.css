@@ -208,3 +208,13 @@ input:focus,textarea:focus{border-color:var(--ink);outline:0;background:#fff}
   .fa-row figure{height:auto;width:80vw;scroll-snap-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro{display:none}.pt{background-size:100% 100%}}
+
+/* Mobil: immer genau ein Bild ganz sichtbar (Regel 10.12.2026) */
+@media (max-width:899px){
+  .fa-row{gap:40px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:20px}
+  .fa-row > *{flex:0 0 calc(100vw - 40px)!important;width:calc(100vw - 40px)!important;max-width:none!important;scroll-snap-align:start!important}
+  .rdots{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+  .rdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.25;cursor:pointer;transition:opacity .3s,transform .3s}
+  .rdots button.on{opacity:1;transform:scale(1.25)}
+}
+@media (min-width:900px){.rdots{display:none}}

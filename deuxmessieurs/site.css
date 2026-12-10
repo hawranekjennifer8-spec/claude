@@ -215,3 +215,13 @@ address{font:400 clamp(24px,2.2vw,32px)/1.4 var(--serif);font-style:normal;margi
   .ftr .fine{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.steam path{animation:none;opacity:0}.cafe-hero{clip-path:none}.cafe-hero img{transform:none}.cur{display:none}}
+
+/* Mobil: immer genau ein Bild ganz sichtbar (Regel 10.12.2026) */
+@media (max-width:899px){
+  .rail{gap:40px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:20px}
+  .rail > *{flex:0 0 calc(100vw - 40px)!important;width:calc(100vw - 40px)!important;max-width:none!important;scroll-snap-align:start!important}
+  .rdots{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+  .rdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:currentColor;opacity:.25;cursor:pointer;transition:opacity .3s,transform .3s}
+  .rdots button.on{opacity:1;transform:scale(1.25)}
+}
+@media (min-width:900px){.rdots{display:none}}

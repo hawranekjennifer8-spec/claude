@@ -79,3 +79,13 @@
   gsap.from('.tl li', { x: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#tl', start: 'top 80%' } });
   gsap.from('.team div', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.team', start: 'top 90%' } });
 })();
+
+/* Mobil: Punkte-Navigation für Wisch-Leisten */
+(() => { ['.a-track'].forEach(sel => document.querySelectorAll(sel).forEach(rail => {
+  const items = [...rail.children]; if (items.length < 2) return;
+  const nav = document.createElement('div'); nav.className = 'rdots'; nav.setAttribute('aria-hidden', 'true');
+  items.forEach((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('click', () => rail.scrollTo({ left: it.offsetLeft - items[0].offsetLeft, behavior: 'smooth' })); nav.appendChild(b); });
+  rail.after(nav); const bs = [...nav.children];
+  const upd = () => { const x = rail.scrollLeft; let k = 0, d = 1e9; items.forEach((it, i) => { const dd = Math.abs(it.offsetLeft - items[0].offsetLeft - x); if (dd < d) { d = dd; k = i; } }); bs.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  rail.addEventListener('scroll', upd, { passive: true }); upd();
+})); })();
