@@ -120,7 +120,7 @@ section{position:relative}
 .lst{padding:120px 0;background:var(--paper-2)}
 .lst-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
 .lst .sec-head{position:sticky;top:120px;margin:0}
-.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc{counter-reset:sv;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .svc li{border-bottom:1px solid var(--line)}
 .svc summary{list-style:none;display:flex;align-items:center;gap:22px;padding:26px 4px;cursor:pointer}
 .svc summary::-webkit-details-marker{display:none}
@@ -242,4 +242,5 @@ section{position:relative}
 .btn-ghost{background:transparent;color:var(--navy);margin-left:auto}
 .btn-ghost:hover{color:#fff}
 .e404{min-height:80svh;display:grid;place-items:center;text-align:center;padding:140px 24px 80px}
-a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
+
+.svc li{counter-increment:sv}.svc .n::before{content:"0" counter(sv)}

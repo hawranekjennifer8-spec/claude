@@ -197,4 +197,3 @@ section{position:relative}
   .sec-head{margin-bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
