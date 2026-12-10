@@ -19,7 +19,7 @@ a{color:inherit}
 #intro img{width:min(420px,78vw);height:auto}
 .no-intro #intro{display:none}
 .hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:28px;padding:14px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));transition:background .4s,box-shadow .4s,transform .5s var(--ease)}
-.hdr.solid{background:rgba(10,16,36,.9);box-shadow:0 1px 0 var(--line)}
+.hdr.solid{background:rgba(10,16,36,.97);box-shadow:0 1px 0 var(--line)}
 .hdr.up{transform:translateY(-110%)}
 .brand{flex:none}.brand img{width:190px;height:auto}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
@@ -140,3 +140,4 @@ section{position:relative}
   .sec-head{margin-bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}

@@ -242,3 +242,4 @@ section{position:relative}
 .btn-ghost{background:transparent;color:var(--navy);margin-left:auto}
 .btn-ghost:hover{color:#fff}
 .e404{min-height:80svh;display:grid;place-items:center;text-align:center;padding:140px 24px 80px}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
