@@ -81,16 +81,15 @@
   let st = null;
   const makeScroll = () => {
     st && (st.kill(), st = null);
-    gsap.set(['.hero-txt', '.steps', '#shotIn', '.ring circle', '.stage-hint'], { clearProps: 'all' });
+    gsap.set(['.hero-txt', '.steps', '#shotIn', '.stage-hint'], { clearProps: 'transform,opacity,visibility' });
     if (rm) { gsap.set('.steps', { autoAlpha: 0 }); return; }
-    const z = desk() ? 1.42 : 1.3;
+    const z = desk() ? 1.25 : 1.2;
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#stage', start: 'top top', end: desk() ? '+=170%' : '+=150%', pin: true, scrub: .8, invalidateOnRefresh: true,
       onUpdate: s => setStep(Math.max(0, (s.progress - .14) / .8)) } });
     tl.to('.stage-hint', { opacity: 0, duration: .06 }, 0)
       .to('.hero-txt', { autoAlpha: 0, y: -30, duration: .12 }, .02)
       .fromTo('.steps', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .12, immediateRender: false }, .1)
       .fromTo('#shotIn', { scale: 1 }, { scale: z, duration: .78, ease: 'power1.inOut', immediateRender: false }, .14)
-      .fromTo('.ring circle', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .14, immediateRender: false }, .82)
       .to({}, { duration: .06 });
     st = tl.scrollTrigger;
   };
@@ -98,12 +97,13 @@
   addEventListener('resize', () => { if (Math.abs(innerWidth - w0) < 40) return; w0 = innerWidth; makeScroll(); ScrollTrigger.refresh(); });
 
   const heroIn = () => {
-    gsap.fromTo('#shotIn', { opacity: 0, filter: 'brightness(.15)' }, { opacity: 1, filter: 'brightness(1)', duration: 2.2, ease: 'power2.out', clearProps: 'filter' });
-    gsap.from('.ember', { opacity: 0, duration: 2.6, delay: .8, ease: 'power2.out' });
-    gsap.from('.sparks', { opacity: 0, duration: 1, delay: 1.4 });
-    gsap.from('.h1 .ln > span', { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .35 });
-    gsap.from('.hero-txt .tag, .hero-txt .lead, .hero-txt .ctas, .hero-txt .award', { y: 22, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .55 });
+    /* Aufschnitt: das Bild wird Scheibe für Scheibe freigelegt */
+    gsap.to('.slices i', { scaleX: 0, duration: 1.1, ease: 'power3.inOut', stagger: { each: .07, from: 'start' }, delay: .15 });
+    gsap.fromTo('#shotIn img', { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'power2.out', delay: .15 });
+    gsap.from('.h1 .ln > span', { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .45 });
+    gsap.from('.hero-txt .tag, .hero-txt .lead, .hero-txt .ctas, .hero-txt .award', { y: 22, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .65 });
   };
+  if (rm) gsap.set('.slices', { display: 'none' });
   makeScroll();
   const intro = $('#intro');
   if (rm || document.documentElement.classList.contains('no-intro')) { intro && intro.remove(); if (!rm) heroIn(); }
