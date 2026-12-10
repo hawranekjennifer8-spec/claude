@@ -1,445 +1,240 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>J.H. Digital Atelier · Boutique-Atelier für Branding &amp; Webdesign</title>
-<meta name="description" content="J.H. Digital Atelier – Boutique-Atelier für Branding, Webdesign und Content. Marken mit Anspruch, persönlich gestaltet im Rhein-Main-Gebiet, für Kunden in ganz Deutschland.">
-<meta name="theme-color" content="#f3eee7">
-<link rel="canonical" href="https://jh-digital-atelier.vercel.app/">
-<meta property="og:title" content="J.H. Digital Atelier · Branding &amp; Webdesign">
-<meta property="og:description" content="Boutique-Atelier für Marken mit Anspruch. Branding · Webdesign · Content.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webdesign &amp; Branding bei Hanau | J.H. Digital Atelier</title>
+<meta name="description" content="Webdesign, Logo und Instagram-Feeds für Restaurants, Cafés, Läden und Gründer:innen. Marken und Websites, die man fühlt.">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="canonical" href="https://jenniferhawranekdigitalatelier.de/">
+<meta property="og:title" content="J.H. Digital Atelier – Marken & Websites, die man fühlt">
+<meta property="og:description" content="Branding, Webdesign und Social Media für Gründer:innen und Unternehmen.">
+<meta property="og:image" content="https://jenniferhawranekdigitalatelier.de/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="J.H. Digital Atelier – Marken und Websites, die man fühlt"><meta property="og:url" content="https://jenniferhawranekdigitalatelier.de/"><meta property="og:site_name" content="J.H. Digital Atelier"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jh-digital-atelier.vercel.app/">
-<meta property="og:image" content="https://jh-digital-atelier.vercel.app/media/og-atelier.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3eee7'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%235a1620' stroke-width='1.4'/%3E%3Ctext x='32' y='40' font-size='22' text-anchor='middle' fill='%235a1620' font-family='Georgia,serif'%3EJH%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"J.H. Digital Atelier","description":"Boutique-Atelier für Branding, Webdesign und Content","url":"https://jh-digital-atelier.vercel.app/","email":"info@jenniferhawranekdigitalatelier.de","founder":{"@type":"Person","name":"Jennifer Hawranek"},"address":{"@type":"PostalAddress","addressLocality":"Großkrotzenburg","postalCode":"63538","addressCountry":"DE"},"areaServed":"DE","sameAs":["https://www.instagram.com/jh.digitalatelier/"]}
-</script>
-<style>
-:root{
-  --cream:#f3eee7;
-  --paper:#ebe3d8;
-  --bone:#faf7f2;
-  --wine:#5a1620;       /* Bordeaux – Schrift & Prägung */
-  --cherry:#8e1b26;     /* Kirschrot – einziger Akzent */
-  --ink:#2a2224;
-  --stone:#7a6e68;
-  --line:rgba(90,22,32,.16);
-  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
-  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --pad:clamp(22px,5vw,72px);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
-body::after{content:"";position:fixed;inset:0;background:var(--grain);opacity:.09;pointer-events:none;z-index:50;mix-blend-mode:multiply}
-img,video{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--wine);color:var(--bone)}
-.label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--stone)}
-.num{font-family:var(--display);font-style:italic;color:var(--cherry);letter-spacing:0}
-.serif{font-family:var(--display);font-weight:400;color:var(--wine);letter-spacing:-.02em;line-height:1.04}
-.serif em{font-style:italic}
-
-/* ---------- Navigation (Glas) ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-  padding:calc(16px + env(safe-area-inset-top,0px)) var(--pad) 16px;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
-.nav.solid{background:rgba(243,238,231,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 10px 30px -18px rgba(90,22,32,.25)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--wine)}
-.brand svg{width:38px;height:38px}
-.brand span{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:500}
-.menu{display:flex;gap:clamp(18px,2.4vw,36px);list-style:none}
-.menu a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);display:flex;gap:6px;align-items:baseline;padding:6px 0;position:relative}
-.menu a i{font-family:var(--display);font-size:13px;letter-spacing:0;color:var(--cherry)}
-.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cherry);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
-.burger{display:none;background:none;border:0;color:var(--wine);font:500 11px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;padding:10px 0;cursor:pointer}
-.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--wine);color:var(--wine);padding:15px 28px;border-radius:999px;
-  font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;transition:background .35s var(--ease),color .35s var(--ease),transform .1s ease-out;cursor:pointer;background:none}
-.btn:hover{background:var(--wine);color:var(--bone)}
-.btn:active,.menu a:active,.burger:active{transform:scale(.97)}
-.btn.fill{background:var(--wine);color:var(--bone)}
-.btn.fill:hover{background:var(--cherry);border-color:var(--cherry)}
-
-/* ---------- Hero ---------- */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px var(--pad) 80px;position:relative;overflow:hidden;
-  background:radial-gradient(120% 80% at 50% 38%,var(--bone) 0%,var(--cream) 55%,var(--paper) 100%)}
-.emboss{width:clamp(150px,22vw,230px);height:auto;margin:0 auto 42px;filter:drop-shadow(-1px -1px 0 rgba(255,255,255,.9)) drop-shadow(1.2px 1.6px 1.2px rgba(90,22,32,.18))}
-.hero h1{font-size:clamp(46px,8.2vw,118px)}
-.hero h1 em{color:var(--cherry)}
-.hero .sub{margin-top:30px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.hero .sub span+span::before{content:"·";margin-right:18px;color:var(--cherry)}
-.hero .loc{margin-top:14px}
-.hero .cta{margin-top:46px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.scrollcue{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;width:1px;height:54px;background:var(--line);overflow:hidden}
-.scrollcue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--cherry);animation:cue 2.6s var(--ease) infinite}
-@keyframes cue{to{top:110%}}
-
-/* ---------- Sektionen ---------- */
-section{padding:clamp(96px,16vh,180px) var(--pad);position:relative}
-.head{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:24px;align-items:end;margin-bottom:clamp(48px,8vh,90px);border-top:1px solid var(--line);padding-top:22px}
-.head h2{font-size:clamp(38px,5.6vw,80px)}
-.statement{max-width:1100px;margin:0 auto;text-align:center}
-.statement p.serif{font-size:clamp(30px,4.4vw,62px);line-height:1.14}
-.statement p.serif em{color:var(--cherry)}
-.statement .body{max-width:560px;margin:38px auto 0;color:var(--stone);font-size:17px}
-
-/* Leistungen */
-.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.svc{padding:44px 34px 50px 0;border-right:1px solid var(--line)}
-.svc+.svc{padding-left:34px}
-.svc:last-child{border-right:0}
-.svc .num{font-size:30px}
-.svc h3{font-family:var(--display);font-weight:400;color:var(--wine);font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spacing:-.01em;margin:22px 0 16px}
-.svc p{color:var(--stone)}
-.svc ul{list-style:none;margin-top:24px}
-.svc li{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:11px 0;border-top:1px solid var(--line)}
-
-/* Case Studies */
-#arbeiten{background:var(--bone)}
-.case{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,96px);align-items:center;padding:clamp(40px,8vh,80px) 0}
-.case+.case{border-top:1px solid var(--line)}
-.case:nth-of-type(even) .media{order:-1}
-.case .meta{display:flex;gap:16px;align-items:baseline;margin-bottom:26px}
-.case .meta .num{font-size:40px}
-.case h3{font-size:clamp(34px,4vw,58px)}
-.case h3 em{color:var(--cherry)}
-.case p{color:var(--stone);margin-top:22px;max-width:440px}
-.case .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.case .tags span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);padding:8px 14px;border-radius:999px;color:var(--wine)}
-.frame{border-radius:14px;padding:10px;background:linear-gradient(180deg,#fff,#f1ebe3);box-shadow:0 40px 80px -40px rgba(90,22,32,.35),0 2px 6px rgba(90,22,32,.06);transform-origin:center}
-.frame .bar{display:flex;gap:6px;padding:4px 6px 10px}
-.frame .bar i{width:8px;height:8px;border-radius:50%;background:rgba(90,22,32,.16)}
-.frame video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--paper)}
-
-/* Weitere Einblicke – laufendes Band */
-.more{padding-top:clamp(70px,10vh,120px)}
-.more .label{display:block;text-align:center;margin-bottom:34px}
-.band{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:26px;width:max-content;animation:run 90s linear infinite}
-.band:hover .track{animation-play-state:paused}
-@keyframes run{to{transform:translateX(-50%)}}
-.tile{width:clamp(240px,26vw,360px)}
-.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 24px 50px -30px rgba(90,22,32,.35)}
-.tile figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
-.note{margin:34px auto 0;max-width:620px;text-align:center;font-size:12px;color:var(--stone)}
-.tile figcaption b{font-weight:500;color:var(--wine)}
-
-/* Atelier / Haltung */
-#atelier{background:var(--wine);color:var(--bone)}
-#atelier .label{color:rgba(250,247,242,.6)}
-#atelier .head{border-color:rgba(250,247,242,.18)}
-#atelier .serif{color:var(--bone)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,120px);align-items:start}
-.split .big{font-size:clamp(44px,6.6vw,96px)}
-.split .big em{color:#e8b9be}
-.split p{color:rgba(250,247,242,.78);font-size:17px}
-.split p+p{margin-top:18px}
-.sig{margin-top:40px;font-family:var(--display);font-style:italic;font-size:30px;color:#e8b9be}
-
-/* Ablauf */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.step{padding:38px 28px 10px 0}
-.step+.step{padding-left:28px;border-left:1px solid var(--line)}
-.step .num{font-size:28px}
-.step h3{font-family:var(--display);font-weight:400;color:var(--wine);font-size:26px;margin:18px 0 12px;letter-spacing:-.01em}
-.step p{color:var(--stone);font-size:15px}
-
-/* Anfrage */
-#anfrage{background:var(--paper);text-align:center}
-#anfrage h2{font-size:clamp(46px,7.4vw,108px)}
-#anfrage h2 em{color:var(--cherry)}
-#anfrage .body{max-width:520px;margin:30px auto 0;color:var(--stone);font-size:17px}
-#anfrage .cta{margin-top:46px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-#anfrage .mail{display:block;margin-top:34px;font-family:var(--display);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--wine)}
-
-footer{padding:40px var(--pad) calc(40px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--paper)}
-footer a,footer span{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
-footer nav{display:flex;gap:26px}
-footer a:hover{color:var(--wine)}
-
-/* Einblenden: Text steigt Wort für Wort, Bilder materialisieren */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.frame.rv{transform:translateY(40px) scale(.96)}
-.frame.rv.in{transform:none}
-.w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.in .w{opacity:1;transform:none}
-
-/* Mobil */
-@media (max-width:900px){
-  .menu{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:26px;background:var(--cream);opacity:0;visibility:hidden;transform:scale(.98);transform-origin:top right;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
-  .menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-  .menu a{font-size:13px}
-  .menu a i{font-size:16px}
-  .burger{display:block;position:relative;z-index:2}
-  .brand span{display:none}
-  .head{grid-template-columns:1fr;gap:14px}
-  .services,.steps{grid-template-columns:1fr}
-  .svc,.svc+.svc{padding:36px 0;border-right:0}
-  .svc+.svc{border-top:1px solid var(--line)}
-  .step,.step+.step{padding:30px 0;border-left:0}
-  .step+.step{border-top:1px solid var(--line)}
-  .case{grid-template-columns:1fr;gap:34px}
-  .case:nth-of-type(even) .media{order:0}
-  .split{grid-template-columns:1fr}
-  .hero .sub span+span::before{margin-right:12px}
-  .hero .sub{gap:12px}
-}
-@media (prefers-reduced-motion:reduce){
-  .rv,.w,.frame.rv{transform:none!important;transition:opacity .4s ease}
-  .track{animation:none}
-  .band{overflow-x:auto}
-  .scrollcue::after{animation:none}
-}
-@media (prefers-reduced-transparency:reduce){.nav.solid,.menu{background:var(--cream);-webkit-backdrop-filter:none;backdrop-filter:none}}
-</style>
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/t/wein-0-s.webp?v=9" imagesrcset="img/t/wein-0-s.webp?v=9 360w, img/t/wein-0.webp?v=9 600w" imagesizes="(max-width: 900px) 50vw, 20vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/t/usucha-2-s.webp?v=9" imagesrcset="img/t/usucha-2-s.webp?v=9 360w, img/t/usucha-2.webp?v=9 600w" imagesizes="(max-width: 900px) 50vw, 20vw" fetchpriority="high">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/script.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "J.H. Digital Atelier", "url": "https://jenniferhawranekdigitalatelier.de/", "email": "info@jenniferhawranekdigitalatelier.de", "address": {"@type": "PostalAddress", "streetAddress": "Justus-Liebig-Straße 15", "postalCode": "63538", "addressLocality": "Großkrotzenburg", "addressCountry": "DE"}, "sameAs": ["https://www.instagram.com/jh.digitalatelier/"], "knowsAbout": ["Branding", "Webdesign", "Social Media", "Verpackungsdesign"], "@id": "https://jenniferhawranekdigitalatelier.de/#atelier", "image": "https://jenniferhawranekdigitalatelier.de/img/og.jpg", "logo": "https://jenniferhawranekdigitalatelier.de/img/logo-espresso.png", "founder": {"@type": "Person", "name": "Jennifer Hawranek"}, "areaServed": ["Hanau", "Großkrotzenburg", "Frankfurt am Main", "Aschaffenburg", "Rhein-Main-Gebiet", "Deutschland"], "description": "Webdesign, Branding und Social Media für Restaurants, Cafés, Läden und Gründer:innen.", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding & Logo", "url": "https://jenniferhawranekdigitalatelier.de/branding-logo.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Webdesign & Shops", "url": "https://jenniferhawranekdigitalatelier.de/webdesign-hanau.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social Media & Feeds", "url": "https://jenniferhawranekdigitalatelier.de/instagram-feed-gestalten.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website & Branding für Gastronomie", "url": "https://jenniferhawranekdigitalatelier.de/webdesign-restaurant-cafe.html"}}]}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "J.H. Digital Atelier", "url": "https://jenniferhawranekdigitalatelier.de/", "inLanguage": "de-DE", "publisher": {"@id": "https://jenniferhawranekdigitalatelier.de/#atelier"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Für wen gestaltest du Websites und Marken?", "acceptedAnswer": {"@type": "Answer", "text": "Für Restaurants, Pizzerien, Cafés, Läden, Online-Shops und Gründer:innen, die einen professionellen, einheitlichen Auftritt wollen."}}, {"@type": "Question", "name": "Wo sitzt das Atelier?", "acceptedAnswer": {"@type": "Answer", "text": "Im Rhein-Main-Gebiet. Ich arbeite mit Kund:innen aus der ganzen Region und auf Wunsch komplett online."}}, {"@type": "Question", "name": "Wird meine Website bei Google gefunden?", "acceptedAnswer": {"@type": "Answer", "text": "Jede Website bekommt technisches SEO: Seitentitel, Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten. Auf Wunsch richte ich auch die Google Search Console ein."}}, {"@type": "Question", "name": "Ist die Website rechtssicher?", "acceptedAnswer": {"@type": "Answer", "text": "Impressum und Datenschutzerklärung werden nach aktuellem deutschen Recht erstellt, Schriften werden lokal eingebunden. Eine anwaltliche Beratung ersetzt das nicht."}}, {"@type": "Question", "name": "Was kostet ein Projekt?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Umfang ab. Nach einem kostenlosen Kennenlernen bekommst du ein persönliches Angebot."}}]}]</script>
+<link rel="stylesheet" href="style.css?v=20261210a">
 </head>
 <body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="J.H. Digital Atelier – zum Anfang">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1"/><text x="32" y="40.5" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="23" fill="currentColor">JH</text></svg>
-    <span>J.H. · Digital Atelier</span>
-  </a>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menü</button>
-  <ul class="menu" id="menu">
-    <li><a href="#studio"><i>001</i>Studio</a></li>
-    <li><a href="#leistungen"><i>002</i>Leistungen</a></li>
-    <li><a href="#arbeiten"><i>003</i>Arbeiten</a></li>
-    <li><a href="#atelier"><i>004</i>Atelier</a></li>
-    <li><a href="#anfrage"><i>005</i>Anfrage</a></li>
-  </ul>
-</header>
-
-<main id="top">
-  <div class="hero" id="start">
-    <div>
-      <svg class="emboss rv" viewBox="0 0 200 200" role="img" aria-label="Monogramm J.H.">
-        <circle cx="100" cy="100" r="96" fill="none" stroke="#efe7dc" stroke-width="1.6"/>
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#efe7dc" stroke-width=".8"/>
-        <text x="100" y="122" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="74" fill="#efe7dc">JH</text>
-      </svg>
-      <p class="label rv">Boutique-Atelier · Branding &amp; Webdesign</p>
-      <h1 class="serif split-words" style="margin-top:26px">Marken mit <em>Anspruch.</em></h1>
-      <div class="sub label rv"><span>Branding</span><span>Webdesign</span><span>Content</span></div>
-      <p class="loc label rv">Rhein-Main · Deutschlandweit</p>
-      <div class="cta rv">
-        <a class="btn fill" href="#anfrage">Projekt anfragen</a>
-        <a class="btn" href="#arbeiten">Arbeiten ansehen</a>
-      </div>
-    </div>
-    <span class="scrollcue" aria-hidden="true"></span>
+<div class="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98"/></svg>
+    <img src="img/mono-espresso.png" alt="" class="loader-mono">
   </div>
+  <p class="loader-word">J.H. · Digital Atelier</p>
+</div>
 
-  <section id="studio">
-    <div class="statement">
-      <p class="label rv">001 · Studio</p>
-      <p class="serif split-words" style="margin-top:30px">Eine Marke entsteht nicht im Logo, sondern im <em>Gefühl,</em> das sie hinterlässt.</p>
-      <p class="body rv">J.H. Digital Atelier gestaltet Markenauftritte, Webseiten und Bildwelten für Restaurants, Mode, Schmuck und Manufakturen. Ruhig, präzise und bis ins letzte Detail durchdacht, damit Ihre Marke so wertig wirkt, wie sie ist.</p>
-    </div>
-  </section>
+<header class="nav">
+  <a href="#top" class="nav-logo" aria-label="J.H. Digital Atelier – nach oben"><span class="seal"><img src="img/mono-espresso.png" alt=""></span><span class="nav-word">J.H. <em>Digital Atelier</em></span></a>
+  <nav class="nav-links" aria-label="Hauptnavigation">
+    <a href="#websites">Websites</a><a href="#projekte">Marken</a><a href="#feeds">Feeds</a><a href="#leistungen">Leistungen</a>
+  </nav>
+  <a href="#kontakt" class="btn btn-small">Anfrage</a>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="menu" aria-hidden="true" inert>
+  <a href="#websites">Websites</a><a href="#projekte">Marken</a><a href="#feeds">Feeds</a><a href="#leistungen">Leistungen</a><a href="#kontakt">Anfrage</a>
+  <p class="menu-foot">info@jenniferhawranekdigitalatelier.de</p>
+</div>
 
-  <section id="leistungen">
-    <div class="head">
-      <p class="label">002 · Leistungen</p>
-      <h2 class="serif split-words">Maßgeschneidert, <em>nicht</em> von der Stange.</h2>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="eyebrow reveal-up">Branding · Webdesign · Social Media</p>
+    <h1 class="h1">
+      <span class="line"><span>Marken &amp;</span></span>
+      <span class="line"><span>Websites,</span></span>
+      <span class="line"><span>die man <em class="script">fühlt.</em></span></span>
+    </h1>
+    <p class="lead reveal-up">Für Gründer:innen und Unternehmen: eine Marke mit Gefühl, eine Website, die verkauft, und ein Feed, der auffällt – alles aus einer Hand.</p>
+    <div class="hero-cta reveal-up">
+      <a href="#websites" class="btn">Arbeiten ansehen</a>
+      <a href="#kontakt" class="link">Projekt anfragen</a>
     </div>
-    <div class="services">
-      <article class="svc rv">
-        <span class="num">i.</span>
-        <h3>Branding &amp; Identität</h3>
-        <p>Konzept, Name, Logo und Farbwelt als ein durchdachtes System, das auf jedem Kanal gleich wertig wirkt.</p>
-        <ul><li>Markenkonzept</li><li>Logo &amp; Monogramm</li><li>Farben &amp; Typografie</li></ul>
-      </article>
-      <article class="svc rv">
-        <span class="num">ii.</span>
-        <h3>Webdesign &amp; Shops</h3>
-        <p>Individuelle Webseiten und Shopify-Shops mit ruhigen Animationen, schnell geladen und rechtssicher aufgesetzt.</p>
-        <ul><li>Website &amp; Onepager</li><li>Shopify-Shops</li><li>Domain, SEO &amp; Pflege</li></ul>
-      </article>
-      <article class="svc rv">
-        <span class="num">iii.</span>
-        <h3>Content &amp; Kampagnen</h3>
-        <p>Bildwelten, Kampagnenmotive und Instagram-Feeds mit rotem Faden, passend zu Ihrer Website.</p>
-        <ul><li>Kampagnenbilder</li><li>Instagram-Feeds</li><li>Reels &amp; Bewegtbild</li></ul>
-      </article>
-    </div>
-  </section>
+  </div>
+  <div class="hero-wall hstage" aria-hidden="true">
+    <div class="hring" id="hRing"></div>
+    <div class="hcap"><span class="hcap-k" id="hcapK"></span><span class="hcap-n" id="hcapN"></span></div>
+  </div>
+</section>
 
-  <section id="arbeiten">
-    <div class="head">
-      <p class="label">003 · Ausgewählte Arbeiten</p>
-      <h2 class="serif split-words">Marken, die <em>bleiben.</em></h2>
-    </div>
+<!-- WEBSITES -->
+<section class="websites" id="websites">
+  <div class="sec-head">
+    <p class="eyebrow">Websites</p>
+    <h2 class="h2">Seiten, die <em>verkaufen</em></h2>
+    <p class="sec-note">Ein Einblick in Websites und Shops aus dem Atelier – auf dem Laptop und dem Handy.</p>
+  </div>
+  <div class="slider" data-slider="web">
+    <div class="track" id="webTrack"></div>
+    <div class="slider-ui"><button class="arr prev" aria-label="Zurück">←</button><div class="dots"></div><button class="arr next" aria-label="Weiter">→</button></div>
+  </div>
+</section>
 
-    <article class="case">
-      <div>
-        <div class="meta rv"><span class="num">01</span><span class="label">Restaurant · Sizilianische Küche</span></div>
-        <h3 class="serif split-words">Ein Abend in <em>Sizilien.</em></h3>
-        <p class="rv">Ein Ristorante mit Familiengeschichte bekommt einen Auftritt, der nach Kerzenlicht und Tradition schmeckt: warme Bildwelt, ruhige Typografie, Speisekarte und Reservierung auf einen Blick.</p>
-        <div class="tags rv"><span>Webdesign</span><span>Bildwelt</span><span>Kampagnen</span></div>
-      </div>
-      <div class="media"><div class="frame rv"><div class="bar"><i></i><i></i><i></i></div><video data-src="media/graziella.mp4" poster="media/graziella.jpg" muted loop playsinline preload="none" aria-label="Bildschirmaufnahme der Restaurant-Website"></video></div></div>
-    </article>
+<section class="statement">
+  <p class="st-label">Das Atelier</p>
+  <p class="st-text" data-words>Eine Marke ist kein Logo. Sie ist das Gefühl, das bleibt, wenn jemand deinen Becher in der Hand hält, deine Website öffnet oder durch deinen Feed scrollt. Genau dieses Gefühl gestalte ich – von der ersten Idee bis zum letzten Pixel.</p>
+  <div class="st-sign"><span class="script">Jennifer</span><span>Gründerin, J.H. Digital Atelier</span></div>
+</section>
 
-    <article class="case">
-      <div>
-        <div class="meta rv"><span class="num">02</span><span class="label">Schmuck · Eigene Marke</span></div>
-        <h3 class="serif split-words">Für Momente, <em>die bleiben.</em></h3>
-        <p class="rv">Ein Schmuck-Shop, der sich anfühlt wie ein Besuch beim Juwelier: viel Ruhe, warme Goldtöne und Produktbilder, die jedes Stück wie ein Geschenk inszenieren.</p>
-        <div class="tags rv"><span>Shopify-Shop</span><span>Branding</span><span>Produktbilder</span></div>
-      </div>
-      <div class="media"><div class="frame rv"><div class="bar"><i></i><i></i><i></i></div><video data-src="media/luminoso.mp4" poster="media/luminoso.jpg" muted loop playsinline preload="none" aria-label="Bildschirmaufnahme des Schmuck-Shops"></video></div></div>
-    </article>
+<!-- STANDARD -->
+<section class="standard" id="standard">
+  <div class="sec-head">
+    <p class="eyebrow">Der Atelier-Standard</p>
+    <h2 class="h2">Was jede Website <em>mitbringt</em></h2>
+    <p class="sec-note">Nicht als Extra, sondern bei jedem Projekt selbstverständlich – damit du dich um dein Geschäft kümmern kannst, nicht um deine Website.</p>
+  </div>
+  <ol class="std-grid">
+    <li><span class="std-no">01</span><h3>Rechtlich sauber</h3><p>Impressum und Datenschutzerklärung mit deinen Daten, nach aktuellem Stand geprüft – ohne veraltete Links und Lücken.</p></li>
+    <li><span class="std-no">02</span><h3>Ohne Cookie-Banner</h3><p>Keine Cookies, kein Tracking, Schriften lokal eingebunden. Deine Gäste sehen sofort deine Seite statt eines Pop-ups.</p></li>
+    <li><span class="std-no">03</span><h3>Handy zuerst</h3><p>Jede Seite wird auf iPhone und PC geprüft, bevor du sie siehst. Nichts rutscht, nichts überlappt.</p></li>
+    <li><span class="std-no">04</span><h3>Bewegung mit Sinn</h3><p>Animationen, die dein Produkt zeigen: Scroll-Effekte, Galerien zum Wischen, Großansicht per Fingertipp.</p></li>
+    <li><span class="std-no">05</span><h3>Echte Bilder</h3><p>Deine eigenen Fotos, professionell veredelt – Licht, Farbe, Schärfe. Nichts Erfundenes, keine Stockfotos.</p></li>
+    <li><span class="std-no">06</span><h3>Schnell geladen</h3><p>Moderne Bildformate und kein unnötiger Code. Gut für deine Besucher – und für Google.</p></li>
+    <li><span class="std-no">07</span><h3>Bei Google sichtbar</h3><p>Saubere Überschriften, Beschreibungen und Vorschaubilder für Google, WhatsApp und Instagram.</p></li>
+    <li><span class="std-no">08</span><h3>Für alle lesbar</h3><p>Starke Kontraste, Bildbeschreibungen, Tastaturbedienung und ruhige Bewegung für alle, die es brauchen.</p></li>
+  </ol>
+  <div class="std-for"><span>Für</span><ul><li>Restaurants &amp; Cafés</li><li>Bäckereien &amp; Confiserien</li><li>Feinkost &amp; Wein</li><li>Handwerk &amp; Bad</li><li>Beauty &amp; Studios</li><li>Onlineshops</li></ul></div>
+</section>
 
-    <article class="case">
-      <div>
-        <div class="meta rv"><span class="num">03</span><span class="label">Kinder-Concept-Store · Shop</span></div>
-        <h3 class="serif split-words">Geschenke, die das <em>Herz</em> berühren.</h3>
-        <p class="rv">Ein liebevoller Kinder-Shop mit sanften Farben, klarer Kategorien-Führung und einer Bildsprache, die Eltern sofort vertrauen lässt.</p>
-        <div class="tags rv"><span>Shopify-Shop</span><span>Theme-Design</span><span>Rechtstexte</span></div>
-      </div>
-      <div class="media"><div class="frame rv"><div class="bar"><i></i><i></i><i></i></div><video data-src="media/zoia.mp4" poster="media/zoia.jpg" muted loop playsinline preload="none" aria-label="Bildschirmaufnahme des Kinder-Shops"></video></div></div>
-    </article>
+<!-- MARKEN -->
+<section class="projects" id="projekte">
+  <div class="sec-head">
+    <p class="eyebrow">Marken</p>
+    <h2 class="h2">Marken, die ich <em>gebaut</em> habe</h2>
+    <p class="sec-note">Konzeptmarken aus dem Atelier – mit Logo, Farbwelt, Verpackung und Feed. Wischen und antippen.</p>
+  </div>
+  <div class="slider" data-slider="brands">
+    <div class="track" id="prTrack"></div>
+    <div class="slider-ui"><button class="arr prev" aria-label="Zurück">←</button><div class="dots"></div><button class="arr next" aria-label="Weiter">→</button></div>
+  </div>
+</section>
 
-    <div class="more">
-      <span class="label">Weitere Einblicke</span>
-      <div class="band" aria-label="Weitere Arbeiten und Konzept-Entwürfe">
-        <div class="track" id="track"></div>
-      </div>
-      <p class="note">Konzept-Entwürfe sind nicht beauftragte Gestaltungsbeispiele. Einzelne Bildmotive in den gezeigten Projekten sind KI-generiert.</p>
+<!-- FEEDS -->
+<section class="feeds" id="feeds">
+  <div class="sec-head light">
+    <p class="eyebrow light">So könnte dein Feed aussehen</p>
+    <h2 class="h2 light">Ein Raster. <em>Eine Handschrift.</em></h2>
+    <p class="sec-note light">Logo, Produkt, Menschen und Muster in einem Raster, das zusammengehört. Antippen zum Vergrößern.</p>
+  </div>
+  <div class="fx" id="fx" aria-label="Beispiel-Feeds">
+    <div class="fx-sticky">
+      <div class="fx-stage"><div class="fx-ring" id="fxRing"></div></div>
+      <div class="fx-cap" aria-live="polite"><span class="fx-no" id="fxNo">01</span><span class="fx-name" id="fxName"></span><span class="fx-kind" id="fxKind"></span></div>
+      <div class="fx-bar"><i id="fxBar"></i></div>
     </div>
-  </section>
+  </div>
+  <div class="slider fx-fallback" data-slider="feeds">
+    <div class="track" id="feedTrack"></div>
+    <div class="slider-ui light"><button class="arr prev" aria-label="Zurück">←</button><div class="dots"></div><button class="arr next" aria-label="Weiter">→</button></div>
+  </div>
+</section>
 
-  <section id="atelier">
-    <div class="head">
-      <p class="label">004 · Atelier</p>
-      <p class="label" style="text-align:right">Persönlich · Bis ins Detail</p>
-    </div>
-    <div class="split">
-      <h2 class="serif big split-words">Zeit ist <em>Luxus.</em></h2>
-      <div class="rv">
-        <p>Hinter J.H. Digital Atelier stehe ich, Jennifer Hawranek. Jedes Projekt entsteht persönlich, und Sie sprechen vom ersten Gespräch bis zum Launch immer direkt mit mir.</p>
-        <p>Ich arbeite bewusst mit wenigen Kunden gleichzeitig. So bekommt jede Marke die Ruhe und Aufmerksamkeit, die ein hochwertiger Auftritt braucht.</p>
-        <p class="sig">Jennifer</p>
-      </div>
-    </div>
-  </section>
+<section class="services" id="leistungen">
+  <div class="sec-head">
+    <p class="eyebrow">Leistungen</p>
+    <h2 class="h2">Vom Logo bis zur <em>Website</em></h2>
+  </div>
+  <ul class="sv-list">
+    <li data-img="img/usucha-3.webp"><span class="sv-no">01</span><div><h3><a href='/branding-logo'>Branding &amp; Logo</a></h3><p>Name prüfen, Logo, Farben, Schriften, Muster – ein komplettes Markensystem, das überall funktioniert.</p></div><span class="sv-arrow">→</span></li>
+    <li data-img="img/web/luminoso-d0.webp"><span class="sv-no">02</span><div><h3><a href='/webdesign-hanau'>Webdesign &amp; Shops</a></h3><p>Animierte Websites und Shops, die auf Handy und PC perfekt aussehen. Rechtssicher, schnell und bei Google auffindbar.</p></div><span class="sv-arrow">→</span></li>
+    <li data-img="img/tacos-0.webp"><span class="sv-no">03</span><div><h3><a href='/instagram-feed-gestalten'>Social Media &amp; Feeds</a></h3><p>Feed-Konzept, Bildlook, Highlights und Posts – damit dein Profil auf den ersten Blick nach dir aussieht.</p></div><span class="sv-arrow">→</span></li>
+    <li data-img="img/altaglio-2.webp"><span class="sv-no">04</span><div><h3>Verpackung &amp; Print</h3><p>Becher, Tüten, Boxen, Sticker, Visitenkarten – deine Marke zum Anfassen.</p></div><span class="sv-arrow">→</span></li>
+  </ul>
+  <div class="sv-float" aria-hidden="true"><img alt=""></div>
+</section>
 
-  <section id="ablauf">
-    <div class="head">
-      <p class="label">Der Weg</p>
-      <h2 class="serif split-words">Vom ersten Gespräch zur <em>fertigen Marke.</em></h2>
-    </div>
-    <div class="steps">
-      <div class="step rv"><span class="num">01</span><h3>Kennenlernen</h3><p>Wir sprechen über Ihre Marke, Ihre Kunden und das, was Ihr Auftritt bewirken soll.</p></div>
-      <div class="step rv"><span class="num">02</span><h3>Konzept</h3><p>Moodboard, Farbwelt und Schriften. Sie sehen die Idee, bevor gebaut wird.</p></div>
-      <div class="step rv"><span class="num">03</span><h3>Gestaltung</h3><p>Website, Bildwelt und Texte in einem Guss, mit Ihren Rückmeldungen in jeder Phase.</p></div>
-      <div class="step rv"><span class="num">04</span><h3>Launch</h3><p>Domain, Impressum, Datenschutz und SEO. Danach bleibe ich auf Wunsch an Ihrer Seite.</p></div>
-    </div>
-  </section>
+<section class="process" id="ablauf">
+  <div class="sec-head">
+    <p class="eyebrow">Ablauf</p>
+    <h2 class="h2">So arbeiten <em>wir</em> zusammen</h2>
+  </div>
+  <ol class="pc-steps">
+    <li><span class="pc-dot"></span><span class="pc-no">01</span><h3>Kennenlernen</h3><p>Wir sprechen über dich, deine Kund:innen und dein Ziel. Kostenlos und unverbindlich.</p></li>
+    <li><span class="pc-dot"></span><span class="pc-no">02</span><h3>Konzept</h3><p>Du bekommst Moodboard, Farbwelt und erste Entwürfe – mit Vorher/Nachher, damit du siehst, wohin es geht.</p></li>
+    <li><span class="pc-dot"></span><span class="pc-no">03</span><h3>Gestaltung</h3><p>Logo, Website, Verpackung und Feed entstehen. Du gibst jeden Schritt frei.</p></li>
+    <li><span class="pc-dot"></span><span class="pc-no">04</span><h3>Launch</h3><p>Website geht online, Feed startet. Auf Wunsch betreue ich dich danach weiter.</p></li>
+  </ol>
+  <div class="pc-line" aria-hidden="true"><span></span></div>
+</section>
 
-  <section id="anfrage">
-    <p class="label rv">005 · Anfrage</p>
-    <h2 class="serif split-words" style="margin-top:26px">Erzählen Sie mir von <em>Ihrer Marke.</em></h2>
-    <p class="body rv">Schreiben Sie mir ein paar Zeilen zu Ihrem Vorhaben. Ich melde mich persönlich bei Ihnen.</p>
-    <div class="cta rv">
-      <a class="btn fill" href="mailto:info@jenniferhawranekdigitalatelier.de?subject=Projektanfrage%20J.H.%20Digital%20Atelier">Projekt anfragen</a>
-      <a class="btn" href="https://www.instagram.com/jh.digitalatelier/" target="_blank" rel="noopener">Instagram</a>
+<section class="faq" id="faq">
+  <div class="sec-head">
+    <p class="eyebrow">Fragen</p>
+    <h2 class="h2">Gut zu <em>wissen</em></h2>
+  </div>
+  <div class="faq-list"><details><summary>Für wen gestaltest du Websites und Marken?</summary><p>Für Restaurants, Pizzerien, Cafés, Läden, Online-Shops und Gründer:innen, die einen professionellen, einheitlichen Auftritt wollen.</p></details><details><summary>Wo sitzt das Atelier?</summary><p>Im Rhein-Main-Gebiet. Ich arbeite mit Kund:innen aus der ganzen Region und auf Wunsch komplett online.</p></details><details><summary>Wird meine Website bei Google gefunden?</summary><p>Jede Website bekommt technisches SEO: Seitentitel, Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten. Auf Wunsch richte ich auch die Google Search Console ein.</p></details><details><summary>Ist die Website rechtssicher?</summary><p>Impressum und Datenschutzerklärung werden nach aktuellem deutschen Recht erstellt, Schriften werden lokal eingebunden. Eine anwaltliche Beratung ersetzt das nicht.</p></details><details><summary>Was kostet ein Projekt?</summary><p>Das hängt vom Umfang ab. Nach einem kostenlosen Kennenlernen bekommst du ein persönliches Angebot.</p></details></div>
+</section>
+
+<section class="contact" id="kontakt">
+  <span class="seal seal-light"><img src="img/mono-cream.png" alt=""></span>
+  <p class="eyebrow light">Anfrage</p>
+  <h2 class="ct-title"><span class="line"><span>Dein Projekt?</span></span><span class="line"><span><em class="script">Schreib mir.</em></span></span></h2>
+  <p class="ct-lead">Erzähl mir kurz, was du vorhast – Branche, Ziel und Zeitrahmen reichen. Du bekommst ein persönliches Angebot, kostenlos und unverbindlich.</p>
+  <form class='ct-form' method='POST' name='anfrage' novalidate>
+    <input type="hidden" name="form-name" value="anfrage">
+    <p hidden><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="cf-row">
+      <label class="cf-f"><span>Name *</span><input name="name" autocomplete="name" required></label>
+      <label class="cf-f"><span>E-Mail *</span><input type="email" name="email" autocomplete="email" required></label>
     </div>
-    <a class="mail rv" href="mailto:info@jenniferhawranekdigitalatelier.de">info@jenniferhawranekdigitalatelier.de</a>
-  </section>
+    <div class="cf-row">
+      <label class="cf-f"><span>Unternehmen / Branche</span><input name="unternehmen" autocomplete="organization"></label>
+      <label class="cf-f"><span>Worum geht es?</span><select name="thema"><option>Website</option><option>Logo &amp; Branding</option><option>Instagram &amp; Feed</option><option>Alles zusammen</option><option>Noch unsicher</option></select></label>
+    </div>
+    <label class="cf-f"><span>Deine Nachricht *</span><textarea name="nachricht" rows="4" required placeholder="Kurz erzählen, was du vorhast – Branche, Ziel, Zeitrahmen."></textarea></label>
+    <label class="cf-check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href='/datenschutz' target='_blank'>Datenschutzerklärung</a> gelesen. Meine Angaben werden zur Beantwortung der Anfrage verwendet. *</span></label>
+    <p class="cf-err" role="alert" aria-live="polite"></p>
+    <button class="btn btn-light cf-send" type="submit">Anfrage senden</button>
+    <p class="cf-ok" hidden>Danke! Deine Anfrage ist da. Ich melde mich in Kürze bei dir.</p>
+  </form>
+  <div class="ct-actions">
+    <a class="link light" href="mailto:info@jenniferhawranekdigitalatelier.de?subject=Projektanfrage%20J.H.%20Digital%20Atelier">Lieber per E-Mail</a>
+    <a class="link light" href="https://www.instagram.com/jh.digitalatelier/" target="_blank" rel="noopener">Instagram @jh.digitalatelier</a>
+  </div>
+  <p class="ct-mail">info@jenniferhawranekdigitalatelier.de</p>
+</section>
 </main>
 
-<footer>
-  <span>© 2026 J.H. Digital Atelier</span>
-  <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/jh.digitalatelier/" target="_blank" rel="noopener">Instagram</a></nav>
+<footer class="footer">
+  <img src="img/logo-espresso.png" alt="J.H. Digital Atelier Logo" class="ft-logo">
+  <div class="ft-links"><a href='/impressum'>Impressum</a><a href='/datenschutz'>Datenschutz</a><a href="https://www.instagram.com/jh.digitalatelier/" target="_blank" rel="noopener">Instagram</a></div>
+  <p class="ft-copy">© 2026 J.H. Digital Atelier</p>
 </footer>
 
-<script src="vendor/lenis.min.js"></script>
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <div class="sh-bg"></div>
+  <div class="sh-panel">
+    <button class="sh-close" aria-label="Schließen">✕</button>
+    <div class="sh-head">
+      <p class="sh-kind" id="shKind"></p>
+      <h2 class="sh-title" id="shTitle"></h2>
+      <p class="sh-text" id="shText"></p>
+      <ul class="sh-tags" id="shTags"></ul>
+    </div>
+    <div class="sh-gallery" id="shGal"></div>
+  </div>
+</div>
 
-  /* Weitere Einblicke: Konzepte klar als solche gekennzeichnet */
-  var more=[
-    ['pyro','Streetwear','Eigene Marke'],['magnifio','Mode','Eigene Marke'],['bohemian','Beauty &amp; Massage','Konzept-Entwurf'],['lilly','Kosmetik','Konzept-Entwurf'],['kavos','Griechisches Restaurant','Konzept-Entwurf'],
-    ['kaffeekissen','Boutique-Hotel','Konzept-Entwurf'],['eichenhonig','Imkerei','Konzept-Entwurf'],['pastasciutta','Pasta-Bar','Konzept-Entwurf'],
-    ['hundesalon','Hundesalon','Konzept-Entwurf'],['wunderbar','Café','Konzept-Entwurf'],['wikinger','Traditionsrestaurant','Konzept-Entwurf']
-  ];
-  var html=more.map(function(m){return '<figure class="tile"><img src="media/'+m[0]+'.jpg" alt="'+m[1].replace('&amp;','und')+' – Startseite ('+m[2]+')" loading="lazy" width="960" height="600"><figcaption><b>'+m[1]+'</b><span>'+m[2]+'</span></figcaption></figure>';}).join('');
-  var track=document.getElementById('track');
-  track.innerHTML=html+html.replace(/<figure class="tile">/g,'<figure class="tile" aria-hidden="true">');
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Feed ansehen" hidden>
+  <button class="lb-close" aria-label="Schließen">✕</button>
+  <div class="lb-track" id="lbTrack"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
 
-  /* Headlines Wort für Wort */
-  document.querySelectorAll('.split-words').forEach(function(el){
-    el.classList.add('rv');
-    var i=0;
-    (function walk(n){
-      Array.from(n.childNodes).forEach(function(c){
-        if(c.nodeType===3){
-          var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
-          parts.forEach(function(p){
-            if(!p)return;
-            if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
-            var s=document.createElement('span');s.className='w';s.textContent=p;s.style.transitionDelay=(i++*70)+'ms';f.appendChild(s);
-          });
-          c.replaceWith(f);
-        }else if(c.nodeType===1)walk(c);
-      });
-    })(el);
-  });
-
-  /* Einblenden + Videos nur abspielen, wenn sichtbar */
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    });
-  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el,k){
-    if(!el.classList.contains('split-words')&&!el.style.transitionDelay){
-      var sib=el.parentElement?Array.from(el.parentElement.children).filter(function(c){return c.classList.contains('rv')}).indexOf(el):0;
-      el.style.transitionDelay=Math.max(0,sib)*90+'ms';
-    }
-    io.observe(el);
-  });
-  var vo=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
-      else v.pause();
-    });
-  },{threshold:.35});
-  document.querySelectorAll('video[data-src]').forEach(function(v){vo.observe(v);});
-
-  /* Navigation */
-  var nav=document.getElementById('nav'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
-  function setOpen(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.textContent=o?'Schließen':'Menü';}
-  burger.addEventListener('click',function(){setOpen(!menu.classList.contains('open'));});
-  menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-  addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-  function onScroll(){nav.classList.toggle('solid',scrollY>40);}
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var links=Array.from(menu.querySelectorAll('a'));
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
-  ['start','studio','leistungen','arbeiten','atelier','anfrage'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
-
-  /* Weiches Scrollen (Lenis), nicht bei reduzierter Bewegung */
-  if(!reduce&&window.Lenis){
-    var lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));}});
-    function raf(t){lenis.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#top'?0:-10});}});});
-  }
-})();
-</script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="main.js?v=20261210a" defer></script>
 </body>
 </html>

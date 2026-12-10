@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://jh-digital-atelier.vercel.app/sitemap.xml
+Disallow: /_quelle/
+Sitemap: https://jenniferhawranekdigitalatelier.de/sitemap.xml
