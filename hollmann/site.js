@@ -40,7 +40,7 @@
   const lbList = figs.map(f => { const im = f.querySelector('img'), c = f.querySelector('figcaption'); return { src: im.getAttribute('src'), alt: im.alt, cap: c ? c.textContent : im.alt }; });
   figs.forEach((f, i) => { f.addEventListener('click', () => window.LB && LB.open(lbList, i)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } }); });
 
-  /* Hero: der rote Lack zieht ab wie in der Lackierkabine – mit Glanzkante */
+  /* Hero: der Lack zieht ab wie in der Lackierkabine – mit Glanzkante */
   const heroIn = () => {
     gsap.timeline({ delay: .35 })
       .fromTo('.gloss', { xPercent: 0 }, { xPercent: 433, duration: 1.6, ease: 'power2.inOut' }, 0)
