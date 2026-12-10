@@ -32,12 +32,12 @@ const P = [
   tags:['Logo','Studio-Ausstattung','Textilien','Feed']}
 ];
 const WEB = [
- {id:'graziella',t:'Ristorante',k:'Sizilianische Küche · Reservierung'},
- {id:'luminoso',t:'Schmuck',k:'Onlineshop · Gold & Silber'},
- {id:'magnifio',t:'Mode',k:'Onlineshop · Damenmode'},
- {id:'zoia',t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke'},
- {id:'elisa',t:'Pizzeria',k:'Website-Entwurf · Speisekarte'},
- {id:'stamore',t:'App',k:'Digitale Stempelkarte · Wallet'}
+ {id:'graziella',t:'Ristorante',k:'Sizilianische Küche · Reservierung',u:'/projekt-restaurant-website',d:'Lust auf den Abend machen – und Reservierungen so vollständig annehmen, dass das Team nicht nachfragen muss.',c:['Hero-Video','Speisekarte als Text','Reservierung mit Gruppenregeln']},
+ {id:'luminoso',t:'Schmuck',k:'Onlineshop · Gold & Silber',u:'/projekt-schmuck-onlineshop',d:'Edel wirken, Feingehalte verständlich erklären und Geschenk-Käufern schnell das passende Stück zeigen.',c:['Geschenke nach Budget','Materialkunde','Gewährleistungs-Hinweis']},
+ {id:'magnifio',t:'Mode',k:'Onlineshop · Damenmode',u:'/projekt-mode-onlineshop',d:'Wie ein Modemagazin wirken – und trotzdem in wenigen Wischbewegungen zum Lieblingsteil führen.',c:['Editorial-Startseite','Wischbare Looks','Rabatt an der Kasse']},
+ {id:'zoia',t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke',u:'/projekt-kinder-onlineshop',d:'Herzlich statt bunt: Geschenkideen nach Anlass und die Namensgravur in drei einfachen Schritten.',c:['Geschenke nach Anlass','Gravur in 3 Schritten','Widerruf getestet']},
+ {id:'elisa',t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Handy zuerst']},
+ {id:'stamore',t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
 ];
 
 /* Hero-Wand */
@@ -85,7 +85,7 @@ const webTrack = document.getElementById('webTrack');
 webTrack.innerHTML = WEB.map(w=>`<article class="wcase">
   <div class="stage"><div class="laptop"><div class="screen">${[0,1,2,3].map(i=>`<img src="img/web/${w.id}-d${i}.webp?v=9" srcset="img/web/${w.id}-d${i}-720.webp?v=9 720w, img/web/${w.id}-d${i}.webp?v=9 1440w" sizes="(max-width: 900px) 82vw, 70vw" alt="${w.t}-Website, Ansicht ${i+1}" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div>
   <div class="phone"><div class="pscreen">${[0,1,2,3].map(i=>`<img src="img/web/${w.id}-m${i}.webp?v=9" srcset="img/web/${w.id}-m${i}-300.webp?v=9 300w, img/web/${w.id}-m${i}.webp?v=9 600w" sizes="(max-width: 900px) 23vw, 14vw" alt="" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div></div>
-  <div class="wmeta"><h3>${w.t}</h3><span>${w.k}</span></div></article>`).join('');
+  <div class="wmeta"><div class="wm-h"><h3>${w.t}</h3><span>${w.k}</span></div><p class="wm-d">${w.d}</p><ul class="wm-c">${w.c.map(x=>`<li>${x}</li>`).join('')}</ul>${w.u?`<a class="wm-l" href="${w.u}">Projekt-Einblick</a>`:''}</div></article>`).join('');
 /* Bildwechsel nur bei sichtbaren Websites, erst wenn das nächste Bild fertig geladen ist */
 const seen = new Set();
 const wio = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ seen.add(e.target); e.target.querySelectorAll('img').forEach(im=>im.loading='eager'); } else seen.delete(e.target); }),{rootMargin:'300px 0px'});

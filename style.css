@@ -288,7 +288,14 @@ em{font-style:italic;color:var(--cherry)}
 .screen img.on,.pscreen img.on{opacity:1;transform:none}
 .phone{position:absolute;right:0;bottom:0;width:22%;background:#1b1512;border-radius:22px;padding:2.2%;box-shadow:0 30px 60px -20px rgba(43,26,20,.6)}
 .pscreen{position:relative;aspect-ratio:9/19.5;overflow:hidden;border-radius:16px;background:#000}
-.wmeta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-right:6%}
+.wmeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px 40px;align-items:start;padding:22px 6% 0 0;border-top:1px solid var(--line)}
+.wm-h{display:flex;flex-direction:column;gap:6px}
+.wm-d{font-size:15px;line-height:1.6;color:var(--esp2);max-width:34em}
+.wm-c{list-style:none;display:flex;flex-wrap:wrap;gap:8px;grid-column:2}
+.wm-c li{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--line);border-radius:999px}
+.wm-l{grid-column:3;grid-row:1;align-self:start;font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid var(--cherry);color:var(--cherry);white-space:nowrap;transition:letter-spacing .5s var(--ease)}
+.wm-l:hover{letter-spacing:.3em}
+@media (max-width:900px){.wmeta{grid-template-columns:1fr;padding-right:0}.wm-c{grid-column:auto}.wm-l{grid-column:auto;grid-row:auto;justify-self:start}}
 .wmeta h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,40px)}
 .wmeta span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.7}
 /* Brand cards in slider */
