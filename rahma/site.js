@@ -82,20 +82,25 @@
     if (rainOn) raf = requestAnimationFrame(tick); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && rainOn) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); }));
   if (!rm) io.observe(stage);
+  const rg = $('.st-range');
+  const setP = v => { stage.style.setProperty('--p', v + '%'); rg.value = v; };
+  rg.addEventListener('input', () => setP(rg.value));
+  const cmpOn = () => { stage.classList.add('cmp-on'); rg.tabIndex = 0; const o = { v: 0 }; gsap.to(o, { v: 50, duration: 1.6, ease: 'expo.inOut', onUpdate: () => setP(o.v) }); };
   const heroIn = () => {
     gsap.from('.h1 .ln > span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .1, delay: .1 });
     gsap.from('.hero-head .eyebrow, .hero-side > *', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
     const st = { n: 0 };
-    gsap.timeline({ scrollTrigger: { trigger: stage, start: innerWidth > 860 ? 'top 92%' : 'top 75%' }, delay: .6 })
+    gsap.timeline({ scrollTrigger: { trigger: stage, start: innerWidth > 860 ? 'top 70%' : 'top 65%' }, delay: .3 })
       .from(stage, { clipPath: 'inset(8% 6% 8% 6% round 10px)', duration: 1.4, ease: 'expo.out' })
       .to({}, { duration: .6 })
       .fromTo(rows, { scaleY: 0, yPercent: -40 }, { scaleY: 1, yPercent: 0, duration: .5, ease: 'back.out(1.6)', stagger: .16 })
       .to(st, { n: N, duration: .16 * N, ease: 'none', onUpdate: () => { cnt.textContent = String(Math.round(st.n)).padStart(2, '0'); rainAmt = 1 - st.n / N * .95; } }, '<')
       .add(() => { stage.classList.add('done'); }, '-=.2')
-      .to({ a: 0 }, { a: 1, duration: 1, onUpdate() { rainAmt = .05 * (1 - this.progress()); }, onComplete: () => { rainOn = false; cx.clearRect(0, 0, W(), H()); } });
+      .to({ a: 0 }, { a: 1, duration: 1, onUpdate() { rainAmt = .05 * (1 - this.progress()); }, onComplete: () => { rainOn = false; cx.clearRect(0, 0, W(), H()); } })
+      .add(cmpOn, '-=.4');
   };
   const intro = $('#intro');
-  if (rm) { intro && intro.remove(); gsap.set(rows, { scaleY: 1 }); stage.classList.add('done'); cnt.textContent = N; }
+  if (rm) { intro && intro.remove(); gsap.set(rows, { scaleY: 1 }); stage.classList.add('done', 'cmp-on'); rg.tabIndex = 0; setP(50); cnt.textContent = N; }
   else if (document.documentElement.classList.contains('no-intro')) { intro && intro.remove(); heroIn(); }
   else {
     lenis && lenis.stop();
