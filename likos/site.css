@@ -225,7 +225,7 @@ section{position:relative}
   .hdr-cta{display:none}.menu-btn{margin-left:auto}
   .brand img{width:120px}
   .hero{padding:100px 0 60px}
-  .stage{aspect-ratio:4/3.4}
+  .stage{aspect-ratio:4/3}
   .st-count{font-size:11px}
   .intro,.lst,.mt,.cfg,.ref,.kt{padding:84px 0}.steps{padding:84px 0 20px}
   .intro-in,.kt-in,.mt-in{grid-template-columns:1fr}
@@ -256,3 +256,4 @@ section{position:relative}
 .lb-n{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
 html.lb-open{overflow:hidden}
 @media (max-width:780px){.lb-p,.lb-n{top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:none}.lb-p{left:calc(50% - 64px)}.lb-n{right:calc(50% - 64px)}.lb-f img{max-height:70svh}}
+.stage.lo .st-tag-old,.stage.hi.done .st-tag-new{opacity:0}

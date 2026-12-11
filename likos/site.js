@@ -64,7 +64,7 @@
   /* Hero: Naht für Naht geschweißt */
   const stage = $('.stage'), svg = $('.st-svg'), lines = $$('.st-svg .lines path'), dims = $$('.st-svg .dim path'), weld = $('.weld'), cnt = $('.st-count b'), rg = $('.st-range'), rp = $('.replay');
   const lens = lines.map(p => p.getTotalLength());
-  const setP = v => { stage.style.setProperty('--p', v + '%'); rg.value = v; };
+  const setP = v => { stage.style.setProperty('--p', v + '%'); rg.value = v; stage.classList.toggle('lo', v < 22); stage.classList.toggle('hi', v > 78); };
   rg.addEventListener('input', () => setP(rg.value));
   const cv = $('.sparks'), cx = cv.getContext('2d'); let parts = [], raf = 0, running = false;
   const dpr = () => Math.min(2, devicePixelRatio || 1);
