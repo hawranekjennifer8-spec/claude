@@ -71,6 +71,7 @@ section{position:relative}
 .mats button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border:1.5px solid var(--line);font:500 14px var(--sans);background:var(--white);transition:border-color .3s,background .3s,color .3s}
 .mats button i{width:26px;height:26px;background-size:cover;background-position:center}
 .mats button.on{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.mats button span{display:flex;flex-direction:column;line-height:1.15}.mats button small{font:400 11px var(--sans);opacity:.62;letter-spacing:.02em}
 .mats button:focus-visible{outline:2px solid var(--ink)}
 .st-cap{margin:0;font-size:14px;color:var(--mute);max-width:520px}.st-cap b{color:var(--ink)}
 

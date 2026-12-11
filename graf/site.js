@@ -57,7 +57,7 @@
   const dust = y => { const r = dc.getBoundingClientRect(), x = r.width / 2; for (let k = 0; k < 6; k++) parts.push({ x, y, vx: (Math.random() - .5) * 3.2, vy: (Math.random() - .7) * 1.6, l: 1, d: .012 + Math.random() * .02, s: Math.random() * 1.6 + .4, c: Math.random() < .5 ? '#ffffff' : '#d9d3c9' }); if (!raf) raf = requestAnimationFrame(loop); };
   let tl;
   const play = () => { tl && tl.kill(); const H = stage.getBoundingClientRect().height;
-    gsap.set([hl, hr], { rotateY: 0, opacity: 1, x: 0 }); gsap.set(cut, { scaleY: 0, opacity: 0 }); gsap.set(photo, { scale: 1.08 });
+    gsap.set([hl, hr], { rotateY: 0, opacity: 1, x: 0 }); gsap.set(photo, { opacity: 1 }); gsap.set(cut, { scaleY: 0, opacity: 0 }); gsap.set(photo, { scale: 1.08 });
     const o = { y: 0 };
     tl = gsap.timeline()
       .set(cut, { opacity: 1 })
@@ -69,8 +69,9 @@
       .to(photo, { scale: 1, duration: 2.2, ease: 'power3.out' }, '<')
       .to([hl, hr], { opacity: 0, duration: .5 }, '-=.6');
     return tl; };
-  $$('.mats button').forEach(b => b.addEventListener('click', () => { $$('.mats button').forEach(x => x.classList.toggle('on', x === b)); setTex(b.dataset.t); play(); }));
-  setTex('marmor');
+  $$('.mats button').forEach(b => b.addEventListener('click', () => { $$('.mats button').forEach(x => x.classList.toggle('on', x === b)); setTex(b.dataset.t); photo.src = `img/${b.dataset.p}.webp`; photo.alt = b.dataset.a; play(); }));
+  $$('.mats button').forEach(b => { const im = new Image(); im.src = `img/${b.dataset.p}.webp`; });
+  setTex('kochinsel');
 
   const heroIn = () => { gsap.from('.h1 .ln > span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .1 }); gsap.from('.hero-head .eyebrow, .st-foot > *', { y: 18, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .3 }); gsap.delayedCall(.6, play); };
   const intro = $('#intro');
