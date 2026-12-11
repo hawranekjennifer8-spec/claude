@@ -130,10 +130,9 @@ section{position:relative}
 .mt{padding:120px 0;background:var(--steel);color:#fff;overflow:hidden}
 .mt .eyebrow,.mt .h2 em{color:var(--teal-l)}.mt .sec-sub{color:rgba(255,255,255,.7)}
 .mt-in{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:center}
-.mt-pics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.mt-pics figure{margin:0;border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in}
+.mt-pics{position:relative;max-width:600px;justify-self:center;width:100%}
+.mt-pics figure{margin:0;border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in}.mt-pics img{scale:1.12}
 .mt-pics img{width:100%;height:100%;object-fit:cover}
-.mt-b{margin-top:80px!important}
 .mt-pics figcaption{position:absolute;left:-9999px}
 
 /* Schritte */
@@ -234,7 +233,6 @@ section{position:relative}
   .svc-view{grid-template-columns:1fr}
   .svc-imgs{aspect-ratio:4/3.6}
   .svc-list button{padding:16px 4px}
-  .mt-b{margin-top:40px!important}
   .st3{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .opts-ico{grid-template-columns:1fr 1fr}

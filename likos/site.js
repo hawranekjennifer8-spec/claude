@@ -126,8 +126,7 @@
   const fl = $('.flow'); const ln = document.createElement('i'); ln.className = 'flow-line'; fl.appendChild(ln);
   gsap.to(ln, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: fl, start: 'top 85%', end: 'top 45%', scrub: .6 } });
   gsap.from('.intro-img img', { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.intro-img', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.mt-a', { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.mt', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.mt-b', { yPercent: -6, rotation: 0 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.mt', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.mt-a img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.mt', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   const y = gsap.utils.toArray('.sos, .flow li, .svc-list button, .svc-view, .st3 li, .wiz, .r, .kt-list > div, .hours');
   gsap.set(y, { y: 30, opacity: 0 });
