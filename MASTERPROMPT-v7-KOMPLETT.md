@@ -299,6 +299,8 @@ Recherchiert bei IHK, IT-Recht Kanzlei und Händlerbund. Bei jeder neuen Seite g
 ## 8. QA vor jeder Abgabe (alles selbst prüfen)
 1. Screenshots von **jedem Abschnitt** bei 1440×900 und auf dem iPhone 13, außerdem 1280×720 und 1920×1080.
    - Prüfen: Überlappungen, Fokus, Schärfe, Wortumbrüche, Banner unter der Navi, Biene über Text.
+   - **Gerade (Standard seit 11.12.2026):** Senkrechte und Waagerechte in jedem Foto prüfen (Tore, Türen, Fassaden, Treppen, Geländer). Schiefe Handy-Perspektive per OpenCV-Homografie begradigen; Linien-Zeichnungen und Overlays nur exakt waagerecht/senkrecht und mit Überlagerung gegen das Foto prüfen.
+   - **Dubletten (Standard seit 11.12.2026):** Alle Fotos per Bildvergleich auf Doppelte prüfen, auch gedrehte Versionen (EXIF) desselben Fotos.
 2. Netzwerk-Check: **null Anfragen an fremde Hosts**, keine JS-Fehler, Impressum- und Datenschutz-Link vorhanden.
 3. JS-Syntax-Check (`node --check`), Lighthouse ≥ 90, LCP < 2,5 s, CLS < 0,1.
 4. Launch-Checkliste:
