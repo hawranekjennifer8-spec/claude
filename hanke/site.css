@@ -80,9 +80,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .story{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,64px);padding:48px 0;border-top:1px solid rgba(255,255,255,.14);align-items:start}
 .st-txt .no{font:500 13px var(--sans);letter-spacing:.12em;color:#FF8A6E}
 .st-txt h3{font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif);margin:8px 0 14px}
-.st-img{columns:2 220px;column-gap:16px}
-.st-img .ph{break-inside:avoid;margin:0 0 16px}
-.st-3{columns:3 180px}.st-4{columns:2 200px}
+.st-img{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.st-3{grid-template-columns:repeat(3,1fr)}
 .quote{font:italic 400 clamp(26px,2.6vw,36px)/1.25 var(--serif);color:#fff!important;max-width:28ch;margin:40px 0 0;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
 
 /* Fotos immer vollständig */
@@ -153,7 +152,7 @@ html.lb-open{overflow:hidden}
   .wrap{width:calc(100% - 36px)}
   .lgrid{grid-template-columns:1fr 1fr}
   .wgrid{columns:2;column-gap:10px}
-  .st-3,.st-4,.st-img{columns:2;column-gap:10px}
+  .st-3,.st-4,.st-img{grid-template-columns:1fr;gap:14px}
   .form{grid-template-columns:1fr}
   .tl li{grid-template-columns:78px 1fr;gap:12px}.tl b{font-size:26px}
 }
