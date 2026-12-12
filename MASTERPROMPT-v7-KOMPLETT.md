@@ -300,6 +300,9 @@ Recherchiert bei IHK, IT-Recht Kanzlei und Händlerbund. Bei jeder neuen Seite g
 1. Screenshots von **jedem Abschnitt** bei 1440×900 und auf dem iPhone 13, außerdem 1280×720 und 1920×1080.
    - Prüfen: Überlappungen, Fokus, Schärfe, Wortumbrüche, Banner unter der Navi, Biene über Text.
    - **Gerade (Standard seit 11.12.2026):** Senkrechte und Waagerechte in jedem Foto prüfen (Tore, Türen, Fassaden, Treppen, Geländer). Schiefe Handy-Perspektive per OpenCV-Homografie begradigen; Linien-Zeichnungen und Overlays nur exakt waagerecht/senkrecht und mit Überlagerung gegen das Foto prüfen.
+   - **Nie abgeschnitten (Pflicht seit 12.12.2026, Beanstandung Muth):** Galerie- und Referenzfotos immer vollständig zeigen (Masonry/`height:auto`), kein `object-fit:cover` mit anderem Seitenverhältnis, keine Span-Kacheln, die Fotos beschneiden. Automatisch prüfen: in `main` darf kein Bild mit cover und abweichendem Seitenverhältnis stehen (Ergebnis `cropped: []` auf Desktop und iPhone).
+   - **Gerade von Hand nachmessen:** Jedes Gebäude-/Innenraumfoto mit 20-px-Raster prüfen; automatische Korrekturen (VP-Keystone) sind unzuverlässig und werden ebenfalls nachgemessen. Nicht sauber begradigbar → Foto weglassen.
+   - **Hero echt und verständlich:** keine abstrakten Zeichnungen, die keiner erkennt. Hero zeigt ein echtes Foto des Betriebs, und die Animation erklärt das Handwerk (z. B. Rohputz → ausgemalt).
    - **Dubletten (Standard seit 11.12.2026):** Alle Fotos per Bildvergleich auf Doppelte prüfen, auch gedrehte Versionen (EXIF) desselben Fotos.
 2. Netzwerk-Check: **null Anfragen an fremde Hosts**, keine JS-Fehler, Impressum- und Datenschutz-Link vorhanden.
 3. JS-Syntax-Check (`node --check`), Lighthouse ≥ 90, LCP < 2,5 s, CLS < 0,1.
