@@ -10,7 +10,6 @@
 <meta name="theme-color" content="#141A3A">
 <meta property="og:title" content="Muth Malerbetrieb · Mainz seit 1960">
 <meta property="og:description" content="Malen, Putzen, Restaurieren – vom Ein-Zimmer-Anstrich bis zur Basilika.">
-<meta property="og:image" content="https://jh-konzept-muth.vercel.app/img/sterngewoelbe.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,16 +33,17 @@
     <div class="hero-l">
       <p class="eyebrow"><i></i>Maler · Stuckateur · Restaurierung</p>
       <h1 class="h1"><span class="ln"><span>Malen.</span></span><span class="ln"><span>Putzen.</span></span><span class="ln"><span><em>Restaurieren.</em></span></span></h1>
-    </div>
-    <div class="vault">
-      <canvas class="vault-cv" aria-label="Animation: Ein Sterngewölbe wird ausgemalt – erst die Rippen, dann der Kalkanstrich, die Begleitstriche und zuletzt der Schlussstein"></canvas>
-      <p class="hud" aria-live="polite"><span class="hud-step">Rippen</span></p>
-    </div>
-    <div class="hero-r">
       <p class="lead">Familienbetrieb in Mainz seit 1960 – vom Ein-Zimmer-Anstrich bis zur Basilika.</p>
       <div class="cta"><a class="btn btn-gold" href="#anfrage">Angebot anfragen</a><a class="btn btn-ghost" href="#kirchen">Kirchen &amp; Denkmal</a></div>
       <dl class="mini"><div><dt>3</dt><dd>Meister</dd></div><div><dt>10</dt><dd>Facharbeiter</dd></div><div><dt>3</dt><dd>Azubis</dd></div></dl>
     </div>
+    <figure class="vault">
+      <canvas class="vault-cv" role="img" aria-label="Echtes Foto eines Sterngewölbes, das von Muth ausgemalt wurde: Pinselstrich für Pinselstrich wird aus grauem Rohputz die fertige Ausmalung mit goldenen Rippen und Schlussstein"></canvas>
+      <figcaption>
+        <span class="hud"><span>Rohputz</span><span class="hud-bar"><i></i></span><span>Ausgemalt</span><b class="hud-pct">0 %</b></span>
+        <span class="cap">Sterngewölbe mit Rippen, Begleitstrichen und Schlussstein – ausgemalt von Muth.</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -100,14 +100,13 @@
     <h2 class="h2">Wo jeder Strich Geschichte hat.</h2>
     <p class="intro">Ausgeführt in Kirchen und historischen Gebäuden der Region – darunter die Basilika St. Martin in Bingen mit dem Barbara-Bau, die Katholische Kirche St. Pankratius in Mainz-Hechtsheim, die Kirchen in Gau-Weinheim, Wallertheim und Nierstein sowie das Rathaus Gonsenheim.</p>
     <div class="kgal">
-      <button class="kc kc-big" type="button" data-g="kirche" data-i="0"><img src="img/sterngewoelbe.webp" alt="Ausgemaltes Sterngewölbe mit goldenen Rippen und Schlusssteinen" width="800" height="534" loading="lazy"><span>Sterngewölbe · Rippen und Begleitstriche</span></button>
-      <button class="kc kc-tall" type="button" data-g="kirche" data-i="1"><img src="img/gewoelbe-wappen.webp" alt="Gewölbedecke mit farbig gefassten Rippen und Wappen" width="800" height="1214" loading="lazy"><span>Gewölbe mit Wappen</span></button>
-      <button class="kc kc-tall" type="button" data-g="kirche" data-i="2"><img src="img/altar.webp" alt="Gotischer Altarraum mit Hochaltar nach der Ausmalung" width="800" height="1214" loading="lazy"><span>Altarraum</span></button>
-      <button class="kc kc-wide" type="button" data-g="kirche" data-i="3"><img src="img/st-pankratius.webp" alt="Katholische Kirche St. Pankratius in Mainz-Hechtsheim mit roten Sandsteinfassungen" width="800" height="533" loading="lazy"><span>St. Pankratius, Mainz-Hechtsheim</span></button>
-      <button class="kc kc-tall" type="button" data-g="kirche" data-i="4"><img src="img/rathaus-gonsenheim.webp" alt="Rathaus Gonsenheim mit Renaissancegiebel und roten Fassungen" width="768" height="1163" loading="lazy"><span>Rathaus Gonsenheim</span></button>
-      <button class="kc kc-tall" type="button" data-g="kirche" data-i="5"><img src="img/kapelle.webp" alt="Kapellenraum mit Rundfenstern nach der Renovierung" width="800" height="1171" loading="lazy"><span>Kapelle</span></button>
-      <button class="kc kc-wide" type="button" data-g="kirche" data-i="6"><img src="img/nische.webp" alt="Maler arbeiten in einer Altarnische unter einem Rundbogen" width="800" height="563" loading="lazy"><span>Arbeiten in der Altarnische</span></button>
-      <button class="kc kc-tall" type="button" data-g="kirche" data-i="7"><img src="img/portal.webp" alt="Romanisches Sandsteinportal mit schmiedeeisernem Gitter" width="800" height="1151" loading="lazy"><span>Sandsteinportal</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="1"><img src="img/gewoelbe-wappen.webp" alt="Gewölbedecke mit farbig gefassten Rippen und Wappen" width="800" height="1214" loading="lazy"><span>Gewölbe mit Wappen</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="2"><img src="img/altar.webp" alt="Gotischer Altarraum mit Hochaltar nach der Ausmalung" width="800" height="1214" loading="lazy"><span>Altarraum</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="3"><img src="img/st-pankratius-2.webp" alt="Katholische Kirche St. Pankratius in Mainz-Hechtsheim mit roten Sandsteinfassungen" width="800" height="533" loading="lazy"><span>St. Pankratius, Mainz-Hechtsheim</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="4"><img src="img/rathaus-gonsenheim-2.webp" alt="Rathaus Gonsenheim mit Renaissancegiebel und roten Fassungen" width="777" height="1130" loading="lazy"><span>Rathaus Gonsenheim</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="5"><img src="img/kapelle.webp" alt="Kapellenraum mit Rundfenstern nach der Renovierung" width="800" height="1171" loading="lazy"><span>Kapelle</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="6"><img src="img/nische.webp" alt="Maler arbeiten in einer Altarnische unter einem Rundbogen" width="800" height="563" loading="lazy"><span>Arbeiten in der Altarnische</span></button>
+      <button class="kc" type="button" data-g="kirche" data-i="7"><img src="img/portal.webp" alt="Romanisches Sandsteinportal mit schmiedeeisernem Gitter" width="800" height="1151" loading="lazy"><span>Sandsteinportal</span></button>
     </div>
   </div>
 </section>
@@ -117,7 +116,7 @@
     <p class="kicker">Objekte</p>
     <h2 class="h2">Privat, öffentlich, gewerblich.</h2>
     <div class="ogrid">
-      <button class="oc" type="button" data-g="obj" data-i="0"><img src="img/altbau-strasse.webp" alt="Sanierter Altbau in Hechtsheim, Straßenseite" width="776" height="1167" loading="lazy"><span>Neu-Altbau Hechtsheim · Straßenseite</span></button>
+      <button class="oc" type="button" data-g="obj" data-i="0"><img src="img/altbau-strasse-2.webp" alt="Sanierter Altbau in Hechtsheim, Straßenseite" width="800" height="1167" loading="lazy"><span>Neu-Altbau Hechtsheim · Straßenseite</span></button>
       <button class="oc" type="button" data-g="obj" data-i="1"><img src="img/altbau-hof.webp" alt="Sanierter Altbau in Hechtsheim mit Fassadenanstrich" width="774" height="530" loading="lazy"><span>Neu-Altbau Hechtsheim</span></button>
       <button class="oc" type="button" data-g="obj" data-i="2"><img src="img/mfh-laubenheim.webp" alt="Mehrfamilienhaus in Laubenheim mit hellblauer Fassade" width="800" height="540" loading="lazy"><span>Mehrfamilienhaus Laubenheim</span></button>
       <button class="oc" type="button" data-g="obj" data-i="3"><img src="img/wohnanlage-hechtsheim.webp" alt="Private Wohnanlage in Mainz-Hechtsheim" width="800" height="540" loading="lazy"><span>Private Wohnanlage Hechtsheim</span></button>

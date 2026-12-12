@@ -20,11 +20,11 @@
 
   if (!RM) {
     gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
-    gsap.from('.hero .eyebrow, .hero-r > *', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
-    gsap.from('.vault', { scale: .92, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });
+    gsap.from('.hero .eyebrow, .hero .lead, .hero .cta, .hero .mini', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
+    gsap.from('.vault', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });
     const mob = matchMedia('(max-width: 900px)').matches;
     ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=110%' : '+=150%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
-      onUpdate: st => window.VAULT && window.VAULT.set(.42 + st.progress * .6) });
+      onUpdate: st => window.VAULT && window.VAULT.set(.3 + st.progress * .72) });
     $$('.h2').forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }));
     $$('.reveal-img').forEach(f => { gsap.fromTo(f, { clipPath: 'inset(100% 0 0 0 round 16px)' }, { clipPath: 'inset(0% 0 0 0 round 16px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 82%' } });
       gsap.fromTo($('img', f), { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 82%' } }); });

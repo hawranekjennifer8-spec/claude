@@ -64,8 +64,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec{padding:clamp(80px,11vw,150px) 0}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .txt p{max-width:56ch}
-.ph{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
-.ph img{width:100%;height:100%;object-fit:cover}
+.ph{margin:0;border-radius:16px;overflow:hidden;background:var(--paper-2)}
+.ph img{width:100%;height:auto}
 
 .tl{list-style:none;margin:clamp(60px,8vw,100px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
@@ -100,10 +100,10 @@ details[open] summary i{background:var(--lime);border-color:var(--lime)}details[
 .chips-f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 28px}
 .chips-f button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px;cursor:pointer;transition:all .3s}
 .chips-f button[aria-pressed=true]{background:var(--moos);color:var(--paper);border-color:var(--moos)}
-.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.rc{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;display:flex;flex-direction:column;gap:8px}
+.rgrid{columns:4 240px;column-gap:14px}
+.rc{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;display:flex;flex-direction:column;gap:8px;width:100%;break-inside:avoid;margin:0 0 16px}
 .rc[hidden]{display:none}
-.rc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;transition:transform .9s var(--ease)}
+.rc img{width:100%;height:auto;border-radius:12px;transition:transform .9s var(--ease)}
 .rc:hover img{transform:scale(1.015)}
 .rc span{font-size:13.5px;color:var(--mute);font-weight:500}
 
@@ -186,7 +186,7 @@ html.lb-open{overflow:hidden}
   .tl li{padding:4px 0 18px 34px}.tl li::before{top:8px}
   .plist{grid-template-columns:1fr;padding-left:0}
   .plans{grid-template-columns:1fr}
-  .rgrid{grid-template-columns:1fr 1fr}
+  .rgrid{columns:2}
   .kgrid{grid-template-columns:1fr 1fr}
   .cmp figcaption span:nth-child(2){display:none}
 }
@@ -195,7 +195,7 @@ html.lb-open{overflow:hidden}
   .h1{font-size:clamp(48px,14.5vw,80px)}
   .kgrid{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
-  .rgrid{gap:10px}.rc span{font-size:12.5px}
+  .rgrid{column-gap:10px}.rc span{font-size:12.5px}
   .acc summary{gap:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
