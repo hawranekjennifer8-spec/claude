@@ -1,0 +1,53 @@
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (!RM) {
+    lenis = new Lenis({ lerp: .085, anchors: { offset: -70 } }); window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  const hdr = $('.hdr'), bar = $('.progress i');
+  const onScroll = () => { hdr.classList.toggle('sc', scrollY > 10); const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const mb = $('.menu-btn'), mn = $('.mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); mn.hidden = !o; o ? lenis && lenis.stop() : lenis && lenis.start(); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) setMenu(false); });
+  $$('.nav a').forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
+
+  if (!RM) {
+    gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
+    gsap.from('.hero .eyebrow, .hero-r > *', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
+    gsap.from('.vault', { scale: .92, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });
+    const mob = matchMedia('(max-width: 900px)').matches;
+    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=110%' : '+=150%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
+      onUpdate: st => window.VAULT && window.VAULT.set(.42 + st.progress * .6) });
+    $$('.h2').forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }));
+    $$('.reveal-img').forEach(f => { gsap.fromTo(f, { clipPath: 'inset(100% 0 0 0 round 16px)' }, { clipPath: 'inset(0% 0 0 0 round 16px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 82%' } });
+      gsap.fromTo($('img', f), { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 82%' } }); });
+    gsap.from('.tl li', { x: -20, opacity: 0, duration: .9, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.tl', start: 'top 85%' } });
+    gsap.from('.lgrid li', { y: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.lgrid', start: 'top 85%' } });
+    $$('.strip, .kgal, .ogrid').forEach(g => gsap.from(g.children, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: g, start: 'top 85%' } }));
+    gsap.utils.toArray('.kc img').forEach(im => gsap.fromTo(im, { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  }
+  // Großansicht je Galerie
+  ['werk', 'kirche', 'obj'].forEach(g => { const bs = $$(`[data-g="${g}"]`), list = bs.map(b => ({ src: $('img', b).src, alt: $('img', b).alt, cap: ($('span', b) || {}).textContent || $('img', b).alt }));
+    bs.forEach((b, i) => b.addEventListener('click', () => LB.open(list, i))); });
+
+  // Anfrage → E-Mail-Programm
+  const f = $('#form'), err = $('.err', f);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.name.value.trim()) { err.textContent = 'Bitte geben Sie Ihren Namen an.'; f.name.focus(); return; }
+    if (!f.tel.value.trim() && !f.mail.value.trim()) { err.textContent = 'Bitte eine Telefonnummer oder E-Mail-Adresse angeben, damit wir antworten können.'; f.tel.focus(); return; }
+    err.textContent = '';
+    const L = [`Leistung: ${f.thema.value}`, `Objekt: ${f.obj.value}`]; if (f.ort.value.trim()) L.push(`Ort/PLZ: ${f.ort.value.trim()}`);
+    if (f.msg.value.trim()) L.push('', f.msg.value.trim());
+    L.push('', `Name: ${f.name.value.trim()}`); if (f.tel.value.trim()) L.push(`Telefon: ${f.tel.value.trim()}`); if (f.mail.value.trim()) L.push(`E-Mail: ${f.mail.value.trim()}`);
+    location.href = 'mailto:info@muth-malerbetrieb.de?subject=' + encodeURIComponent('Anfrage: ' + f.thema.value) + '&body=' + encodeURIComponent(L.join('\n'));
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
