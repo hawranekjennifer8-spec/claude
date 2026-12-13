@@ -18,14 +18,14 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) setMenu(false); });
   $$('.nav a').forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
 
-  // Hero: vier echte Fotos, jedes Bild schiebt sich gerade von unten auf den Stapel
+  // Hero: drei echte Fotos, jedes Bild schiebt sich gerade von unten auf den Stapel
   const cards = $$('.card'), steps = $$('.steps li'), rail = $('.rail i'), N = cards.length;
   let p = 0, target = 0, intro = 0, raf = 0, ST = null, cur = 0;
   const prevB = $('.cv-prev'), nextB = $('.cv-next'), cnt = $('.cv-count'), hint = $('.hint'), pad = n => String(n).padStart(2, '0');
   if (matchMedia('(pointer: coarse)').matches) { document.documentElement.classList.add('touch'); $('.hint-t').innerHTML = 'Wischen oder scrollen<br>für die nächsten Schritte'; }
   const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
   const render = () => {
-    const pos = p * (N - 1); // 0 … 3
+    const pos = p * (N - 1); // 0 … 2
     cards.forEach((c, i) => {
       const k = ease(pos - i + 1); // 0 unten (unsichtbar) → 1 liegt oben
       const over = Math.max(0, Math.min(1, pos - i)); // wie weit die nächste Karte darüber liegt
@@ -35,7 +35,7 @@
       c.style.zIndex = i;
     });
     cur = Math.min(N - 1, Math.round(pos));
-    cnt.textContent = pad(cur + 1) + ' / ' + pad(N); prevB.disabled = cur <= Math.round(intro * (N - 1)); nextB.disabled = cur === N - 1;
+    cnt.textContent = pad(cur + 1) + ' / ' + pad(N); prevB.disabled = cur === 0; nextB.disabled = cur === N - 1;
     steps.forEach((s, i) => s.classList.toggle('on', i <= cur));
     rail.style.transform = `scaleX(${p})`;
   };
@@ -53,8 +53,6 @@
   render();
   if (RM) { p = target = 1; render(); }
   else {
-    // Intro: Skizze → Werkstatt, damit sofort klar ist, dass ein Fenster entsteht
-    setTimeout(() => { gsap.to({ v: 0 }, { v: 1 / (N - 1), duration: 1.6, ease: 'power2.inOut', onUpdate() { intro = this.targets()[0].v; set(target); } }); }, 900);
     const mob = matchMedia('(max-width: 900px)').matches;
     ST = ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=170%' : '+=230%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
       onUpdate: st => { if (st.progress > .05) hint.classList.add('off'); set(st.progress > .01 ? st.progress : 0); } });
