@@ -56,12 +56,15 @@
   const set = v => { target = Math.max(intro, Math.min(1, v)); if (!raf) raf = requestAnimationFrame(loop); };
   build(); render();
   let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; build(); render(); } });
+  const hint = $('.hint');
+  if (matchMedia('(pointer: coarse)').matches) { document.documentElement.classList.add('touch'); $('.hint-t').textContent = 'Nach oben wischen – der Zollstock misst nach'; }
+  photo.style.cursor = 'zoom-in'; photo.addEventListener('click', () => LB.open([{ src: photo.src, alt: photo.alt, cap: 'Bücherregal in Weiß mit integrierter Beleuchtung' }], 0));
   if (RM) { p = target = 1; render(); }
   else {
     setTimeout(() => { gsap.to({ v: 0 }, { v: 2 / (N - 1), duration: 1.8, ease: 'power2.inOut', onUpdate() { intro = this.targets()[0].v; set(target); } }); }, 700);
     const mob = matchMedia('(max-width: 900px)').matches;
     ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=160%' : '+=210%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
-      onUpdate: st => set(st.progress > .01 ? st.progress * 1.08 : 0) });
+      onUpdate: st => { if (st.progress > .05) hint.classList.add('off'); set(st.progress > .01 ? st.progress * 1.08 : 0); } });
     gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
     gsap.from('.hero .eyebrow, .hero .lead, .hero .cta', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
     gsap.from('.measure', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });

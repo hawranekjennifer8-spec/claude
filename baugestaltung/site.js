@@ -20,7 +20,9 @@
 
   // Hero: Fotos der Klappläden liegen in der Tiefe hintereinander; beim Scrollen rückt das nächste nach vorn
   const cards = $$('.cf'), caps = $$('.fcap li'), rail = $('.rail i'), N = cards.length;
-  let p = 0, target = 0, raf = 0;
+  let p = 0, target = 0, raf = 0, ST = null, cur = 0, seen = false;
+  const prevB = $('.cv-prev'), nextB = $('.cv-next'), cnt = $('.cv-count'), hint = $('.hint'), pad = n => String(n).padStart(2, '0');
+  if (matchMedia('(pointer: coarse)').matches) { document.documentElement.classList.add('touch'); $('.hint-t').innerHTML = 'Wischen oder scrollen<br>für die nächsten Bilder'; }
   const render = () => {
     const pos = p * (N - 1), mob = innerWidth < 900;
     cards.forEach((c, i) => {
@@ -31,18 +33,30 @@
       c.style.zIndex = 100 - Math.round(a * 10);
       c.style.filter = a < .5 ? 'none' : `saturate(${Math.max(.35, 1 - a * .4).toFixed(2)})`;
     });
-    const cur = Math.round(pos);
+    cur = Math.round(pos);
+    cards.forEach((c, i) => c.classList.toggle('cur', i === cur));
+    cnt.textContent = pad(cur + 1) + ' / ' + pad(N); prevB.disabled = cur === 0; nextB.disabled = cur === N - 1;
+    if (p > .06 && !seen) { seen = true; hint.classList.add('off'); }
     caps.forEach((s, i) => { s.classList.toggle('on', i <= cur); s.classList.toggle('cur', i === cur); });
     rail.style.transform = `scaleX(${p})`;
   };
   const loop = () => { const d = target - p; if (Math.abs(d) > .0008) { p += d * .1; render(); raf = requestAnimationFrame(loop); } else { p = target; render(); raf = 0; } };
   const set = v => { target = Math.max(0, Math.min(1, v)); if (!raf) raf = requestAnimationFrame(loop); };
+  const goTo = i => { i = Math.max(0, Math.min(N - 1, i)); if (RM || !ST) { p = target = i / (N - 1); render(); return; }
+    const y = ST.start + (i / (N - 1)) / 1.06 * (ST.end - ST.start) + (i ? 2 : 0);
+    lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+  prevB.addEventListener('click', () => goTo(cur - 1)); nextB.addEventListener('click', () => goTo(cur + 1));
+  const heroList = cards.map(c => { const im = $('img', c); return { src: im.src, alt: im.alt, cap: im.alt }; });
+  cards.forEach((c, i) => c.addEventListener('click', () => i === cur ? LB.open(heroList, i) : goTo(i)));
+  let tx = 0, ty = 0; const stg = $('.cstage');
+  stg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  stg.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goTo(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
   render();
   let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; render(); masonry(); } });
   if (RM) { p = target = 0; render(); }
   else {
     const mob = matchMedia('(max-width: 900px)').matches;
-    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=220%' : '+=260%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
+    ST = ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=220%' : '+=260%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
       onUpdate: st => set(st.progress > .01 ? st.progress * 1.06 : 0) });
     gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
     gsap.from('.hero .eyebrow, .hero .lead, .hero .cta', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });

@@ -20,7 +20,9 @@
 
   // Hero: vier echte Fotos, jedes Bild schiebt sich gerade von unten auf den Stapel
   const cards = $$('.card'), steps = $$('.steps li'), rail = $('.rail i'), N = cards.length;
-  let p = 0, target = 0, intro = 0, raf = 0;
+  let p = 0, target = 0, intro = 0, raf = 0, ST = null, cur = 0;
+  const prevB = $('.cv-prev'), nextB = $('.cv-next'), cnt = $('.cv-count'), hint = $('.hint'), pad = n => String(n).padStart(2, '0');
+  if (matchMedia('(pointer: coarse)').matches) { document.documentElement.classList.add('touch'); $('.hint-t').innerHTML = 'Wischen oder scrollen<br>für die nächsten Schritte'; }
   const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
   const render = () => {
     const pos = p * (N - 1); // 0 … 3
@@ -32,20 +34,30 @@
       c.style.opacity = i === 0 ? 1 - over * .55 : Math.min(1, k * 1.4) * (1 - over * .55);
       c.style.zIndex = i;
     });
-    const cur = Math.min(N - 1, Math.round(pos));
+    cur = Math.min(N - 1, Math.round(pos));
+    cnt.textContent = pad(cur + 1) + ' / ' + pad(N); prevB.disabled = cur <= Math.round(intro * (N - 1)); nextB.disabled = cur === N - 1;
     steps.forEach((s, i) => s.classList.toggle('on', i <= cur));
     rail.style.transform = `scaleX(${p})`;
   };
   const loop = () => { const d = target - p; if (Math.abs(d) > .0008) { p += d * .12; render(); raf = requestAnimationFrame(loop); } else { p = target; render(); raf = 0; } };
   const set = v => { target = Math.max(intro, Math.min(1, v)); if (!raf) raf = requestAnimationFrame(loop); };
+  const goTo = i => { i = Math.max(0, Math.min(N - 1, i)); hint.classList.add('off'); if (RM || !ST) { p = target = i / (N - 1); render(); return; }
+    const y = ST.start + (i / (N - 1)) * (ST.end - ST.start) + (i ? 2 : 0);
+    lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+  prevB.addEventListener('click', () => goTo(cur - 1)); nextB.addEventListener('click', () => goTo(cur + 1));
+  const heroList = cards.map(c => { const im = $('img', c); return { src: im.src, alt: im.alt, cap: im.alt }; });
+  cards.forEach((c, i) => { c.style.cursor = 'zoom-in'; c.addEventListener('click', () => LB.open(heroList, cur)); });
+  let tx = 0, ty = 0; const stg = $('.stage');
+  stg.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  stg.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goTo(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
   render();
   if (RM) { p = target = 1; render(); }
   else {
     // Intro: Skizze → Werkstatt, damit sofort klar ist, dass ein Fenster entsteht
     setTimeout(() => { gsap.to({ v: 0 }, { v: 1 / (N - 1), duration: 1.6, ease: 'power2.inOut', onUpdate() { intro = this.targets()[0].v; set(target); } }); }, 900);
     const mob = matchMedia('(max-width: 900px)').matches;
-    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=170%' : '+=230%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
-      onUpdate: st => set(st.progress > .01 ? st.progress : 0) });
+    ST = ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=170%' : '+=230%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
+      onUpdate: st => { if (st.progress > .05) hint.classList.add('off'); set(st.progress > .01 ? st.progress : 0); } });
     gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
     gsap.from('.hero .eyebrow, .hero .lead, .hero .cta', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
     gsap.from('.stack', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });
