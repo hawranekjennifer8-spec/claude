@@ -54,8 +54,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Hero: Klappläden auf der Werkbank – Fotofolge in der Tiefe */
 .hero-pin{position:relative;min-height:100svh;display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:center;padding:calc(var(--hh) + 30px) max(24px,calc((100vw - 1240px)/2)) 34px}
 .flow{margin:0;min-width:0}
-.cstage{position:relative;height:min(62svh,600px);perspective:1500px;perspective-origin:50% 45%;overflow:hidden;border-radius:10px}
-.cf{position:absolute;top:0;bottom:0;left:50%;width:calc(min(62svh,600px)*.75);margin-left:calc(min(62svh,600px)*-.375);display:flex;align-items:center;justify-content:center;will-change:transform,opacity;transform-style:preserve-3d}
+.cstage{position:relative;height:min(54svh,500px);perspective:1500px;perspective-origin:50% 45%;overflow:hidden;border-radius:10px}
+.cf{position:absolute;top:0;bottom:0;left:4%;right:4%;display:flex;align-items:center;justify-content:center;will-change:transform,opacity;transform-style:preserve-3d}
 .cf img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 60px rgba(31,26,27,.28)}
 .fcap{margin-top:18px}
 .fcap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:13.5px;line-height:1.35;color:var(--mute)}
@@ -75,10 +75,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .story{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,64px);padding:48px 0;border-top:1px solid var(--line);align-items:start}
 .st-txt .no{font:600 13px var(--sans);letter-spacing:.12em;color:var(--blue)}
-.st-txt h3{font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif);margin:8px 0 14px}
+.st-txt h3{font:500 clamp(26px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em;margin:8px 0 14px}
 .st-txt p{color:var(--mute);margin:0}
 .st-img{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
 .st-3{grid-template-columns:repeat(3,1fr)}
+.st-4{grid-template-columns:repeat(4,1fr)}
 .st-img .ph img{max-height:min(78svh,620px);width:auto;max-width:100%;margin-inline:auto}
 .st-img .ph span{text-align:center}
 
@@ -162,8 +163,7 @@ html.lb-open{overflow:hidden}
   .brand img{height:36px}
   .hero-pin{grid-template-columns:1fr;align-content:start;gap:22px;padding:calc(var(--hh) + 60px) 20px 30px}
   .flow{order:-1}
-  .cstage{height:min(46svh,400px)}
-  .cf{width:calc(min(46svh,400px)*.75);margin-left:calc(min(46svh,400px)*-.375)}
+  .cstage{height:min(34svh,60vw)}
   .fcap ol{grid-template-columns:1fr}
   .fcap li{display:none}.fcap li.cur{display:block}
   .sv{grid-template-columns:1fr}.sv:nth-child(2) .ph{order:0}
