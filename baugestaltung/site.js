@@ -1,0 +1,89 @@
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (!RM) {
+    lenis = new Lenis({ lerp: .085, anchors: { offset: -70 } }); window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  const hdr = $('.hdr'), bar = $('.progress i');
+  const onScroll = () => { hdr.classList.toggle('sc', scrollY > 10); const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const mb = $('.menu-btn'), mn = $('.mnav');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); mn.hidden = !o; o ? lenis && lenis.stop() : lenis && lenis.start(); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) setMenu(false); });
+  $$('.nav a').forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
+
+  // Hero: Fotos der Klappläden liegen in der Tiefe hintereinander; beim Scrollen rückt das nächste nach vorn
+  const cards = $$('.cf'), caps = $$('.fcap li'), rail = $('.rail i'), N = cards.length;
+  let p = 0, target = 0, raf = 0;
+  const render = () => {
+    const pos = p * (N - 1), mob = innerWidth < 900;
+    cards.forEach((c, i) => {
+      const d = i - pos, a = Math.abs(d), sg = Math.sign(d);
+      const x = d * (mob ? 62 : 52), ry = -sg * Math.min(a, 1.4) * 34, z = -Math.min(a, 2.5) * (mob ? 160 : 240);
+      c.style.transform = `translate3d(${x}%,0,${z}px) rotateY(${ry}deg)`;
+      c.style.opacity = Math.max(0, 1 - Math.max(0, a - .15) * .42).toFixed(3);
+      c.style.zIndex = 100 - Math.round(a * 10);
+      c.style.filter = a < .5 ? 'none' : `saturate(${Math.max(.35, 1 - a * .4).toFixed(2)})`;
+    });
+    const cur = Math.round(pos);
+    caps.forEach((s, i) => { s.classList.toggle('on', i <= cur); s.classList.toggle('cur', i === cur); });
+    rail.style.transform = `scaleX(${p})`;
+  };
+  const loop = () => { const d = target - p; if (Math.abs(d) > .0008) { p += d * .1; render(); raf = requestAnimationFrame(loop); } else { p = target; render(); raf = 0; } };
+  const set = v => { target = Math.max(0, Math.min(1, v)); if (!raf) raf = requestAnimationFrame(loop); };
+  render();
+  let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; render(); masonry(); } });
+  if (RM) { p = target = 0; render(); }
+  else {
+    const mob = matchMedia('(max-width: 900px)').matches;
+    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: mob ? '+=220%' : '+=260%', pin: '.hero-pin', pinSpacing: true, anticipatePin: 1,
+      onUpdate: st => set(st.progress > .01 ? st.progress * 1.06 : 0) });
+    gsap.from('.h1 .ln>span', { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .1 });
+    gsap.from('.hero .eyebrow, .hero .lead, .hero .cta', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .4 });
+    gsap.from('.flow', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .1 });
+    $$('.h2').forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' } }));
+    gsap.from('.facts > div', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.facts', start: 'top 88%' } });
+    $$('.sv').forEach(s => gsap.from(s.children, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: s, start: 'top 80%' } }));
+    $$('.story, .nw, .sk').forEach(s => gsap.from($$('.st-txt, .ph, h3, p', s), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: s, start: 'top 82%' } }));
+    gsap.from('.pts li', { x: -20, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.pts', start: 'top 85%' } });
+  }
+
+  // Arbeiten: Spalten-Masonry per Skript (in jedem Browser gleich, kein Bild wird beschnitten)
+  const mas = $('#mas'), items = $$('.gi', mas);
+  function masonry() {
+    const n = innerWidth < 560 ? 2 : innerWidth < 1000 ? 3 : 4;
+    mas.querySelectorAll('.col').forEach(c => c.remove());
+    const cols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'col'; mas.appendChild(d); return d; }), h = Array(n).fill(0);
+    items.forEach(it => { if (it.hidden) { cols[0].appendChild(it); return; } const im = $('img', it), r = +im.getAttribute('height') / +im.getAttribute('width'); const k = h.indexOf(Math.min(...h)); cols[k].appendChild(it); h[k] += r + .12; });
+    ScrollTrigger.refresh();
+  }
+  masonry();
+  const chips = $$('.chips button');
+  chips.forEach(c => c.addEventListener('click', () => { const k = c.dataset.f; chips.forEach(x => x.setAttribute('aria-pressed', x === c)); items.forEach(it => it.hidden = !(k === 'all' || it.dataset.k === k)); masonry();
+    if (!RM) gsap.fromTo(items.filter(i => !i.hidden), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .02 }); }));
+  if (!RM) gsap.from(items, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .02, scrollTrigger: { trigger: mas, start: 'top 85%' } });
+
+  // Großansicht je Gruppe (bei den Arbeiten nur die sichtbaren)
+  ['s', 'k', 'r', 'o', 'n'].forEach(k => { const all = $$(`[data-g="${k}"]`); all.forEach((b, i) => b.addEventListener('click', () => LB.open(all.map(x => ({ src: $('img', x).src, alt: $('img', x).alt, cap: ($('span', x) || {}).textContent || $('img', x).alt })), i))); });
+  $$('[data-g="a"]').forEach(b => b.addEventListener('click', () => { const vis = items.filter(i => !i.hidden).map(i => $('.ph', i)); LB.open(vis.map(x => ({ src: $('img', x).src, alt: $('img', x).alt, cap: $('img', x).alt })), vis.indexOf(b)); }));
+
+  // Anfrage → E-Mail-Programm
+  const f = $('#form'), err = $('.err', f);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.name.value.trim()) { err.textContent = 'Bitte geben Sie Ihren Namen an.'; f.name.focus(); return; }
+    if (!f.tel.value.trim() && !f.mail.value.trim()) { err.textContent = 'Bitte eine Telefonnummer oder E-Mail-Adresse angeben, damit wir antworten können.'; f.tel.focus(); return; }
+    err.textContent = '';
+    const L2 = [`Thema: ${f.thema.value}`, `Gebäude: ${f.obj.value}`]; if (f.ort.value.trim()) L2.push(`Ort/PLZ: ${f.ort.value.trim()}`);
+    if (f.msg.value.trim()) L2.push('', f.msg.value.trim());
+    L2.push('', `Name: ${f.name.value.trim()}`); if (f.tel.value.trim()) L2.push(`Telefon: ${f.tel.value.trim()}`); if (f.mail.value.trim()) L2.push(`E-Mail: ${f.mail.value.trim()}`);
+    location.href = 'mailto:info@baugestaltung.de?subject=' + encodeURIComponent('Anfrage: ' + f.thema.value) + '&body=' + encodeURIComponent(L2.join('\n'));
+  });
+  addEventListener('load', () => { render(); ScrollTrigger.refresh(); });
+})();
