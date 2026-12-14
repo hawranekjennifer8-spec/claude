@@ -1,0 +1,54 @@
+@font-face{font-family:Bodoni;src:url(f/bodoni.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Bodoni;src:url(f/bodoni-i.woff2) format("woff2");font-style:italic;font-weight:400 900}
+@font-face{font-family:Manrope;src:url(f/manrope.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Inter;src:url(f/inter.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;color:#2A1E17;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#F4EEE6;padding:0 20mm;page-break-after:always;break-after:page}
+.logo{position:absolute;left:165.4mm;top:13.4mm;width:24.4mm}
+.sender{position:absolute;top:45.2mm;left:20mm;width:85mm;font-size:6.6pt;color:#8A7A6E;padding-bottom:1.3mm;border-bottom:.25mm solid #CDBFB2;font-weight:450}
+.rec{position:absolute;top:52.6mm;left:20mm;font-size:10.6pt;line-height:1.42;font-weight:450}
+.date{position:absolute;top:55.4mm;right:20.3mm;font-size:9.6pt;color:#8A7A6E;font-weight:450}
+.eye{margin-top:90mm;font-size:7.6pt;letter-spacing:.24em;font-weight:700;color:#8B5E3C}
+h1{font-family:Bodoni;font-weight:400;font-size:24pt;line-height:1.1;margin:1mm 0 2mm;letter-spacing:-.005em;font-variation-settings:"opsz" 28}
+h1 em{color:#8B5E3C}
+.txt{font-size:9.4pt;line-height:1.42;margin-bottom:1.6mm;font-weight:450}
+.found{background:#F7E6E1;border-left:.7mm solid #A8322A;border-radius:0 2mm 2mm 0;padding:2.6mm 4.4mm 1.4mm 4.6mm;margin-top:.6mm}
+.fh{font-size:7.4pt;letter-spacing:.2em;font-weight:700;color:#A8322A;padding-bottom:1.6mm;border-bottom:.25mm solid #E4C3BA}
+.found ol{list-style:none}
+.found li{display:flex;gap:3mm;font-size:9pt;line-height:1.36;padding:1mm 0;border-bottom:.25mm solid #E9CFC7;font-weight:450}
+.found li:last-child{border-bottom:0}
+.found li i{font-family:Bodoni;font-size:15pt;line-height:1;color:#A8322A;width:4mm;flex:none;margin-top:-.2mm}
+.found li b{color:#8E2A22;font-weight:700}
+.ok{margin:1.2mm 0 2mm;background:#2E6B3F;color:#fff;border-radius:2mm;padding:2.2mm 4.6mm;font-size:10pt;font-weight:700;display:flex;align-items:center;gap:3.4mm}
+.ck{width:5mm;height:5mm;border-radius:50%;background:#fff;flex:none;position:relative}
+.ck::after{content:"";position:absolute;left:1.55mm;top:1.05mm;width:1.4mm;height:2.4mm;border:solid #2E6B3F;border-width:0 .55mm .55mm 0;transform:rotate(45deg)}
+.show{display:flex;align-items:center;gap:3mm;margin-top:2mm}
+.desk{width:55mm;aspect-ratio:1440/900;border-radius:1.6mm;overflow:hidden;border:.6mm solid #D9CDC0;flex:none;box-shadow:0 1mm 3mm rgba(30,22,18,.18)}
+.desk img,.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone{width:13.4mm;height:28.4mm;border-radius:2.8mm;overflow:hidden;border:.9mm solid #1E1612;flex:none;margin:0 3mm 0 1.6mm}
+.qrc{flex:1;background:#1E1612;color:#fff;border-radius:2.4mm;padding:2.6mm 3mm;display:flex;gap:3mm;align-items:center}
+.qrw{background:#fff;border-radius:1.6mm;padding:2.2mm;flex:none}
+.qrw img{width:18mm;display:block}
+.qt{font-family:Inter;line-height:1.3}
+.q1{font-size:8.2pt;font-weight:600}
+.qu{font-size:7.2pt;color:#CFC4B9;margin:.5mm 0 1mm}
+.badge{display:inline-block;white-space:nowrap;border:.3mm solid #CFC4B9;border-radius:1mm;padding:.5mm 1.2mm;font-size:5.6pt;letter-spacing:.08em;font-weight:600}
+.qs{font-size:6.1pt;color:#B8ACA1;margin:.7mm 0 .6mm}
+.qt ul{list-style:none;font-size:7pt}
+.qt li{padding-left:3mm;position:relative;line-height:1.38}
+.qt li::before{content:"";position:absolute;left:0;top:1.3mm;width:1.5mm;height:1.5mm;border-radius:50%;background:#E0644F}
+.card{margin-top:3mm;background:#FBF8F3;border:.35mm solid #DDD2C6;border-radius:2.6mm;padding:2.8mm 5mm;display:flex;align-items:center;gap:5mm}
+.cl{flex:none;width:56mm}
+.ce{font-family:Bodoni;font-size:24pt;line-height:1;font-variation-settings:"opsz" 28}
+.cs{white-space:nowrap;font-size:6.4pt;letter-spacing:.2em;color:#8A7A6E;margin-top:1.4mm;font-weight:500}
+.cr{font-size:8.5pt;line-height:1.38;font-weight:450}
+.cr b{font-weight:700}.mut{color:#8A7A6E}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3mm;padding-bottom:1mm;border-bottom:.25mm solid #CDBFB2}
+.sig p{font-size:9.6pt;font-weight:450}
+.sig .name{font-family:Bodoni;font-style:italic;font-size:18pt;line-height:1.15}
+.ct{text-align:right}.ct p{font-size:8.6pt;line-height:1.42;color:#2A1E17}.ct .b{font-weight:700}
+.legal{display:flex;gap:5mm;margin-top:1.4mm;font-size:6.3pt;line-height:1.4;color:#8A7A6E;font-weight:450}
+.legal b{color:#2A1E17;font-weight:600}
+.legal .w{width:43mm;flex:none;border-left:.25mm solid #CDBFB2;padding-left:6mm}
