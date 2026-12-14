@@ -12,9 +12,9 @@ def rich(t):
 
 def imgs(s):
     d = Image.open(f'mk/{s}_d.jpg').convert('RGB')          # 2160x1350
-    d.resize((1440, 900), Image.LANCZOS).save(f'out/{s}_d.jpg', quality=86)
+    d.resize((1040, 650), Image.LANCZOS).save(f'out/{s}_d.jpg', quality=84)
     m = Image.open(f'mk/{s}_m.jpg').convert('RGB')          # 1170x2532
-    w = m.width; m.resize((585, int(585 * m.height / m.width)), Image.LANCZOS).save(f'out/{s}_m.jpg', quality=86)
+    w = m.width; m.resize((390, int(390 * m.height / m.width)), Image.LANCZOS).save(f'out/{s}_m.jpg', quality=84)
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0, box_size=12)
     q.add_data(f'https://jh-konzept-{s}.vercel.app'); q.make(fit=True)
     q.make_image(fill_color='#1E1612', back_color='white').save(f'out/{s}_qr.png')
