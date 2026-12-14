@@ -207,3 +207,5 @@ html.lb-open{overflow:hidden}
 @media (max-width:560px){.svc4{grid-template-columns:1fr}.sc{border-right:0}.sc-no{margin-bottom:20px}}
 .tf-cap{flex-direction:column;align-items:flex-start;gap:4px;min-height:3.4em}
 .tf-cap span{white-space:normal}
+.tf-w{max-width:min(460px,calc(70svh * 2 / 3),100%)}
+@media (max-width:900px){.tf-w{max-width:min(300px,70vw)}}

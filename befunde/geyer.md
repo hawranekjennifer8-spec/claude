@@ -11,6 +11,6 @@ Gegründet 1776 in Bessungen – 2026 sind das genau 250 Jahre. Referenzen: Hess
 3. **Was Kunden sehen:** Die Startseite zeigt einen Holzstapel, Logo und drei Stichworte – nichts von 250 Jahren Geschichte und nichts von Museum, Schloss und Jugendstilbad. Die stärksten Referenzen sind in einer Unterseite versteckt.
 
 ## Konzept
-- Hero „Jahresringe“: Die nächste Arbeit wächst Ring für Ring aus dem Kern heraus wie das Holz eines Baumes. Im Ruhezustand ist das Foto ganz sichtbar.
+- Hero „Rahmen und Füllung“: Die nächste Arbeit setzt sich zusammen wie eine Kassettentür – Rahmenhölzer und Friese fahren ein, die Füllungen setzen sich mit Relief. Im Ruhezustand ist das Foto ganz sichtbar.
 - Zähler 1776 / 250 Jahre, Werkstatt-Aussage, die beim Scrollen Wort für Wort aufleuchtet, vier Leistungsbereiche, Material-Laufband, Referenzliste mit Bildvorschau unter der Maus, Werkstatt-Galerie mit Filter, Anfrageformular per E-Mail.
 - Fotos nur von geyer-da.de, Projektzuordnung nur dort, wo die Referenzseite sie belegt. Fünf Hero-Bilder hochgerechnet (im Bildnachweis vermerkt).

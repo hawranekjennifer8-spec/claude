@@ -19,38 +19,44 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) setMenu(false); });
   $$('.nav a').forEach(a => { const s = $(a.getAttribute('href')); if (s) ScrollTrigger.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: st => a.classList.toggle('on', st.isActive) }); });
 
-  // Hero: Jahresringe. Die nächste Arbeit wächst Ring für Ring aus dem Kern heraus wie das Holz eines Baumes – im Ruhezustand liegt nur das Foto da.
+  // Hero: Rahmen und Füllung. Die nächste Arbeit setzt sich zusammen wie eine Kassettentür: erst gleiten Rahmenhölzer und Friese ein, dann setzen sich die Füllungen mit Relief, zum Schluss liegt nur das glatte Foto da.
   const items = $$('.hero-data li').map(li => ({ src: li.dataset.src, w: +li.dataset.w, h: +li.dataset.h, t: li.dataset.t, b: li.dataset.b, alt: li.dataset.alt })), N = items.length;
   items.forEach(it => { it.img = new Image(); it.img.src = it.src; });
   const hb = $('.tf'), base = $('.tf .base'), cv = $('.tf-c'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, DPR = 1, baseK = -1, PX = 0, PY = 0, RMAX = 0;
+  let W = 0, H = 0, DPR = 1, baseK = -1, FR = [], PN = [];
   const fit = it => { const r = it.w / it.h; let fw, fh; if (W / H > r) { fh = H; fw = H * r; } else { fw = W; fh = W / r; } return [(W - fw) / 2, (H - fh) / 2, fw, fh]; };
   const measure = () => { W = hb.clientWidth; H = hb.clientHeight; DPR = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    PX = W * .42; PY = H * .58; RMAX = Math.hypot(Math.max(PX, W - PX), Math.max(PY, H - PY)) * 1.12; };
-  const drawImg = it => { if (!it.img.complete) return; const [x, y, w, h] = fit(it); ctx.drawImage(it.img, x, y, w, h); };
-  // Ring als leicht unregelmäßige, geschlossene Kurve – wie echte Jahresringe
-  const ring = (r, s) => { ctx.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, q = r * (1 + .045 * Math.sin(3 * a + s) + .025 * Math.sin(7 * a + s * 1.7) + .012 * Math.sin(13 * a + s * .6)) ; const x = PX + Math.cos(a) * q * 1.08, y = PY + Math.sin(a) * q * .94; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+    const st = W * .13, r = H * .075, rb = r * 1.35, m = H * .5, mw = st * .75;
+    // Rahmen: Höhen links/rechts, Friese oben/Mitte/unten, Mittelfries – mit Richtung, aus der sie einfahren
+    FR = [{ x: 0, y: 0, w: st, h: H, dx: 0, dy: -1, d: 0 }, { x: W - st, y: 0, w: st, h: H, dx: 0, dy: 1, d: .04 },
+      { x: st, y: 0, w: W - 2 * st, h: r, dx: 1, dy: 0, d: .1 }, { x: st, y: m - r * .45, w: W - 2 * st, h: r * .9, dx: -1, dy: 0, d: .14 }, { x: st, y: H - rb, w: W - 2 * st, h: rb, dx: 1, dy: 0, d: .18 },
+      { x: W / 2 - mw / 2, y: r, w: mw, h: H - r - rb, dx: 0, dy: -1, d: .2 }];
+    const x1 = st, x2 = W / 2 - mw / 2, x3 = W / 2 + mw / 2, x4 = W - st, y1 = r, y2 = m - r * .45, y3 = m + r * .45, y4 = H - rb;
+    PN = [[x1, y1, x2 - x1, y2 - y1], [x3, y1, x4 - x3, y2 - y1], [x1, y3, x2 - x1, y4 - y3], [x3, y3, x4 - x3, y4 - y3]].map((p, i) => ({ x: p[0], y: p[1], w: p[2], h: p[3], d: [0, .06, .1, .16][i] })); };
+  const drawImg = (it, ox = 0, oy = 0) => { if (!it.img.complete) return; const [x, y, w, h] = fit(it); ctx.drawImage(it.img, x + ox, y + oy, w, h); };
   const paint = (k, t) => {
-    const cur = items[k], nx = items[k + 1], e = 1 - Math.pow(1 - t, 2.2), R = e * RMAX, A = 1 - sm((t - .66) / .3);
+    const cur = items[k], nx = items[k + 1], A = 1 - sm((t - .78) / .22);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#160E09'; ctx.fillRect(0, 0, W, H); drawImg(cur);
-    if (R < 1) return;
-    // Schatten vor der wachsenden Kante
-    ctx.save(); ring(R * 1.04, 1.3); ctx.fillStyle = `rgba(20,10,4,${(.35 * A).toFixed(3)})`; ctx.fill(); ctx.restore();
-    ctx.save(); ring(R, 1.3); ctx.clip(); ctx.fillStyle = '#160E09'; ctx.fillRect(0, 0, W, H); drawImg(nx);
-    if (A > .01) {
-      // Jahresringe: Spätholz-Linien im Inneren, dicht am Kern weiter, außen enger
-      const n = 26; ctx.lineWidth = 1;
-      for (let i = 1; i <= n; i++) { const f = Math.pow(i / n, .85), r = R * f; if (r < 3) continue;
-        ring(r, 1.3 + i * .07); ctx.strokeStyle = `rgba(${i % 4 ? '60,32,14' : '40,20,8'},${(A * (i % 4 ? .2 : .36)).toFixed(3)})`; ctx.lineWidth = i % 4 ? .8 : 1.6; ctx.stroke(); }
-      // warmer Holzton, der zur Kante hin ausläuft
-      const g = ctx.createRadialGradient(PX, PY, 0, PX, PY, R); g.addColorStop(0, `rgba(176,112,52,${(.18 * A).toFixed(3)})`); g.addColorStop(.85, `rgba(120,70,30,${(.08 * A).toFixed(3)})`); g.addColorStop(1, `rgba(60,30,10,${(.4 * A).toFixed(3)})`);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      // Kern
-      ctx.beginPath(); ctx.arc(PX, PY, 3.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(50,25,10,${(.7 * A).toFixed(3)})`; ctx.fill();
-    }
-    ctx.restore();
-    // helle Rinde an der Wachstumskante
-    if (A > .01) { ring(R, 1.3); ctx.lineWidth = 2.2; ctx.strokeStyle = `rgba(232,196,146,${(.75 * A).toFixed(3)})`; ctx.stroke(); }
+    // altes Bild tritt zurück
+    ctx.fillStyle = `rgba(14,8,4,${(.55 * sm(t / .3) * A).toFixed(3)})`; ctx.fillRect(0, 0, W, H);
+    // Rahmenhölzer fahren ein und tragen ihren Bildausschnitt mit
+    FR.forEach(f => { const u = sm((t - f.d) / .34), ox = f.dx * (1 - u) * W * 1.05, oy = f.dy * (1 - u) * H * 1.05; if (u <= 0) return;
+      ctx.save(); ctx.beginPath(); ctx.rect(f.x + ox, f.y + oy, f.w, f.h); ctx.clip(); ctx.fillStyle = '#160E09'; ctx.fillRect(f.x + ox, f.y + oy, f.w, f.h); drawImg(nx, ox, oy);
+      ctx.fillStyle = `rgba(20,10,4,${(.18 * A).toFixed(3)})`; ctx.fillRect(f.x + ox, f.y + oy, f.w, f.h); ctx.restore();
+      if (A > .01) { ctx.strokeStyle = `rgba(10,5,2,${(.55 * A).toFixed(3)})`; ctx.lineWidth = 1; ctx.strokeRect(f.x + ox + .5, f.y + oy + .5, f.w - 1, f.h - 1); } });
+    // Füllungen setzen sich mit Relief
+    PN.forEach(p => { const u = sm((t - .3 - p.d) / .36); if (u <= 0) return; const sc = .9 + .1 * u, cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+      ctx.save(); ctx.globalAlpha = Math.min(1, u * 1.4); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+      ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip(); ctx.fillStyle = '#160E09'; ctx.fillRect(p.x, p.y, p.w, p.h); drawImg(nx);
+      if (A > .01) { const b = Math.min(p.w, p.h) * .14, q = A;
+        const tr = (pts, c) => { ctx.beginPath(); pts.forEach((v, i) => i ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1])); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); };
+        const X = p.x, Y = p.y, R = p.x + p.w, B = p.y + p.h;
+        tr([[X, Y], [R, Y], [R - b, Y + b], [X + b, Y + b]], `rgba(255,236,205,${(.2 * q).toFixed(3)})`);
+        tr([[X, Y], [X + b, Y + b], [X + b, B - b], [X, B]], `rgba(255,236,205,${(.12 * q).toFixed(3)})`);
+        tr([[R, Y], [R, B], [R - b, B - b], [R - b, Y + b]], `rgba(12,6,2,${(.3 * q).toFixed(3)})`);
+        tr([[X, B], [X + b, B - b], [R - b, B - b], [R, B]], `rgba(12,6,2,${(.38 * q).toFixed(3)})`);
+        ctx.strokeStyle = `rgba(10,5,2,${(.5 * q).toFixed(3)})`; ctx.lineWidth = 1; ctx.strokeRect(X + .5, Y + .5, p.w - 1, p.h - 1); }
+      ctx.restore(); });
   };
   let p = 0, target = 0, raf = 0, ST = null, cur = 0, capK = -1;
   const prevB = $('.cv-prev'), nextB = $('.cv-next'), cnt = $('.cv-count'), hint = $('.hint'), pad = n => String(n).padStart(2, '0'), capT = $('.fc-t'), capB = $('.fc-b');
