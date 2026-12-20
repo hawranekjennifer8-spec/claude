@@ -45,7 +45,7 @@
   if (f) { const b = document.createElement('a'); b.href = '#'; b.textContent = 'Cookie-Einstellungen'; b.onclick = e => { e.preventDefault(); e.stopPropagation(); banner(); }; f.append(b); }
   const c = read(); if (c) start(c); else if (!/datenschutz|impressum/.test(location.pathname)) {
     // Startseite: Hinweis erst beim Weiterscrollen, damit er den Live-Entwurf nicht verdeckt. Bis dahin wird nichts geladen.
-    if (document.getElementById('lvName') && scrollY < 300) { const s = () => { if (scrollY > 300) { removeEventListener('scroll', s); banner(); } }; addEventListener('scroll', s, { passive: true }); }
+    if (document.getElementById('lvName') && scrollY < innerHeight*2.9) { const s = () => { if (scrollY > innerHeight*2.9) { removeEventListener('scroll', s); banner(); } }; addEventListener('scroll', s, { passive: true }); }
     else banner();
   }
 })();

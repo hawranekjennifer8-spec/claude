@@ -40,64 +40,21 @@ const WEB = [
  {id:'stamore',s:[0,1,2],t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
 ];
 
-/* Live-Entwurf: Firmenname + Branche -> die Website entsteht vor den Augen */
-const LV = [
- {id:'handwerk',b:'Handwerk',n:'Dein Handwerk',bg:'#1F4A48',ac:'#E3BF8C',pa:'#F3EEE4',ink:'#173533',c:'Gute Arbeit sieht man.',k:'Termin anfragen',nav:['Leistungen','Projekte','Kontakt'],f:'f-sans'},
- {id:'restaurant',b:'Restaurant',n:'Dein Restaurant',bg:'#9E2F26',ac:'#F6D58E',pa:'#FBF0DA',ink:'#8E241C',c:'Heute Abend? Bei uns.',k:'Tisch reservieren',nav:['Karte','Über uns','Reservieren'],f:'f-ital'},
- {id:'cafe',b:'Café',n:'Dein Café',bg:'#2F4A2C',ac:'#F4C4A5',pa:'#F8DCC8',ink:'#263D23',c:'Frisch gerührt. Jeden Morgen.',k:'Karte ansehen',nav:['Karte','Zum Mitnehmen','Kontakt'],f:'f-bold'},
- {id:'beauty',b:'Beauty',n:'Deine Kosmetik',bg:'#96492F',ac:'#FAD9C6',pa:'#F8E8DE',ink:'#7A3720',c:'Eine Stunde nur für deine Haut.',k:'Termin buchen',nav:['Behandlungen','Preise','Termin'],f:'f-serif'},
- {id:'studio',b:'Studio',n:'Dein Studio',bg:'#4B3D32',ac:'#E9D9C2',pa:'#EFE8DC',ink:'#3A2E25',c:'Stärker werden. In Ruhe.',k:'Kurs buchen',nav:['Kurse','Studio','Preise'],f:'f-light'}
-];
-const lvRoot = document.getElementById('top'), lvBg = document.getElementById('lvBg'), lvName = document.getElementById('lvName'), lvChips = document.getElementById('lvChips'), lvUrl = document.getElementById('lvUrl');
-const lvSites = [...document.querySelectorAll('[data-site]')];
-let lvI = 0, lvAuto = !reduce, lvSeen = true, lvReady = false;
-lvChips.innerHTML = LV.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${w.b}</button>`).join('');
-lvSites.forEach(s=>s.querySelector('.lv-pics').innerHTML = LV.map((w,i)=>`<img src="img/live/${w.id}.webp?v=1" alt="" data-w="${w.id}" decoding="async"${i?' loading="lazy"':' class="on"'}>`).join(''));
-const lvText = () => lvName.value.trim() || LV[lvI].n;
-/* Schrift so groß wie möglich, ohne dass ein Wort bricht oder der Text überläuft */
-const lvFit = el => { const max = el.clientWidth; let s = Math.min(max * .27, 120); el.style.fontSize = s+'px';
-  const lim = el.closest('.lv-site').clientHeight * (el.closest('.lv-phone') ? .26 : isMobile ? .3 : .42);
-  while (s > 13 && ([...el.children].some(o=>o.offsetWidth > max) || el.offsetHeight > lim)) { s *= .93; el.style.fontSize = s+'px'; } };
-function lvWrite(anim){ const t = lvText(), w = LV[lvI];
-  lvSites.forEach(s=>{ const el = s.querySelector('.lv-title');
-    el.innerHTML = ''; t.split(/\s+/).forEach((word,k)=>{ if (k) el.append(' '); const o = document.createElement('span'); o.className = 'lw';
-      [...word].forEach(ch=>{ const c = document.createElement('i'); c.textContent = ch; o.append(c); }); el.append(o); });
-    lvFit(el);
-    if (anim && !reduce) [...el.querySelectorAll('i')].forEach((c,n)=>c.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:700,delay:120+n*22,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})); });
-  lvUrl.textContent = lvName.value.trim() ? 'Vorschau · '+t : 'So könnte es aussehen'; }
-function lvShow(i, from){ lvI = i; const w = LV[i];
-  lvRoot.style.setProperty('--ac', w.ac);
-  lvChips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed', k===i));
-  { const b = lvChips.children[i]; lvChips.scrollTo({left:b.offsetLeft-lvChips.offsetLeft-60,behavior:reduce?'auto':'smooth'}); }
-  lvSites.forEach(s=>{ s.style.setProperty('--pa', w.pa); s.style.setProperty('--ink', w.ink); s.className = 'lv-site '+w.f;
-    s.querySelectorAll('.lv-pics img').forEach((im,k)=>{ const on = k===i; if (on){ im.loading='eager'; im.classList.remove('was'); im.classList.add('on'); } else { im.classList.toggle('was', im.classList.contains('on')); im.classList.remove('on'); } });
-    s.querySelector('.lv-claim').textContent = w.c; s.querySelector('.lv-btn').textContent = w.k;
-    const n = s.querySelector('.lv-nav'); if (n) n.innerHTML = w.nav.map(x=>`<span>${x}</span>`).join(''); });
-  if (!reduce && from){ const r = lvRoot.getBoundingClientRect(), x = from.left+from.width/2-r.left, y = from.top+from.height/2-r.top, R = Math.hypot(Math.max(x,r.width-x), Math.max(y,r.height-y));
-    const d = document.createElement('div'); d.style.background = w.bg; lvBg.append(d);
-    d.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:1100,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>{ lvBg.style.background = w.bg; d.remove(); }).catch(()=>d.remove());
-  } else lvBg.style.background = w.bg;
-  lvWrite(!!from); }
-const lvStop = () => { lvAuto = false; };
-lvChips.addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; lvStop(); lvShow(+b.dataset.i, b.getBoundingClientRect()); });
-lvName.addEventListener('focus', lvStop);
-lvName.addEventListener('input', ()=>{ lvStop(); lvWrite(false); });
-document.getElementById('lvForm').addEventListener('submit', e=>{ e.preventDefault(); lvName.blur(); });
-/* Anfrage: Firma und Branche gleich ins Formular übernehmen */
-document.getElementById('lvGo').addEventListener('click', ()=>{ const n = lvName.value.trim(); if (!n) return; const f = document.querySelector('.ct-form');
-  const u = f.elements.unternehmen, m = f.elements.nachricht; u.value = n+' · '+LV[lvI].b;
-  if (!m.value.trim() || m.dataset.auto){ m.value = `Ich habe den Live-Entwurf für „${n}“ ausprobiert und möchte wissen, wie meine Website aussehen könnte.`; m.dataset.auto = 1; } });
-/* Persönlicher Link: /#entwurf=Firmenname;handwerk */
-{ const h = /^#entwurf=([^;]*);?(\w*)/.exec(location.hash); if (h){ try { lvName.value = decodeURIComponent(h[1].replace(/\+/g,' ')).slice(0,28); } catch(_){} const k = LV.findIndex(w=>w.id===h[2]); if (k>=0) lvI = k; lvStop(); } }
-lvShow(lvI);
-addEventListener('resize', ()=>lvWrite(false));
-document.fonts && document.fonts.ready.then(()=>lvWrite(false));
-new IntersectionObserver(es=>es.forEach(e=>lvSeen = e.isIntersecting),{threshold:.3}).observe(lvRoot);
-setInterval(()=>{ if (lvAuto && lvReady && lvSeen && !document.hidden){ const i = (lvI+1)%LV.length; lvShow(i, lvChips.children[i].getBoundingClientRect()); } }, 3800);
-if (!touch && !reduce){ const t = document.getElementById('lvTilt');
-  lvRoot.addEventListener('pointermove', e=>{ t.style.transform = `rotateY(${(e.clientX/innerWidth-.5)*9}deg) rotateX(${-(e.clientY/innerHeight-.5)*6}deg)`; });
-  lvRoot.addEventListener('pointerleave', ()=>t.style.transform = ''); }
-window.__heroIn = () => { lvReady = true; };
+/* Material-Bühne: siehe stage.js. Hier nur die Scroll-Story */
+function stageStory(){
+ const S = window.__stage, hero = document.getElementById('top'); if (!S || !S.ok || reduce || !window.gsap) { hero.classList.add('static'); return; }
+ const q = s => hero.querySelector(s), scr = q('.ms-screen'), P = q('.ms-pin'); const m = () => innerWidth < 900;
+ const to = () => { const w = P.clientWidth, h = P.clientHeight; if (m()){ const s = Math.min(.42, (h*.43)/h); return {s, x: w*.062, y: h*.3}; } const s = Math.min(.5, .5); return {s, x: w*.055, y: h*.13}; };
+ const tl = gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:touch?.35:.7,invalidateOnRefresh:true,onUpdate:s=>{ S.p = s.progress; hero.classList.toggle('told', s.progress>.1); document.querySelector('.nav').classList.toggle('cr', s.progress>.2); hero.classList.toggle('done', s.progress>.66); }}});
+ tl.to('.ms-head',{opacity:0,y:-40,duration:.12},0).to('.ms-dock',{opacity:0,y:60,duration:.12},0).to('.ms-hint',{autoAlpha:0,duration:.06},0)
+   .fromTo(scr,{x:0,y:0,scale:1,borderRadius:0},{x:()=>to().x,y:()=>to().y,scale:()=>to().s,borderRadius:()=>(m()?22:14)/to().s,duration:.5,ease:'power2.inOut'},.04)
+   .fromTo('.ms-site',{opacity:0},{opacity:1,duration:.14},.4)
+   .fromTo('.ms-browser',{opacity:0,yPercent:-40,rotateX:38},{opacity:1,yPercent:0,rotateX:0,duration:.3,ease:'power3.out'},.36)
+   .fromTo('.ms-phone',{opacity:0,yPercent:70,rotateY:-48,z:-300},{opacity:1,yPercent:0,rotateY:0,z:0,duration:.32,ease:'power3.out'},.38)
+   .fromTo('.ms-card',{opacity:0,yPercent:120,rotateZ:-16,rotateX:50},{opacity:1,yPercent:0,rotateZ:0,rotateX:0,duration:.32,ease:'power3.out'},.46)
+   .fromTo('.ms-post',{opacity:0,yPercent:110,rotateZ:14,rotateY:40},{opacity:1,yPercent:0,rotateZ:0,rotateY:0,duration:.32,ease:'power3.out'},.53)
+   .fromTo('.ms-end>*',{opacity:0,y:50},{opacity:1,y:0,duration:.2,stagger:.05,ease:'power2.out'},.6).to({},{duration:.1});
+}
 
 /* Websites */
 const webTrack = document.getElementById('webTrack');
@@ -243,8 +200,8 @@ if (!touch){ let fx=0,fy=0,tx=0,ty=0;
 }
 
 /* Nav */
-const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('on-dark', scrollY<=40);
-function onScroll(y){ nav.classList.toggle('scrolled', y>40); nav.classList.toggle('on-dark', y<=40); nav.classList.toggle('hide', y>lastY && y>600 && !document.body.classList.contains('menu-open')); lastY = y; }
+const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('in-hero', scrollY<innerHeight);
+function onScroll(y){ const he = document.getElementById('top').offsetHeight-80; nav.classList.toggle('scrolled', y>he); nav.classList.toggle('in-hero', y<=he); nav.classList.toggle('hide', y>lastY && y>he+500 && !document.body.classList.contains('menu-open')); lastY = y; }
 
 /* Lenis nur am PC – auf dem Handy natives Scrollen */
 let lenis = null; window.__lenis = () => lenis;
@@ -257,7 +214,7 @@ if (!reduce && !touch && window.Lenis){
 
 function intro(){
  document.body.classList.add('is-ready');
- if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); lvReady=true; document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
+ if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); stageStory(); document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
  gsap.registerPlugin(ScrollTrigger);
  const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.5);
  tl.to('.ring circle',{strokeDashoffset:0,duration:.7,ease:'power2.inOut'})
@@ -265,9 +222,7 @@ function intro(){
    .to('.loader-word',{opacity:.8,duration:.4},'-=.3')
    .to('.loader',{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.1')
    .set('.loader',{display:'none'})
-   .add(()=>window.__heroIn && window.__heroIn(),'-=.55')
-   .from('.h1 .line>span',{yPercent:110,duration:1.1,stagger:.08},'-=.35')
-   .to('.hero .reveal-up',{opacity:1,y:0,duration:1,stagger:.08},'-=.9');
+   .from('.ms-head h1,.ms-head p,.ms-dock',{opacity:0,y:34,duration:1.1,stagger:.1,clearProps:'all',onComplete:stageStory},'-=.4');
  scrollFx();
 }
 function scrollFx(){
@@ -288,7 +243,7 @@ function scrollFx(){
  gsap.from('.contact .seal',{opacity:0,scale:.7,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 80%'}});
 }
 /* Nicht auf alle Bilder warten: Start, sobald die Schriften da sind (höchstens 1 s) */
-Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r=>setTimeout(r,1000))]).then(intro);
+Promise.race([new Promise(r=>addEventListener('jh:stage',r,{once:true})), new Promise(r=>setTimeout(r,2600))]).then(intro);
 addEventListener('load',()=>window.ScrollTrigger && ScrollTrigger.refresh());
 document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTrigger.refresh());
 })();
