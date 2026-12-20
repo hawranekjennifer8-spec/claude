@@ -3,41 +3,41 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
 const isMobile = matchMedia('(max-width: 900px)').matches;
 const P = [
+ {id:'pflege',name:'pflege Nº 01',kind:'Hautpflege',bg:'#A9573C',fg:'#F8E6DA',n:8,
+  text:'Aprikose, Nektar und Terrakotta Ton in Ton. Glas, Tiegel und Tube mit direkt gedrucktem Logo – die Pflege wird zur Frucht, aus der sie kommt.',
+  tags:['Logo','Verpackungsdesign','Texturen','Feed']},
+ {id:'pilates',name:'pilates Nº 03',kind:'Reformer-Studio',bg:'#2E2620',fg:'#EDE7DD',n:4,
+  text:'Stein, Hafer und Espresso. Ein exklusives Pilates-Studio, das so ruhig wirkt wie die Stunde selbst.',
+  tags:['Logo','Studio-Ausstattung','Textilien','Feed']},
  {id:'wein',name:'wein Nº6',kind:'Weinbar',bg:'#8C1C2E',fg:'#F7C9D2',n:6,
   text:'Weinrot, Puderrosa und eine Wellenlinie. Eine Weinbar für junge Leute, mit Blitzlicht, Snacks und Etiketten, die man fotografieren will.',
   tags:['Logo & Muster','Etiketten','Merch & Papier','Feed']},
  {id:'usucha',name:'usucha',kind:'Matcha-Café',bg:'#2F4A2C',fg:'#F6E3D6',n:6,web:true,
   text:'Ein Matcha-Café für junge Leute: Tannengrün und Pfirsich, Wellen auf jedem Becher, Studio-Blitz statt Hochglanz. Dazu eine Website, auf der man den Matcha fast schmeckt.',
   tags:['Logo','Farbwelt','Becher & Verpackung','Website','Feed']},
+ {id:'espresso',name:'espresso',kind:'Espressobar',bg:'#3A2418',fg:'#EFE2D0',n:4,
+  text:'Brauntöne, ein Siegel-Logo und feine Streifen. Eine Bar, die schon nach dem ersten Schluck aussieht.',
+  tags:['Logo & Siegel','Becher','Kaffeetüte','Feed']},
+ {id:'omakase',name:'omakase',kind:'Sushi-Restaurant',bg:'#2A2522',fg:'#EDE4D6',n:5,
+  text:'Ein Kreis in Zinnober, Hinoki-Holz und warmes Licht am Tresen. Ruhig, edel und ganz auf das Essen konzentriert.',
+  tags:['Logo','Geschirr & Becher','Eingang','Feed']},
+ {id:'everything',name:'everything',kind:'Bagel-Bäckerei',bg:'#C8642B',fg:'#FBF0E2',n:5,
+  text:'Sesam, Mohn und gute Laune: eine Bäckerei mit Bagel-Siegel, Punkt-Papier und Bechern in Orange.',
+  tags:['Logo','Tüte & Papier','Becher','Feed']},
  {id:'altaglio',name:'al taglio',kind:'Pizzeria',bg:'#B23A2E',fg:'#F7E7C8',n:5,
   text:'Rot-weiße Streifen, ein Stück auf die Hand und Boxen zum Mitnehmen. Italienisch, aber jung.',
   tags:['Logo','Pizzakarton','Tüte','Feed']},
  {id:'tacos',name:'tacos Nº 02',kind:'Taquería',bg:'#B5482B',fg:'#F2E3C6',n:5,
   text:'Chili, Limette, Masa. Eine Taquería, die laut, warm und zum Teilen ist – mit Papier, Becher und Sticker, die man sofort wiedererkennt.',
-  tags:['Logo','Verpackung','Muster','Feed']},
- {id:'everything',name:'everything',kind:'Bagel-Bäckerei',bg:'#C8642B',fg:'#FBF0E2',n:5,
-  text:'Sesam, Mohn und gute Laune: eine Bäckerei mit Bagel-Siegel, Punkt-Papier und Bechern in Orange.',
-  tags:['Logo','Tüte & Papier','Becher','Feed']},
- {id:'espresso',name:'espresso',kind:'Espressobar',bg:'#3A2418',fg:'#EFE2D0',n:4,
-  text:'Brauntöne, ein Siegel-Logo und feine Streifen. Eine Bar, die schon nach dem ersten Schluck aussieht.',
-  tags:['Logo & Siegel','Becher','Kaffeetüte','Feed']},
- {id:'pflege',name:'pflege Nº 01',kind:'Hautpflege',bg:'#A9573C',fg:'#F8E6DA',n:8,
-  text:'Aprikose, Nektar und Terrakotta Ton in Ton. Glas, Tiegel und Tube mit direkt gedrucktem Logo – die Pflege wird zur Frucht, aus der sie kommt.',
-  tags:['Logo','Verpackungsdesign','Texturen','Feed']},
- {id:'omakase',name:'omakase',kind:'Sushi-Restaurant',bg:'#2A2522',fg:'#EDE4D6',n:5,
-  text:'Ein Kreis in Zinnober, Hinoki-Holz und warmes Licht am Tresen. Ruhig, edel und ganz auf das Essen konzentriert.',
-  tags:['Logo','Geschirr & Becher','Eingang','Feed']},
- {id:'pilates',name:'pilates Nº 03',kind:'Reformer-Studio',bg:'#2E2620',fg:'#EDE7DD',n:4,
-  text:'Stein, Hafer und Espresso. Ein exklusives Pilates-Studio, das so ruhig wirkt wie die Stunde selbst.',
-  tags:['Logo','Studio-Ausstattung','Textilien','Feed']}
+  tags:['Logo','Verpackung','Muster','Feed']}
 ];
 const WEB = [
- {id:'graziella',s:[0,1],t:'Ristorante',k:'Sizilianische Küche · Reservierung',u:'/projekt-restaurant-website',d:'Lust auf den Abend machen – und Reservierungen so vollständig annehmen, dass das Team nicht nachfragen muss.',c:['Hero-Video','Speisekarte als Text','Reservierung mit Gruppenregeln']},
+ {id:'stamore',s:[0,1,2],t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']},
  {id:'luminoso',s:[0,1,2],t:'Schmuck',k:'Onlineshop · Gold & Silber',u:'/projekt-schmuck-onlineshop',d:'Edel wirken, Feingehalte verständlich erklären und Geschenk-Käufern schnell das passende Stück zeigen.',c:['Geschenke nach Budget','Materialkunde','Gewährleistungs-Hinweis']},
  {id:'magnifio',s:[0,2,3],t:'Mode',k:'Onlineshop · Damenmode',u:'/projekt-mode-onlineshop',d:'Wie ein Modemagazin wirken – und trotzdem in wenigen Wischbewegungen zum Lieblingsteil führen.',c:['Editorial-Startseite','Wischbare Looks','Rabatt an der Kasse']},
  {id:'zoia',s:[0,1],t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke',u:'/projekt-kinder-onlineshop',d:'Herzlich statt bunt: Geschenkideen nach Anlass und die Namensgravur in drei einfachen Schritten.',c:['Geschenke nach Anlass','Gravur in 3 Schritten','Widerruf getestet']},
- {id:'elisa',s:[0,1],t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']},
- {id:'stamore',s:[0,1,2],t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
+ {id:'graziella',s:[0,1],t:'Ristorante',k:'Sizilianische Küche · Reservierung',u:'/projekt-restaurant-website',d:'Lust auf den Abend machen – und Reservierungen so vollständig annehmen, dass das Team nicht nachfragen muss.',c:['Hero-Video','Speisekarte als Text','Reservierung mit Gruppenregeln']},
+ {id:'elisa',s:[0,1],t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']}
 ];
 
 /* Material-Bühne: siehe stage.js. Hier nur die Scroll-Story */

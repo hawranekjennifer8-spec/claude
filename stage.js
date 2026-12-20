@@ -18,7 +18,10 @@ let cur = HOME, ready = false;
 { const h = /^#entwurf=([^;]*);?(\w*)/.exec(location.hash); if (h){ try { inp.value = decodeURIComponent(h[1].replace(/\+/g,' ')).slice(0,28); } catch(_){}
   const k = W.findIndex(w=>w.id===h[2] || w.b.toLowerCase().replace('é','e')===h[2]); if (k>=0 && k<HOME) cur = k; if (inp.value) $('msEye').textContent = 'Eine Skizze von J.H. Digital Atelier'; } }
 const name = () => inp.value.trim().replace(/\s+/g,' ') || (cur===HOME ? 'Digital Atelier' : 'Dein Name');
-chips.innerHTML = W.slice(0,HOME).map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}"><span><b>${w.b}</b><small>${w.m}</small></span></button>`).join('');
+/* Start: Leistungen. Nur beim persönlichen Link einer Branche: Materialwahl. */
+const trade = cur !== HOME;
+if (trade) chips.innerHTML = W.slice(0,HOME).map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}"><span><b>${w.b}</b><small>${w.m}</small></span></button>`).join('');
+else { chips.setAttribute('aria-label','Leistungen'); chips.innerHTML = [['websites','Websites'],['shops','Shops'],['apps','Apps'],['animation','Animation'],['seo','SEO & Google'],['conversion','Conversion']].map(([h,t])=>`<a href="#l-${h}">${t.replace('&','&amp;')}</a>`).join(''); }
 
 /* ---------- WebGL ---------- */
 const gl = cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
@@ -201,7 +204,7 @@ function size(){ const p = root.querySelector('.ms-pin'); const w = p.clientWidt
 let uT=0;
 function sideText(){ const w = W[cur]; root.querySelectorAll('[data-n]').forEach(e=>e.textContent=name()); root.querySelectorAll('[data-claim]').forEach(e=>e.textContent=w.claim); root.querySelectorAll('[data-cta]').forEach(e=>e.textContent=w.cta); const n = root.querySelector('.ms-site nav'); n.innerHTML = w.nav.map(x=>`<span>${x}</span>`).join(''); }
 function ui(i){ const w = W[i]; root.style.setProperty('--bg',w.bg); root.style.setProperty('--ac',w.ac); root.dataset.w = w.id; clearTimeout(uT); const sw=()=>{ root.dataset.ui = w.ui; document.documentElement.dataset.heroUi = w.ui; }; B && !reduce ? uT=setTimeout(sw,620) : sw();
-  chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); const b = chips.children[i]; if (b) chips.scrollTo({left:b.offsetLeft-(chips.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); const b = trade && chips.children[i]; if (b) chips.scrollTo({left:b.offsetLeft-(chips.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
   hint.textContent = w.hint; hint.classList.remove('in'); void hint.offsetWidth; hint.classList.add('in'); sideText(); }
 const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]; };
 chips.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const r=b.getBoundingClientRect(); show(+b.dataset.i===cur ? HOME : +b.dataset.i, at({clientX:r.left+r.width/2,clientY:r.top+r.height/2})); });

@@ -539,3 +539,9 @@ html,body{overflow-x:clip}
 .ms[data-w=satin] .btn{background:#FBF5EB;color:#6E1119}.ms[data-w=satin] .btn:hover{background:#fff}
 .ms[data-w=satin] .ms-plain{font-family:var(--serif);font-weight:500;color:#FBEDE0;text-shadow:0 2px 3px rgba(50,4,10,.5),0 8px 22px rgba(50,4,10,.45)}
 .ms.no-gl .ms-hint{display:none}
+.ms-chips a{flex:none;display:flex;align-items:center;height:56px;padding:0 15px;border-radius:15px;font-weight:500;font-size:16px;white-space:nowrap;color:inherit;transition:background .35s,transform .1s ease-out}
+.ms-chips a:hover{background:rgba(255,255,255,.14)}.ms-chips a:active{transform:scale(.96)}.ms-chips a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.sv-list li{scroll-margin-top:110px}
+@media (max-width:900px){.ms-chips a{height:48px;padding:0 13px}}
+@media (min-width:1900px){.ms-chips a{height:72px;font-size:20px}}
+.h2.light em{color:#E9A3A8}
