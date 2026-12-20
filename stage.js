@@ -171,7 +171,7 @@ function loop(now){ raf = 0; if (!B || !vis || document.hidden) return; const dt
   if (now < awake || xT < 1 || wB < 1 || ghostT >= 0 || e > .02 || Math.abs(Lt[0]-L[0])+Math.abs(Lt[1]-L[1]) > .002) raf = requestAnimationFrame(loop); }
 let spare = null, seq = 0;
 async function show(i, from){ const my = ++seq; const w = W[i], port = cssW < cssH; cur = i; ui(i);
-  if (!ok) return; const bg = await bgTex(key(w,port)); if (my !== seq) return;
+  if (!ok) { plain(); return; } const bg = await bgTex(key(w,port)); if (my !== seq) return;
   const s = mk(i,name(),spare || {}); spare = null; s.bg = bg; s.port = port;
   if (!B || reduce || !from){ if (B) spare = B; B = s; A = null; X = xT = 1; wB = reduce ? 1 : 0; }
   else { if (A) spare = A; A = B; wA = wB; B = s; org = from; X = 0; xT = 0; wB = 0; }
@@ -179,7 +179,9 @@ async function show(i, from){ const my = ++seq; const w = W[i], port = cssW < cs
   if (reduce){ L=[.28,.12]; trail(1); tex({data:TB,w:TW,h:TH},{t:T.trail}); draw(performance.now()); } else wake(2500);
   const nx = W[(i+1)%W.length]; (window.requestIdleCallback||setTimeout)(()=>load(key(nx,port)).catch(()=>{})); }
 let gT = 0, busy = false;
-function rewrite(){ if (!ok || !B) return; RECT = freeRect(); mk(B.i,name(),B); snapped=''; if (wB < .95) wB = Math.max(wB,.6); if (reduce) draw(performance.now()); else wake(900); sideText(); }
+/* Ersatz ohne 3D: Foto des Materials + Name in CSS */
+function plain(){ const w=W[cur], f=$('msPlain'), p=innerWidth<innerHeight; root.querySelector('.ms-screen').style.backgroundImage=`url(img/stage/${key(w,p)}.webp${V})`; f.textContent=name(); const c=root.querySelector('.ms-pin'); cssW=c.clientWidth; cssH=c.clientHeight; const R=freeRect(); f.style.top=R.y+'px'; f.style.height=R.h+'px'; f.style.left=R.x+'px'; f.style.width=R.w+'px'; const b=layout(w,name(),cssW,cssH,R); f.style.fontSize=b.s*.96+'px'; f.innerHTML=''; b.l.forEach(t=>{ const e=document.createElement('span'); e.textContent=t; f.append(e); }); }
+function rewrite(){ if (!ok) { plain(); return; } if (!B) return; RECT = freeRect(); mk(B.i,name(),B); snapped=''; if (wB < .95) wB = Math.max(wB,.6); if (reduce) draw(performance.now()); else wake(900); sideText(); }
 function size(){ const p = root.querySelector('.ms-pin'); const w = p.clientWidth, h = p.clientHeight; if (w===cssW && Math.abs(h-cssH) < 90 && RECT && touch) return false; cssW=w; cssH=h; dpr = Math.min(devicePixelRatio||1, w<700 ? 1.75 : w>2000 ? 1 : 1.4); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); cv.style.width=w+'px'; cv.style.height=h+'px'; RECT=freeRect(); return true; }
 
 /* ---------- Oberfläche ---------- */
@@ -202,7 +204,7 @@ function take(){ const n = inp.value.trim(); if (!n) return; const f = document.
 new IntersectionObserver(es=>es.forEach(e=>{ vis=e.isIntersecting; if(vis) wake(300); })).observe(root);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wake(300); });
 setInterval(()=>{ if (auto && ready && vis && !document.hidden && story < .02 && xT>=1 && wB>=1 && ghostT<0){ const i=(cur+1)%W.length, r=chips.children[i].getBoundingClientRect(); busy=false; show(i,at({clientX:r.left+r.width/2,clientY:r.top})); } },8200);
-let rs=0; addEventListener('resize',()=>{ clearTimeout(rs); rs=setTimeout(()=>{ if (size()){ if (ok && B){ const p=cssW<cssH; if (p!==B.port) show(cur); else { mk(B.i,name(),B); snapped=''; wake(400); if (reduce) draw(performance.now()); } } } },160); });
+let rs=0; addEventListener('resize',()=>{ clearTimeout(rs); rs=setTimeout(()=>{ if (!ok) plain(); if (size()){ if (ok && B){ const p=cssW<cssH; if (p!==B.port) show(cur); else { mk(B.i,name(),B); snapped=''; wake(400); if (reduce) draw(performance.now()); } } } },160); });
 
 /* ---------- Scroll-Story: aus dem Namen wird eine Marke ---------- */
 let story = 0, snapped = '';
