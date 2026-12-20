@@ -1,0 +1,9 @@
+/* Furnier: Rauten aus echter Eiche (Foto des Betriebs) legen sich wie eine Intarsie auf und klappen zum nächsten Möbel um */
+const EICHE = new Image(); EICHE.src = 'img/eiche.webp';
+window.FX = (W, H, g) => {
+  const c = W > 420 ? 5 : 4, w = W / c, h = w * 1.5, R = Math.ceil(H / (h / 2)) + 2, T = []; for (let r = -1; r < R; r++) for (let i = -1; i <= c; i++) { const x = i * w + (r % 2 ? w / 2 : 0) + w / 2, y = r * h / 2; T.push({ x, y, o: (x / W * .4 + y / H * .6), v: (i * 7 + r * 13 + 40) % 5, f: (r + i) % 2 }); }
+  return (t, A, B) => { g.drawImage(A, 0, 0, W, H); for (const q of T) { const a = Math.min(1, Math.max(0, (t - q.o * .42) / .2)), b = Math.min(1, Math.max(0, (t - .34 - q.o * .42) / .24)); if (a <= 0) continue; const wood = b < .5, s = wood ? (b > 0 ? 1 - 2 * b : 1 - Math.pow(1 - a, 3)) : 2 * b - 1;
+      g.save(); g.translate(q.x, q.y); g.scale(Math.max(.001, s), 1); g.beginPath(); g.moveTo(0, -h / 2 - .6); g.lineTo(w / 2 + .6, 0); g.lineTo(0, h / 2 + .6); g.lineTo(-w / 2 - .6, 0); g.closePath(); const m = Math.sin(Math.PI * Math.min(1, b)) + (1 - a); if (m > .02 && b < 1) { g.shadowColor = `rgba(20,12,4,${.4 * Math.min(1, m)})`; g.shadowBlur = 18; } g.fillStyle = '#b07f45'; if (b < 1) g.fill(); g.shadowColor = 'transparent'; g.save(); g.clip();
+      if (wood) { if (EICHE.naturalWidth) { g.rotate(q.f ? .98 : -.98); g.drawImage(EICHE, q.v * 110, 20, 460, 310, -h * .72, -h * .5, h * 1.44, h); g.rotate(q.f ? -.98 : .98); } g.fillStyle = q.f ? 'rgba(40,20,0,.16)' : 'rgba(255,235,200,.08)'; g.fillRect(-w, -h, 2 * w, 2 * h); } else { g.drawImage(B, -q.x, -q.y, W, H); if (b < 1) { g.fillStyle = `rgba(0,0,0,${.35 * (1 - s)})`; g.fillRect(-w, -h, 2 * w, 2 * h); } } g.restore();
+      if (b < 1) { g.lineWidth = 1; g.strokeStyle = wood ? 'rgba(60,34,10,.55)' : 'rgba(255,255,255,.25)'; g.stroke(); } g.restore(); } };
+};
