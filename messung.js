@@ -2,7 +2,7 @@
    Solange keine ID eingetragen ist, erscheint kein Banner, es wird nichts geladen und nichts gespeichert.
    Beim Eintragen einer ID IMMER zugleich datenschutz.html anpassen (Vorlage: MESSUNG-AKTIVIEREN.md). */
 (() => {
-  const GA4 = '', META = '';
+  const GA4 = 'G-NJY5CKFTFP', META = '';
   if (!GA4 && !META) return;
   const KEY = 'jh-einwilligung', MAX = 180 * 864e5;
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now() - v.t < MAX ? v : null; } catch (_) { return null; } };
@@ -14,7 +14,7 @@
       ga = true; window.dataLayer = window.dataLayer || [];
       window.gtag = function () { dataLayer.push(arguments); };
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-      gtag('js', new Date()); gtag('config', GA4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('js', new Date()); gtag('config', GA4, { allow_google_signals: false, cookie_expires: 15552000, allow_ad_personalization_signals: false });
       load('https://www.googletagmanager.com/gtag/js?id=' + GA4);
     }
     if (c.marketing && META && !fb) {
@@ -35,7 +35,7 @@
     if (document.getElementById('jhc')) return;
     const old = read() || {}, d = document.createElement('section'); d.id = 'jhc'; d.setAttribute('aria-label', 'Einwilligung');
     const row = (id, t, x, on) => on ? `<label><input type="checkbox" id="${id}"${old[id] ? ' checked' : ''}><span><b>${t}</b> ${x}</span></label>` : '';
-    d.innerHTML = `<style>#jhc{position:fixed;z-index:180;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#FBF7F0;color:#2B1A14;border:1px solid rgba(43,26,20,.2);border-radius:16px;padding:22px;box-shadow:0 18px 60px rgba(43,26,20,.22);font-size:16px;line-height:1.5;max-height:80vh;overflow:auto}#jhc h2{font:400 24px var(--serif);margin-bottom:8px}#jhc label{display:flex;gap:10px;margin-top:12px}#jhc input{width:20px;height:20px;flex:none;margin-top:2px}#jhc .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#jhc button{min-height:48px;border-radius:99px;border:1px solid #2B1A14;background:#2B1A14;color:#F4EEE3;font:500 15px var(--sans);cursor:pointer}#jhc .s{grid-column:1/-1;background:none;color:#2B1A14}#jhc a{text-decoration:underline}@media(min-width:1600px){#jhc{max-width:680px;font-size:18px}}</style><h2>Darf ich mitzählen?</h2><p>Mit deiner Einwilligung messe ich, wie diese Website genutzt wird. Dabei werden Cookies gesetzt und Daten können in die USA übertragen werden. Du kannst das jederzeit im Footer ändern. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>${row('statistik', 'Statistik', '(Google Analytics)', GA4)}${row('marketing', 'Marketing', '(Meta-Pixel)', META)}<div class="r"><button data-a="0">Alle ablehnen</button><button data-a="1">Alle akzeptieren</button><button class="s" data-a="2">Auswahl speichern</button></div>`;
+    d.innerHTML = `<style>#jhc{position:fixed;z-index:180;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#FBF7F0;color:#2B1A14;border:1px solid rgba(43,26,20,.2);border-radius:16px;padding:22px;box-shadow:0 18px 60px rgba(43,26,20,.22);font-size:16px;line-height:1.5;max-height:80vh;overflow:auto}#jhc h2{font:400 24px var(--serif);margin-bottom:8px}#jhc label{display:flex;gap:10px;margin-top:12px}#jhc input{width:20px;height:20px;flex:none;margin-top:2px}#jhc .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#jhc button{min-height:48px;border-radius:99px;border:1px solid #2B1A14;background:#2B1A14;color:#F4EEE3;font:500 15px var(--sans);cursor:pointer}#jhc .s{grid-column:1/-1;background:none;color:#2B1A14}#jhc a{text-decoration:underline}@media(min-width:900px){#jhc{left:auto;right:28px;bottom:28px;margin:0;width:440px}}@media(min-width:1900px){#jhc{width:560px;font-size:19px}}</style><h2>Darf ich mitzählen?</h2><p>Mit deiner Einwilligung messe ich${META ? '' : ' mit Google Analytics'}, wie diese Website genutzt wird. Dabei werden Cookies gesetzt und Daten können in die USA übertragen werden. Du kannst das jederzeit im Footer ändern. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>${GA4 && META ? row('statistik', 'Statistik', '(Google Analytics)', GA4) + row('marketing', 'Marketing', '(Meta-Pixel)', META) : ''}<div class="r"><button data-a="0">${GA4 && META ? 'Alle ablehnen' : 'Ablehnen'}</button><button data-a="1">${GA4 && META ? 'Alle akzeptieren' : 'Akzeptieren'}</button>${GA4 && META ? '<button class="s" data-a="2">Auswahl speichern</button>' : ''}</div>`;
     document.body.append(d);
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = i => { const x = d.querySelector('#' + i); return !!(x && x.checked); };
       const c = b.dataset.a === '2' ? { statistik: q('statistik'), marketing: q('marketing') } : { statistik: b.dataset.a === '1' && !!GA4, marketing: b.dataset.a === '1' && !!META };
