@@ -9,14 +9,16 @@ const W = [
  {id:'mehl', b:'Restaurant', m:'Mehl', p:1, ui:'l', bg:'#14171A', ac:'#F0E6D6', font:s=>`italic 800 ${s}px Bodoni`, ls:.012, up:.034, hint:'Wisch durchs Mehl', claim:'Heute Abend? Bei uns.', cta:'Tisch reservieren', nav:['Karte','Über uns','Reservieren']},
  {id:'crema', b:'Café', m:'Crema', p:0, ui:'l', bg:'#2C170C', ac:'#F3DFC4', font:s=>`800 ${s}px Jost`, ls:-.035, up:0, hint:'Rühr den Schaum um', claim:'Der erste Schluck zählt.', cta:'Karte ansehen', nav:['Karte','Zum Mitnehmen','Kontakt']},
  {id:'serum', b:'Beauty', m:'Serum', p:1, ui:'d', bg:'#7A3D2A', ac:'#FBDDC9', font:s=>`700 ${s}px Jost`, ls:.02, up:.045, hint:'Fahr durchs Serum', claim:'Eine Stunde nur für deine Haut.', cta:'Termin buchen', nav:['Behandlungen','Preise','Termin']},
- {id:'leinen', b:'Studio', m:'Leinen', p:0, ui:'d', bg:'#4D443A', ac:'#EDE2D0', font:s=>`500 ${s}px Bodoni`, ls:.015, up:.03, hint:'Streich über den Stoff', claim:'Stärker werden. In Ruhe.', cta:'Kurs buchen', nav:['Kurse','Studio','Preise']}
+ {id:'leinen', b:'Studio', m:'Leinen', p:0, ui:'d', bg:'#4D443A', ac:'#EDE2D0', font:s=>`500 ${s}px Bodoni`, ls:.015, up:.03, hint:'Streich über den Stoff', claim:'Stärker werden. In Ruhe.', cta:'Kurs buchen', nav:['Kurse','Studio','Preise']},
+ {id:'satin', b:'', m:'Satin', p:1, ui:'l', bg:'#4A0D14', ac:'#F6DCD3', font:s=>`500 ${s}px Bodoni`, ls:-.005, up:.016, hint:'Streich über den Satin', claim:'Websites, die man fühlt.', cta:'Projekt anfragen', nav:['Websites','Marken','Kontakt']}
 ];
+const HOME = W.length-1; /* eigene Marke: so startet die Seite */
 const inp = $('lvName'), chips = $('lvChips'), hint = $('msHint');
-let cur = 0, auto = !reduce, ready = false;
+let cur = HOME, ready = false;
 { const h = /^#entwurf=([^;]*);?(\w*)/.exec(location.hash); if (h){ try { inp.value = decodeURIComponent(h[1].replace(/\+/g,' ')).slice(0,28); } catch(_){}
-  const k = W.findIndex(w=>w.id===h[2] || w.b.toLowerCase().replace('é','e')===h[2]); if (k>=0) cur = k; auto = false; } }
-const name = () => inp.value.trim().replace(/\s+/g,' ') || 'Dein Name';
-chips.innerHTML = W.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}"><img src="img/stage/${w.id}-s.webp${V}" alt="" width="36" height="36"><span><b>${w.b}</b><small>${w.m}</small></span></button>`).join('');
+  const k = W.findIndex(w=>w.id===h[2] || w.b.toLowerCase().replace('é','e')===h[2]); if (k>=0 && k<HOME) cur = k; if (inp.value) $('msEye').textContent = 'Eine Skizze von J.H. Digital Atelier'; } }
+const name = () => inp.value.trim().replace(/\s+/g,' ') || (cur===HOME ? 'Digital Atelier' : 'Dein Name');
+chips.innerHTML = W.slice(0,HOME).map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}"><span><b>${w.b}</b><small>${w.m}</small></span></button>`).join('');
 
 /* ---------- WebGL ---------- */
 const gl = cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
@@ -84,6 +86,17 @@ vec3 mat(float id,vec2 p,sampler2D bg,sampler2D M,sampler2D H,float ia,float w,f
     vec3 hv=normalize(L+vec3(0.,0.,1.)); float sp=pow(max(dot(n,hv),0.),90.)*1.1+pow(max(dot(n,normalize(vec3(-.55,-.7,.62))),0.),34.)*.5;
     float ed=1.-smoothstep(.455,.62,h); ge*=1.-ed*.16; ge+=sp*vec3(1.,.97,.92);
     c=mix(c,ge,b); return c; }
+  if(id>4.5){ /* Kirschroter Satin, Schrift aus cremefarbenem Satin */
+    vec2 tg=vec2(texture2D(uT,p+vec2(.03,0.)).r-texture2D(uT,p-vec2(.03,0.)).r,texture2D(uT,p+vec2(0.,.045)).r-texture2D(uT,p-vec2(0.,.045)).r);
+    vec2 q=p-tg*.012-vel*tr*.014; float m=texture2D(M,q).r*r, h=texture2D(H,q).r;
+    float gx=texture2D(H,q+vec2(px.x*2.,0.)).r-texture2D(H,q-vec2(px.x*2.,0.)).r, gy=texture2D(H,q+vec2(0.,px.y*2.)).r-texture2D(H,q-vec2(0.,px.y*2.)).r;
+    vec3 c=texture2D(bg,cover(p-tg*.03,ia)).rgb; float lum=dot(c,vec3(.45,.35,.2));
+    float fd=dot(normalize(vec3(-tg*1.5,1.)),L)-L.z; c*=clamp(1.+fd*1.5,.45,1.7); c+=vec3(.16,.05,.05)*pow(max(fd,0.),1.5);
+    c*=.82+.34*exp(-ll*ll*1.5);
+    float s1=texture2D(M,q+sd*px*3.5).r*r, s2=texture2D(H,q+sd*px*10.).r*r; c*=1.-(.42*s1+.34*s2)*(1.-m);
+    vec3 n=normalize(vec3(-vec2(gx,gy)*2.6-tg*1.2,1.)); float d=dot(n,L)-L.z;
+    float k=clamp(.86+lum*.4+d*.5,.55,1.05); vec3 cr=mix(vec3(.74,.47,.42),vec3(.99,.94,.885),smoothstep(.5,.98,k))*(.95+.06*exp(-ll*ll*2.));
+    return mix(c,cr,m); }
   /* Leinen, geprägt */
   float s=1.9; float wv=tr*.5; vec2 q=p+vel*tr*.012;
   float gx=texture2D(H,q+vec2(px.x*s,0.)).r-texture2D(H,q-vec2(px.x*s,0.)).r, gy=texture2D(H,q+vec2(0.,px.y*s)).r-texture2D(H,q-vec2(0.,px.y*s)).r;
@@ -150,7 +163,7 @@ const key = (w,port) => w.id + (w.p && port ? '-p' : '');
 const load = k => imgs[k] || (imgs[k] = new Promise((res,rej)=>{ const im = new Image(); im.decoding='async'; im.onload=()=>res(im); im.onerror=rej; im.src=`img/stage/${k}.webp${V}`; }));
 const bgTex = async k => { const im = await load(k); if (!T[k]) T[k] = {t:tex(im),a:im.naturalWidth/im.naturalHeight}; return T[k]; };
 const freeRect = () => { const c = root.querySelector('.ms-pin').getBoundingClientRect(), a = root.querySelector('.ms-head').getBoundingClientRect(), b = root.querySelector('.ms-dock').getBoundingClientRect();
-  const top = a.bottom-c.top+cssH*.015, bot = b.top-c.top-cssH*(touch?.06:.035); const mx = cssW*(cssW<700?.045:.1); return {x:mx,y:top,w:cssW-2*mx,h:Math.max(80,bot-top)}; };
+  const top = a.bottom-c.top+cssH*.035, bot = b.top-c.top-cssH*(touch?.06:.035); const mx = cssW*(cssW<700?.045:.1); return {x:mx,y:top,w:cssW-2*mx,h:Math.max(80,bot-top)}; };
 let RECT = null;
 function mk(i, txt, s){ const w = W[i], o = s || {}; o.i=i; o.txt=txt; const sc = Math.min(dpr*1.1, 2048/Math.max(cssW,cssH)); o.S=drawText(w,txt,cssW,cssH,RECT,sc).s; o.M=tex(tc,{t:o.M}); o.H=tex(hc,{t:o.H}); return o; }
 function draw(now){ gl.useProgram(prog); gl.viewport(0,0,cv.width,cv.height); const b=B, a=A||B; const bind=(u,t,n)=>{ gl.activeTexture(gl.TEXTURE0+n); gl.bindTexture(gl.TEXTURE_2D,t); gl.uniform1i(U[u],n); };
@@ -177,7 +190,7 @@ async function show(i, from){ const my = ++seq; const w = W[i], port = cssW < cs
   else { if (A) spare = A; A = B; wA = wB; B = s; org = from; X = 0; xT = 0; wB = 0; }
   snapped = ''; ghostT = reduce ? -1 : -1; if (!reduce) { clearTimeout(gT); gT = setTimeout(()=>{ if (!busy){ ghostT = 0; wake(3600); } }, from ? 2900 : 2300); }
   if (reduce){ L=[.28,.12]; trail(1); tex({data:TB,w:TW,h:TH},{t:T.trail}); draw(performance.now()); } else wake(2500);
-  const nx = W[(i+1)%W.length]; (window.requestIdleCallback||setTimeout)(()=>load(key(nx,port)).catch(()=>{})); }
+  const nx = W[i===HOME ? 0 : (i+1)%HOME]; (window.requestIdleCallback||setTimeout)(()=>load(key(nx,port)).catch(()=>{})); }
 let gT = 0, busy = false;
 /* Ersatz ohne 3D: Foto des Materials + Name in CSS */
 function plain(){ const w=W[cur], f=$('msPlain'), p=innerWidth<innerHeight; root.querySelector('.ms-screen').style.backgroundImage=`url(img/stage/${key(w,p)}.webp${V})`; f.textContent=name(); const c=root.querySelector('.ms-pin'); cssW=c.clientWidth; cssH=c.clientHeight; const R=freeRect(); f.style.top=R.y+'px'; f.style.height=R.h+'px'; f.style.left=R.x+'px'; f.style.width=R.w+'px'; const b=layout(w,name(),cssW,cssH,R); f.style.fontSize=b.s*.96+'px'; f.innerHTML=''; b.l.forEach(t=>{ const e=document.createElement('span'); e.textContent=t; f.append(e); }); }
@@ -188,22 +201,19 @@ function size(){ const p = root.querySelector('.ms-pin'); const w = p.clientWidt
 let uT=0;
 function sideText(){ const w = W[cur]; root.querySelectorAll('[data-n]').forEach(e=>e.textContent=name()); root.querySelectorAll('[data-claim]').forEach(e=>e.textContent=w.claim); root.querySelectorAll('[data-cta]').forEach(e=>e.textContent=w.cta); const n = root.querySelector('.ms-site nav'); n.innerHTML = w.nav.map(x=>`<span>${x}</span>`).join(''); }
 function ui(i){ const w = W[i]; root.style.setProperty('--bg',w.bg); root.style.setProperty('--ac',w.ac); root.dataset.w = w.id; clearTimeout(uT); const sw=()=>{ root.dataset.ui = w.ui; document.documentElement.dataset.heroUi = w.ui; }; B && !reduce ? uT=setTimeout(sw,620) : sw();
-  chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); const b = chips.children[i]; chips.scrollTo({left:b.offsetLeft-(chips.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); const b = chips.children[i]; if (b) chips.scrollTo({left:b.offsetLeft-(chips.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
   hint.textContent = w.hint; hint.classList.remove('in'); void hint.offsetWidth; hint.classList.add('in'); sideText(); }
-const stop = () => { auto = false; };
 const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]; };
-chips.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; stop(); if (+b.dataset.i===cur) return; const r=b.getBoundingClientRect(); show(+b.dataset.i, at({clientX:r.left+r.width/2,clientY:r.top+r.height/2})); });
-inp.addEventListener('focus',stop);
-let ty=0; inp.addEventListener('input',()=>{ stop(); cancelAnimationFrame(ty); ty=requestAnimationFrame(rewrite); });
+chips.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const r=b.getBoundingClientRect(); show(+b.dataset.i===cur ? HOME : +b.dataset.i, at({clientX:r.left+r.width/2,clientY:r.top+r.height/2})); });
+let ty=0; inp.addEventListener('input',()=>{ cancelAnimationFrame(ty); ty=requestAnimationFrame(rewrite); });
 $('lvForm').addEventListener('submit',e=>{ e.preventDefault(); inp.blur(); if (!reduce && B){ wB=0; wake(2200); } });
 let lp = null;
 const hit = root.querySelector('.ms-pin'); hit.addEventListener('pointermove',e=>{ if (reduce || !B || story > .04) return; const [x,y]=at(e), n=performance.now(); Lt=[x,y-.1]; if (lp && n-lp[2] < 120){ const k=Math.max(8,n-lp[2]); const vx=(x-lp[0])/k*260, vy=(y-lp[1])/k*260; if (!e.target.closest('.ms-dock')){ const st=Math.min(6,1+Math.hypot(x-lp[0],y-lp[1])*18|0); for(let i=1;i<=st;i++) splat(lp[0]+(x-lp[0])*i/st,lp[1]+(y-lp[1])*i/st,vx,vy,.75/Math.sqrt(st)); busy=true; ghostT=-1; hint.classList.add('done'); } } lp=[x,y,n]; wake(1200); },{passive:true});
 hit.addEventListener('pointerdown',e=>{ if (reduce || !B || e.target.closest('.ms-dock') || story > .04) return; const [x,y]=at(e); lp=[x,y,performance.now()]; Lt=[x,y-.1]; splat(x,y,0,-.35,.9); wake(1500); },{passive:true});
 $('lvGo').addEventListener('click',take); $('msGo2').addEventListener('click',take);
-function take(){ const n = inp.value.trim(); if (!n) return; const f = document.querySelector('.ct-form'), u=f.elements.unternehmen, m=f.elements.nachricht; u.value=n+' · '+W[cur].b; if (!m.value.trim() || m.dataset.auto){ m.value=`Ich habe auf deiner Website „${n}“ in ${W[cur].m} gesehen und möchte wissen, wie meine Marke und meine Website aussehen könnten.`; m.dataset.auto=1; } }
+function take(){ const n = inp.value.trim(); if (!n) return; const f = document.querySelector('.ct-form'), u=f.elements.unternehmen, m=f.elements.nachricht; u.value=cur===HOME ? n : n+' · '+W[cur].b; if (!m.value.trim() || m.dataset.auto){ m.value=`Ich habe auf deiner Website „${n}“ ${cur===HOME?'':`in ${W[cur].m} `}gesehen und möchte wissen, wie meine Marke und meine Website aussehen könnten.`; m.dataset.auto=1; } }
 new IntersectionObserver(es=>es.forEach(e=>{ vis=e.isIntersecting; if(vis) wake(300); })).observe(root);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wake(300); });
-setInterval(()=>{ if (auto && ready && vis && !document.hidden && story < .02 && xT>=1 && wB>=1 && ghostT<0){ const i=(cur+1)%W.length, r=chips.children[i].getBoundingClientRect(); busy=false; show(i,at({clientX:r.left+r.width/2,clientY:r.top})); } },8200);
 let rs=0; addEventListener('resize',()=>{ clearTimeout(rs); rs=setTimeout(()=>{ if (!ok) plain(); if (size()){ if (ok && B){ const p=cssW<cssH; if (p!==B.port) show(cur); else { mk(B.i,name(),B); snapped=''; wake(400); if (reduce) draw(performance.now()); } } } },160); });
 
 /* ---------- Scroll-Story: aus dem Namen wird eine Marke ---------- */

@@ -456,7 +456,7 @@ html,body{overflow-x:clip}
   .std-grid li{flex:0 0 76vw;scroll-snap-align:start}
 }
 /* ===== Material-Bühne ===== */
-.hero.ms{--bg:#2E2118;--ac:#E6C79C;display:block;position:relative;height:340vh;min-height:0;padding:0;overflow:visible;background:var(--bg);transition:background .9s}
+.hero.ms{--bg:#4A0D14;--ac:#F6DCD3;display:block;position:relative;height:340vh;min-height:0;padding:0;overflow:visible;background:var(--bg);transition:background .9s}
 .ms-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
 .ms-world{position:absolute;inset:0;perspective:1600px}
 .ms-screen{position:absolute;inset:0;overflow:hidden;transform-origin:0 0;will-change:transform;background:var(--bg) center/cover;z-index:2}
@@ -533,3 +533,9 @@ html,body{overflow-x:clip}
 .ms[data-w=crema] .ms-plain{font-family:var(--sans);font-weight:800;letter-spacing:-.035em;color:#FBF1E0;text-shadow:0 0 5px rgba(236,200,150,.9)}
 .ms[data-w=serum] .ms-plain{font-family:var(--sans);font-weight:700;color:#E2874C;text-shadow:-1px -1px 1px #FFE3C6,2px 4px 8px rgba(110,45,20,.45)}
 .ms[data-w=leinen] .ms-plain{font-family:var(--serif);font-weight:500;color:#E6DFD1;text-shadow:-1px -1px 1px #FFFCF4,2px 3px 4px rgba(60,48,34,.75)}
+.ms-head .ms-eye{font-size:clamp(15px,1.05vw,20px);font-weight:500;margin:0 0 10px}
+.ms-chips button{padding:0 17px}.ms-chips b{white-space:nowrap}
+@media (max-width:900px){.ms-chips button{padding:0 14px}.ms-head .ms-eye{font-size:15px;margin:0 0 6px}}
+.ms[data-w=satin] .btn{background:#FBF5EB;color:#6E1119}.ms[data-w=satin] .btn:hover{background:#fff}
+.ms[data-w=satin] .ms-plain{font-family:var(--serif);font-weight:500;color:#FBEDE0;text-shadow:0 2px 3px rgba(50,4,10,.5),0 8px 22px rgba(50,4,10,.45)}
+.ms.no-gl .ms-hint{display:none}
