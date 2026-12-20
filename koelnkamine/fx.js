@@ -1,0 +1,12 @@
+/* Feuerschein: der Raum wird dunkel, im nächsten Kamin glimmt es auf, sein Licht füllt langsam das ganze Zimmer */
+window.FX = (W, H, g) => {
+  const c = document.createElement('canvas'), s = .5; c.width = W * s; c.height = H * s; const q = c.getContext('2d'), cl = t => Math.max(0, Math.min(1, t)); let z = 7; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, E = Array.from({ length: 34 }, () => [rnd() - .5, rnd(), .7 + rnd() * 1.4, .6 + rnd() * 1.5, rnd() * 6]);
+  return (t, A, B) => { const d = cl(t / .36), [fx, fy] = B.fp || [W / 2, H * .6], D = Math.hypot(W, H);
+    if (t < .4) { g.drawImage(A, 0, 0, W, H); g.fillStyle = `rgba(10,6,4,${Math.min(1, d * 1.02)})`; g.fillRect(0, 0, W, H); if (A.fp) { const r = H * .55 * (1 - d * .6), e = g.createRadialGradient(...A.fp, 0, ...A.fp, r); e.addColorStop(0, `rgba(255,140,40,${.42 * d * (1 - d) * 2.4})`); e.addColorStop(1, 'rgba(255,90,10,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = e; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; } }
+    else { g.fillStyle = '#0a0604'; g.fillRect(0, 0, W, H); }
+    const k = cl((t - .3) / .7); if (!k) return; const fl = 1 + .05 * Math.sin(t * 90) * (1 - k) + .03 * Math.sin(t * 47), e = k * k * (3 - 2 * k), r = (D * (.07 + 1.25 * e)) * fl, a = k < .2 ? k / .2 : 1;
+    q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.drawImage(B, 0, 0, c.width, c.height); q.globalCompositeOperation = 'destination-in'; const m = q.createRadialGradient(fx * s, fy * s, 0, fx * s, fy * s, r * s); m.addColorStop(0, '#000'); m.addColorStop(.42 + .4 * e, 'rgba(0,0,0,.92)'); m.addColorStop(1, `rgba(0,0,0,${cl((e - .72) / .28)})`); q.fillStyle = m; q.fillRect(0, 0, c.width, c.height);
+    g.globalAlpha = a; g.drawImage(c, 0, 0, W, H); const sh = cl((t - .86) / .14); if (sh) { g.globalAlpha = sh; g.drawImage(B, 0, 0, W, H); } g.globalAlpha = 1;
+    const w = (1 - e) * a; g.globalCompositeOperation = 'lighter'; const y = g.createRadialGradient(fx, fy, 0, fx, fy, r * .8); y.addColorStop(0, `rgba(255,130,40,${.4 * w})`); y.addColorStop(.5, `rgba(200,70,10,${.16 * w})`); y.addColorStop(1, 'rgba(120,30,0,0)'); g.fillStyle = y; g.fillRect(0, 0, W, H);
+    for (const [x, o, v, R, p] of E) { const u = (t * v * 2.4 + o) % 1; g.globalAlpha = w * (1 - u) * .85; g.fillStyle = u < .4 ? '#FFDDA0' : '#FF8A2A'; g.beginPath(); g.arc(fx + x * H * .22 + Math.sin(u * 6 + p) * H * .03, fy - u * H * .5, R * (1 - u * .5), 0, 7); g.fill(); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; };
+};

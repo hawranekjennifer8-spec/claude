@@ -1,0 +1,8 @@
+/* Hero: Foto über die volle Breite, Überschrift steht daneben, nie darauf */
+.V .hero-pin{display:flex;flex-direction:column;height:100svh;min-height:600px;padding:var(--hh) 0 0;gap:0;align-items:stretch}
+.V .stage-w{order:0!important;flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column}.V .stage{flex:1;min-height:0;width:100%;aspect-ratio:auto;border-radius:0}
+.V .bar,.V .hx{width:100%;padding-inline:max(32px,calc((100vw - 1280px)/2))}.V .bar{margin:0;padding-block:12px}
+.V .hx{order:1;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-block:8px 30px}.V .h1{margin:0;font-size:clamp(38px,min(var(--s1),8.4svh),92px)}.V .hx .r{display:grid;gap:18px}.V .lead{margin:0;font-size:18px;line-height:1.5}
+.L-vo .hx{order:-1!important;padding-block:26px 24px}
+.L-vd .hx,.L-vd .bar{background:var(--dk);color:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.3)}.L-vd .h1 em{color:var(--ad)}.L-vd .cv-btn:hover{background:#fff;color:var(--dk)}
+@media(max-width:900px){.V .hero-pin{padding:var(--hh) 0 0;gap:0;height:100svh;min-height:560px}.V .stage-w{order:-1!important}.V .hx{order:1!important;grid-template-columns:1fr;gap:10px;padding:4px 20px 18px}.V .hx .r{gap:14px}.V .bar{padding:9px 20px 8px}.V .h1{font-size:clamp(31px,min(9.2vw,5.4svh),58px)}.V .lead{font-size:16px;line-height:1.45}.V .stage{width:100%}}

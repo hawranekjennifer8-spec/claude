@@ -1,0 +1,11 @@
+/* Fachwerk: erst stehen Ständer, Riegel und Streben, dann füllen sich die Gefache mit dem nächsten Bau */
+window.FX = (W, H, g) => {
+  const n = W > 700 ? 4 : 2, b = Math.min(W, H) * .062, X = [...Array(n + 1)].map((_, i) => b / 2 + i / n * (W - b)), Y = [b / 2, H * .46, H - b / 2], Q = []; const ez = t => 1 - Math.pow(1 - t, 3), cl = t => Math.max(0, Math.min(1, t));
+  X.forEach((x, i) => Q.push([x, H + 2, x, -2, i / n * .16])); Y.slice().reverse().forEach((y, i) => Q.push(i % 2 ? [W + 2, y, -2, y, .2 + i * .04] : [-2, y, W + 2, y, .2 + i * .04]));
+  for (let i = 0; i < n; i++) { const l = i % 2; Q.push([l ? X[i + 1] : X[i], Y[2], l ? X[i] : X[i + 1], Y[1], .34 + i * .02]); Q.push([l ? X[i] : X[i + 1], Y[1], (X[i] + X[i + 1]) / 2, Y[0], .38 + i * .02]); Q.push([l ? X[i + 1] : X[i], Y[1], (X[i] + X[i + 1]) / 2, Y[0], .38 + i * .02]); }
+  const bar = (q, k) => { const [x0, y0, x1, y1] = q, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, l = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / l * b / 2, ny = (x1 - x0) / l * b / 2; g.moveTo(x0 + nx, y0 + ny); g.lineTo(x + nx, y + ny); g.lineTo(x - nx, y - ny); g.lineTo(x0 - nx, y0 - ny); g.closePath(); };
+  const cells = []; for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) cells.push([X[i], Y[r], X[i + 1] - X[i], Y[r + 1] - Y[r], .52 + ((1 - r) * n + i) / (2 * n) * .26]);
+  return (t, A, B) => { g.drawImage(A, 0, 0, W, H); const j = cl((1 - t) / .16);
+    for (const [x, y, w, h, o] of cells) { const k = cl((t - o) / .2); if (!k) continue; const e = ez(k); g.save(); g.globalAlpha = Math.min(1, k * 2); g.beginPath(); g.rect(x, y + h * (1 - e), w, h * e + 1); g.clip(); g.drawImage(B, 0, (1 - e) * h * .12, W, H); g.fillStyle = `rgba(255,246,230,${.3 * (1 - e)})`; g.fillRect(x, y, w, h); g.restore(); }
+    for (const q of Q) { const k = ez(cl((t - q[4]) / .2)); if (!k) continue; g.save(); g.beginPath(); bar(q, k); g.shadowColor = `rgba(0,0,0,${.55 * j})`; g.shadowBlur = 14 * j; g.shadowOffsetY = 6 * j; g.fillStyle = '#5b3a22'; g.fill(); g.shadowColor = 'transparent'; g.clip(); g.drawImage(B, 0, 0, W, H); g.fillStyle = `rgba(74,44,24,${.62 * j})`; g.fillRect(0, 0, W, H); g.restore(); g.save(); g.beginPath(); bar(q, k); g.lineWidth = 1.4; g.strokeStyle = `rgba(28,15,8,${.75 * j})`; g.stroke(); g.restore(); } };
+};
