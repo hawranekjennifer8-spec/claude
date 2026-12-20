@@ -40,25 +40,6 @@ const WEB = [
  {id:'elisa',s:[0,1],t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']}
 ];
 
-/* Material-Bühne: siehe stage.js. Hier nur die Scroll-Story */
-
-
-/* Websites */
-const webTrack = document.getElementById('webTrack');
-webTrack.innerHTML = WEB.map(w=>`<article class="wcase">
-  <div class="stage"><div class="laptop"><div class="screen">${w.s.map(i=>`<img src="img/web/${w.id}-d${i}.webp?v=9" srcset="img/web/${w.id}-d${i}-720.webp?v=9 720w, img/web/${w.id}-d${i}.webp?v=9 1440w" sizes="(max-width: 900px) 82vw, 70vw" alt="${w.t}-Website, Ansicht ${i+1}" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div>
-  <div class="phone"><div class="pscreen">${w.s.map(i=>`<img src="img/web/${w.id}-m${i}.webp?v=9" srcset="img/web/${w.id}-m${i}-300.webp?v=9 300w, img/web/${w.id}-m${i}.webp?v=9 600w" sizes="(max-width: 900px) 23vw, 14vw" alt="" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div></div>
-  <div class="wmeta"><div class="wm-h"><h3>${w.t}</h3><span>${w.k}</span></div><p class="wm-d">${w.d}</p><ul class="wm-c">${w.c.map(x=>`<li>${x}</li>`).join('')}</ul>${w.u?`<a class="wm-l" href="${w.u}">Projekt-Einblick</a>`:''}</div></article>`).join('');
-/* Bildwechsel nur bei sichtbaren Websites, erst wenn das nächste Bild fertig geladen ist */
-const seen = new Set();
-const wio = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ seen.add(e.target); e.target.querySelectorAll('img').forEach(im=>im.loading='eager'); } else seen.delete(e.target); }),{rootMargin:'300px 0px'});
-document.querySelectorAll('.wcase').forEach(w=>wio.observe(w));
-let tick = 0;
-setInterval(()=>{ if (reduce || document.hidden) return; tick++;
- seen.forEach(w=>w.querySelectorAll('.screen,.pscreen').forEach(sc=>{ const imgs=[...sc.querySelectorAll('img')]; const nx=imgs[tick%imgs.length];
-   const show=()=>imgs.forEach(im=>im.classList.toggle('on', im===nx));
-   (nx.complete && nx.naturalWidth) ? show() : (nx.decode ? nx.decode().then(show).catch(()=>{}) : null); })); }, 2800);
-
 /* Marken */
 const track = document.getElementById('prTrack');
 track.innerHTML = P.map((p,i)=>`
@@ -67,49 +48,6 @@ track.innerHTML = P.map((p,i)=>`
   <div class="card-img"><img src="img/t/${p.id}-0.webp?v=9" alt="${p.name} – ${p.kind}" decoding="async"><img class="alt" src="img/t/${p.id}-board.webp?v=9" alt="" decoding="async"><span class="card-open" aria-hidden="true">↗</span></div>
   <div class="card-meta"><span class="card-name">${p.name}</span><span class="card-kind">Konzeptmarke<br>${p.kind}</span></div>
  </button>`).join('') + `<div class="card-end"><p>Deine Marke als <em>nächstes</em>?</p><a href="#kontakt" class="btn">Projekt anfragen</a></div>`;
-
-/* Feeds */
-const feedTrack = document.getElementById('feedTrack');
-feedTrack.innerHTML = P.map((p,i)=>`<button class="fcard" data-i="${i}" aria-label="Feed ${p.name} vergrößern"><img src="img/t/${p.id}-board.webp?v=9" alt="Beispiel-Feed ${p.name}, ${p.kind}" decoding="async"><span>${p.kind}</span></button>`).join('');
-
-/* Feeds: PC = 3D-Bühne, die beim Scrollen Schritt für Schritt weiterdreht (CSS-Übergang, kein Dauer-Rechnen);
-   Handy = natives Wischen mit Einrasten, die mittlere Pinnwand wird groß */
-const lenisRef = () => window.__lenis && window.__lenis();
-const fx = document.getElementById('fx'), ring = document.getElementById('fxRing');
-if (reduce || !fx) document.documentElement.classList.add('no-fx');
-else {
- const N = P.length, step = 360/N;
- ring.innerHTML = P.map((p,i)=>`<button class="fx-card" data-i="${i}" aria-label="Feed ${p.name} vergrößern"><img src="img/t/${p.id}-board.webp?v=9" alt="Beispiel-Feed ${p.name}, ${p.kind}" decoding="async"${i<2?'':' loading="lazy"'}><i></i></button>`).join('');
- const cards = [...ring.children];
- const nameEl=document.getElementById('fxName'), kindEl=document.getElementById('fxKind'), noEl=document.getElementById('fxNo'), cap=document.querySelector('.fx-cap'), bar=document.getElementById('fxBar');
- let last = -1;
- const setActive = a => { if (a === last) return; last = a; const p = P[a];
-   noEl.textContent = String(a+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'); nameEl.textContent = p.name; kindEl.textContent = 'Konzeptmarke · '+p.kind;
-   cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
-   cards.forEach((c,i)=>{ const d = Math.abs(i-a); c.classList.toggle('on', d===0); c.classList.toggle('near', d===1); });
-   bar.style.transform = `scaleX(${(a+1)/N})`; };
- if (touch) {
-   document.documentElement.classList.add('fx-touch');
-   let pend = false;
-   const near = () => { pend = false; const mid = ring.scrollLeft + ring.clientWidth/2; let best = 0, bd = 1e9;
-     cards.forEach((c,i)=>{ const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if (d < bd){ bd = d; best = i; } }); setActive(best); };
-   ring.addEventListener('scroll', ()=>{ if (!pend){ pend = true; requestAnimationFrame(near); } }, {passive:true});
-   setActive(0);
- } else {
-   fx.style.setProperty('--fxn', N-1);
-   let R = 600;
-   const place = a => { ring.style.transform = `translate3d(0,0,${-R}px) rotateY(${-a*step}deg)`; };
-   const layout = () => { const fw = Math.min(innerWidth*.25, innerHeight*.52);
-     ring.style.setProperty('--fw', fw+'px'); R = (fw/2)/Math.tan(Math.PI/N)*1.16;
-     cards.forEach((c,i)=>c.style.transform = `rotateY(${i*step}deg) translateZ(${R}px)`); place(Math.max(0,last)); };
-   layout(); addEventListener('resize', layout);
-   const check = () => { const r = fx.getBoundingClientRect(), t = fx.offsetHeight - innerHeight; if (r.bottom < -200 || r.top > innerHeight + 200) return;
-     const pr = t>0 ? Math.min(1, Math.max(0, -r.top/t)) : 0; const a = Math.min(N-1, Math.round(pr*(N-1))); if (a !== last){ setActive(a); place(a); } };
-   if (lenisRef()) lenisRef().on('scroll', check); else addEventListener('scroll', check, {passive:true});
-   setActive(0); place(0);
- }
- ring.addEventListener('click', e=>{ const c = e.target.closest('.fx-card'); if (c && !ring.dataset.moved) openLb(+c.dataset.i); });
-}
 
 /* Slider: Punkte + Pfeile, natives Wischen */
 document.querySelectorAll('.slider').forEach(sl=>{
@@ -163,7 +101,6 @@ function openLb(i){ lb.hidden=false; lock(true); requestAnimationFrame(()=>{ lbT
 function setCap(){ const i=Math.round(lbTrack.scrollLeft/lbTrack.clientWidth); const p=P[i]; if(p) lbCap.textContent=`${p.name} · ${p.kind} · ${i+1}/${P.length}`; }
 lbTrack.addEventListener('scroll',()=>requestAnimationFrame(setCap),{passive:true});
 function closeLb(){ lb.hidden=true; lock(false); }
-feedTrack.addEventListener('click', e=>{ if(feedTrack.dataset.moved)return; const c=e.target.closest('.fcard'); if(c) openLb(+c.dataset.i); });
 lb.querySelector('.lb-close').addEventListener('click', closeLb);
 lb.addEventListener('click', e=>{ if(e.target===lb||e.target.tagName==='FIGURE') closeLb(); });
 addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(!lb.hidden) closeLb(); else if(!sheet.hidden) closeSheet(); }
@@ -173,10 +110,6 @@ addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(!lb.hidden) closeLb();
 const burger = document.querySelector('.burger');
 burger.addEventListener('click', ()=>{ const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o?'Menü schließen':'Menü öffnen'); const m=document.querySelector('.menu'); m.setAttribute('aria-hidden', !o); m.inert=!o; });
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{ document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded',false); const m=document.querySelector('.menu'); m.setAttribute('aria-hidden',true); m.inert=true; }));
-
-/* Statement */
-const st = document.querySelector('[data-words]');
-st.innerHTML = st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 
 /* Nav */
 const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('in-hero', scrollY<innerHeight);
@@ -188,31 +121,28 @@ if (!reduce && !touch && window.Lenis){
  lenis = new Lenis({lerp:.1, smoothWheel:true});
  lenis.on('scroll', ({scroll})=>{ onScroll(scroll); window.ScrollTrigger && ScrollTrigger.update(); });
  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id==='#top'?0:id,{offset:-70,duration:1.4}); } }));
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id==='#top'?0:id,{offset:id==='#arbeiten'?2:-70,duration:1.4}); } }));
 } else { addEventListener('scroll',()=>onScroll(scrollY),{passive:true}); }
 
 function intro(){
  document.body.classList.add('is-ready');
- if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); window.__film&&__film.start(); document.body.classList.add('kino-on'); document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
+ if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); window.__buehne&&__buehne.start(); document.body.classList.add('kino-on'); document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
  gsap.registerPlugin(ScrollTrigger);
- const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.25);
+ const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.7);
  tl.to('.ring circle',{strokeDashoffset:0,duration:.7,ease:'power2.inOut'})
    .to('.loader-mono',{opacity:1,scale:1,duration:.5},'-=.4')
    .fromTo('.loader-word',{opacity:0,letterSpacing:'.02em'},{opacity:1,letterSpacing:'-.01em',duration:.7},'-=.35')
    .to('.loader',{opacity:0,duration:.7,ease:'power2.inOut'},'+=.35')
-   .add(()=>{ window.__film&&__film.start(); },'-=.75')
+   .add(()=>{ window.__buehne&&__buehne.start(); },'-=.75')
    .set('.loader',{display:'none'}).add(()=>document.body.classList.add('kino-on'),'-=.35');
  scrollFx();
 }
 function scrollFx(){
- const words = gsap.utils.toArray('.st-text .w');
- ScrollTrigger.create({trigger:'.st-text',start:'top 85%',end:'bottom 50%',scrub:true,onUpdate:s=>{ const n=Math.round(s.progress*words.length); words.forEach((w,i)=>w.style.opacity=i<n?1:.14); }});
- gsap.from('.st-sign',{opacity:0,y:30,duration:1.2,scrollTrigger:{trigger:'.st-sign',start:'top 92%'}});
  gsap.utils.toArray('.h2').forEach(h=>gsap.from(h,{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
  gsap.utils.toArray('.slider').forEach(t=>gsap.from(t,{opacity:0,y:40,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 90%'}}));
  gsap.from('.std-grid li',{opacity:0,y:40,stagger:.07,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-grid',start:'top 88%'}});
  gsap.from('.std-for',{opacity:0,y:24,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-for',start:'top 94%'}});
- gsap.utils.toArray('.lx-list li').forEach(r=>gsap.from(r.querySelector('.lx-t>span'),{yPercent:105,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%'}}));
+ gsap.from('.b2 li',{opacity:0,y:36,stagger:.07,duration:1.1,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:'.b2 ul',start:'top 84%'}});
  const line = document.querySelector('.pc-line'); const steps = gsap.utils.toArray('.pc-steps li');
  const setLine = () => { const ol = document.querySelector('.pc-steps'); const r = ol.getBoundingClientRect(), pr = document.querySelector('.process').getBoundingClientRect();
    if (isMobile){ line.style.top=(r.top-pr.top+10)+'px'; line.style.height=(r.height-20)+'px'; } else { line.style.top=(r.top-pr.top+6)+'px'; } };
@@ -222,7 +152,7 @@ function scrollFx(){
  gsap.from('.contact .seal',{opacity:0,scale:.7,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 80%'}});
 }
 /* Nicht auf alle Bilder warten: Start, sobald die Schriften da sind (höchstens 1 s) */
-Promise.race([new Promise(r=>addEventListener('jh:film',r,{once:true})), new Promise(r=>setTimeout(r,2600))]).then(intro);
+Promise.race([new Promise(r=>addEventListener('jh:buehne',r,{once:true})), new Promise(r=>setTimeout(r,2600))]).then(intro);
 addEventListener('load',()=>window.ScrollTrigger && ScrollTrigger.refresh());
 document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTrigger.refresh());
 })();
