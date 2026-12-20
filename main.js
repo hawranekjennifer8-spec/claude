@@ -191,17 +191,9 @@ document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{
 const st = document.querySelector('[data-words]');
 st.innerHTML = st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
 
-/* Leistungen: Bild folgt der Maus (nur Desktop) */
-const fl = document.querySelector('.sv-float'), flImg = fl.querySelector('img');
-if (!touch){ let fx=0,fy=0,tx=0,ty=0;
- document.querySelectorAll('.sv-list li').forEach(li=>{ li.addEventListener('mouseenter',()=>{ flImg.src=li.dataset.img; fl.classList.add('on'); }); li.addEventListener('mouseleave',()=>fl.classList.remove('on')); });
- addEventListener('mousemove', e=>{ tx=e.clientX+150; ty=e.clientY; });
- (function loop(){ fx+=(tx-fx)*.12; fy+=(ty-fy)*.12; fl.style.left=fx+'px'; fl.style.top=fy+'px'; requestAnimationFrame(loop); })();
-}
-
 /* Nav */
 const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('in-hero', scrollY<innerHeight);
-function onScroll(y){ const he = document.getElementById('top').offsetHeight-80; nav.classList.toggle('scrolled', y>he); nav.classList.toggle('in-hero', y<=he); nav.classList.toggle('hide', y>lastY && y>he+500 && !document.body.classList.contains('menu-open')); lastY = y; }
+function onScroll(y){ const he = document.getElementById('top').offsetHeight-80; nav.classList.toggle('scrolled', y>he); nav.classList.toggle('in-hero', y<=he); const kn=document.getElementById('leistungen').getBoundingClientRect(); nav.classList.toggle('dk', y>he && kn.top<40 && kn.bottom>40); nav.classList.toggle('hide', y>lastY && y>he+500 && !document.body.classList.contains('menu-open')); lastY = y; }
 
 /* Lenis nur am PC – auf dem Handy natives Scrollen */
 let lenis = null; window.__lenis = () => lenis;
@@ -233,7 +225,7 @@ function scrollFx(){
  gsap.utils.toArray('.slider').forEach(t=>gsap.from(t,{opacity:0,y:40,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 90%'}}));
  gsap.from('.std-grid li',{opacity:0,y:40,stagger:.07,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-grid',start:'top 88%'}});
  gsap.from('.std-for',{opacity:0,y:24,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-for',start:'top 94%'}});
- gsap.from('.sv-list li',{opacity:0,y:40,stagger:.1,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.sv-list',start:'top 88%'}});
+ gsap.utils.toArray('.k-row').forEach(r=>gsap.from(r.children,{opacity:0,y:60,stagger:.12,duration:1.2,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:r,start:'top 78%'}}));
  const line = document.querySelector('.pc-line'); const steps = gsap.utils.toArray('.pc-steps li');
  const setLine = () => { const ol = document.querySelector('.pc-steps'); const r = ol.getBoundingClientRect(), pr = document.querySelector('.process').getBoundingClientRect();
    if (isMobile){ line.style.top=(r.top-pr.top+10)+'px'; line.style.height=(r.height-20)+'px'; } else { line.style.top=(r.top-pr.top+6)+'px'; } };
