@@ -230,12 +230,15 @@ document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTr
 /* Kontaktformular (Netlify Forms) */
 (()=>{const f=document.querySelector('.ct-form'); if(!f) return;
  const err=f.querySelector('.cf-err'), ok=f.querySelector('.cf-ok'), btn=f.querySelector('.cf-send');
- f.addEventListener('submit',async e=>{e.preventDefault(); err.textContent='';
+ f.addEventListener('submit',async e=>{e.preventDefault(); if(btn.disabled) return; err.textContent='';
   const bad=[...f.querySelectorAll('[required]')].filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
   f.querySelectorAll('.cf-f').forEach(l=>l.classList.remove('bad')); bad.forEach(x=>x.closest('.cf-f')&&x.closest('.cf-f').classList.add('bad'));
   if(bad.length){err.textContent='Bitte fülle alle Pflichtfelder aus und bestätige den Datenschutz-Hinweis.'; return;}
-  btn.disabled=true; btn.textContent='Wird gesendet …';
+  btn.disabled=true; btn.style.width=btn.offsetWidth+'px'; void btn.offsetWidth; btn.classList.add('is-busy'); btn.setAttribute('aria-label','Wird gesendet'); btn.setAttribute('aria-busy','true');
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-   if(!r.ok) throw 0; [...f.children].forEach(c=>{if(c!==ok)c.hidden=true}); ok.hidden=false; dispatchEvent(new Event('jh:anfrage'));}
-  catch(_){err.textContent='Das hat leider nicht geklappt. Schreib mir gern direkt an info@jenniferhawranekdigitalatelier.de.'; btn.disabled=false; btn.textContent='Anfrage senden';}
+   if(!r.ok) throw 0; [...f.children].forEach(c=>{if(c!==ok)c.hidden=true});
+   /* Siegel: Kreis zieht sich, das echte Monogramm wird freigelegt */
+   const s=document.createElement('div'); s.className='cf-siegel'; s.setAttribute('aria-hidden','true'); s.innerHTML='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58"/></svg><img src="img/mono-cream.png" alt="" width="156" height="129">';
+   ok.before(s); ok.hidden=false; ok.tabIndex=-1; ok.focus({preventScroll:true}); s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); dispatchEvent(new Event('jh:anfrage'));}
+  catch(_){err.textContent='Das hat leider nicht geklappt. Schreib mir gern direkt an info@jenniferhawranekdigitalatelier.de.'; btn.disabled=false; btn.classList.remove('is-busy'); btn.style.width=''; btn.removeAttribute('aria-label'); btn.removeAttribute('aria-busy');}
  });})();
