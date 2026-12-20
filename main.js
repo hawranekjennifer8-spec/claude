@@ -32,59 +32,78 @@ const P = [
   tags:['Logo','Studio-Ausstattung','Textilien','Feed']}
 ];
 const WEB = [
- {id:'graziella',t:'Ristorante',k:'Sizilianische Küche · Reservierung',u:'/projekt-restaurant-website',d:'Lust auf den Abend machen – und Reservierungen so vollständig annehmen, dass das Team nicht nachfragen muss.',c:['Hero-Video','Speisekarte als Text','Reservierung mit Gruppenregeln']},
- {id:'luminoso',t:'Schmuck',k:'Onlineshop · Gold & Silber',u:'/projekt-schmuck-onlineshop',d:'Edel wirken, Feingehalte verständlich erklären und Geschenk-Käufern schnell das passende Stück zeigen.',c:['Geschenke nach Budget','Materialkunde','Gewährleistungs-Hinweis']},
- {id:'magnifio',t:'Mode',k:'Onlineshop · Damenmode',u:'/projekt-mode-onlineshop',d:'Wie ein Modemagazin wirken – und trotzdem in wenigen Wischbewegungen zum Lieblingsteil führen.',c:['Editorial-Startseite','Wischbare Looks','Rabatt an der Kasse']},
- {id:'zoia',t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke',u:'/projekt-kinder-onlineshop',d:'Herzlich statt bunt: Geschenkideen nach Anlass und die Namensgravur in drei einfachen Schritten.',c:['Geschenke nach Anlass','Gravur in 3 Schritten','Widerruf getestet']},
- {id:'elisa',t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']},
- {id:'stamore',t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
+ {id:'graziella',s:[0,1],t:'Ristorante',k:'Sizilianische Küche · Reservierung',u:'/projekt-restaurant-website',d:'Lust auf den Abend machen – und Reservierungen so vollständig annehmen, dass das Team nicht nachfragen muss.',c:['Hero-Video','Speisekarte als Text','Reservierung mit Gruppenregeln']},
+ {id:'luminoso',s:[0,1,2],t:'Schmuck',k:'Onlineshop · Gold & Silber',u:'/projekt-schmuck-onlineshop',d:'Edel wirken, Feingehalte verständlich erklären und Geschenk-Käufern schnell das passende Stück zeigen.',c:['Geschenke nach Budget','Materialkunde','Gewährleistungs-Hinweis']},
+ {id:'magnifio',s:[0,2,3],t:'Mode',k:'Onlineshop · Damenmode',u:'/projekt-mode-onlineshop',d:'Wie ein Modemagazin wirken – und trotzdem in wenigen Wischbewegungen zum Lieblingsteil führen.',c:['Editorial-Startseite','Wischbare Looks','Rabatt an der Kasse']},
+ {id:'zoia',s:[0,1],t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke',u:'/projekt-kinder-onlineshop',d:'Herzlich statt bunt: Geschenkideen nach Anlass und die Namensgravur in drei einfachen Schritten.',c:['Geschenke nach Anlass','Gravur in 3 Schritten','Widerruf getestet']},
+ {id:'elisa',s:[0,1],t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']},
+ {id:'stamore',s:[0,1,2],t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
 ];
 
-/* Hero-Wand */
-const heroImgs = ['usucha-0','pilates-0','tacos-1','omakase-0','altaglio-0','pflege-0','everything-1','espresso-0','usucha-2','pilates-1','omakase-1','tacos-4'];
-const heroSrc = x => `src="img/t/${x}.webp?v=9" srcset="img/t/${x}-s.webp?v=9 360w, img/t/${x}.webp?v=9 600w" sizes="(max-width: 900px) 42vw, 19vw" decoding="async"`;
-/* Hero: die besten Bilder im 3D-Ring – CSS-Übergänge (GPU), Wischen, alle 2,6 s weiter */
-const HB = [['wein-0','wein Nº6','Weinbar'],['usucha-2','usucha','Matcha-Café'],['altaglio-0','al taglio','Pizzeria'],['pflege-0','pflege Nº 01','Hautpflege'],
-            ['wein-1','wein Nº6','Weinbar'],['everything-1','everything','Bagel-Bäckerei'],['omakase-0','omakase','Sushi-Restaurant'],['usucha-0','usucha','Matcha-Café']];
-const hRing = document.getElementById('hRing'), hStage = document.querySelector('.hstage');
-hRing.innerHTML = HB.map(([x],i)=>`<div class="hcard"><div class="hface"><img src="img/t/${x}.webp?v=9" srcset="img/t/${x}-s.webp?v=9 360w, img/t/${x}.webp?v=9 600w" sizes="(max-width: 900px) 50vw, 20vw" alt="" decoding="async"${i<3?' fetchpriority="high"':' loading="lazy"'}><i></i></div></div>`).join('');
-const hCards = [...hRing.children], HN = HB.length, HS = 360/HN;
-let hR = 300, hK = 0, hGo = false, hPause = 0, hRun = true, hIntro = reduce ? 1 : 0, hDrag = 0;
-const hCapEl = document.querySelector('.hcap'), hKind = document.getElementById('hcapK'), hName = document.getElementById('hcapN');
-const hMod = i => ((i % HN) + HN) % HN;
-const hApply = (anim=true) => {
-  hRing.style.transition = anim ? '' : 'none';
-  hRing.style.transform = `translate3d(0,${(1-hIntro)*60}px,${-hR - (1-hIntro)*1200}px) rotateY(${-hK*HS + hDrag}deg)`;
-  const a = hMod(hK);
-  hCards.forEach((c,i)=>{ let d = Math.abs(i - a); d = Math.min(d, HN - d); c.classList.toggle('on', d===0); c.classList.toggle('near', d===1); });
-  hKind.textContent = 'Konzeptmarke · '+HB[a][2]; hName.textContent = HB[a][1];
-};
-const hLayout = () => { const w = isMobile ? Math.min(innerWidth*.5, innerHeight*.3) : Math.min(innerWidth*.19, innerHeight*.4);
-  hRing.style.setProperty('--hw', w+'px'); hR = (w/2)/Math.tan(Math.PI/HN)*1.12;
-  hCards.forEach((c,i)=>c.style.transform = `rotateY(${i*HS}deg) translateZ(${hR}px)`); hApply(false); };
-hLayout(); addEventListener('resize', hLayout);
-const hStep = dir => { hK += dir; hCapEl.classList.remove('swap'); void hCapEl.offsetWidth; hCapEl.classList.add('swap'); hApply(); };
-new IntersectionObserver(es=>es.forEach(e=>hRun = e.isIntersecting)).observe(hStage);
-setInterval(()=>{ if (hGo && !reduce && hRun && !document.hidden && Date.now() > hPause) hStep(1); }, 2600);
-// Wischen (Handy) und Ziehen (Maus); senkrechtes Scrollen bleibt frei
-let sx = 0, sy = 0, dragging = false, decided = false;
-hStage.style.touchAction = 'pan-y';
-hStage.addEventListener('pointerdown', e=>{ sx = e.clientX; sy = e.clientY; dragging = true; decided = false; });
-addEventListener('pointermove', e=>{ if (!dragging) return; const dx = e.clientX - sx, dy = e.clientY - sy;
-  if (!decided){ if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) decided = true; else if (Math.abs(dy) > 8){ dragging = false; return; } else return; }
-  hDrag = dx / (isMobile ? 4 : 6); hPause = Date.now() + 6000; hApply(false); }, {passive:true});
-const hEnd = e=>{ if (!dragging) return; dragging = false; const dx = (e.clientX ?? sx) - sx; hDrag = 0;
-  if (decided && Math.abs(dx) > 30) hStep(dx < 0 ? 1 : -1); else hApply(); };
-addEventListener('pointerup', hEnd); addEventListener('pointercancel', hEnd);
-hStage.querySelectorAll('img').forEach(im=>im.draggable=false);
-window.__heroIn = () => { hIntro = 1; hRing.style.transition = 'transform 1.6s cubic-bezier(.16,1,.3,1)'; hApply(); setTimeout(()=>{ hRing.style.transition=''; hGo = true; }, 1900); };
-if (reduce){ hGo = false; }
+/* Live-Entwurf: Firmenname + Branche -> die Website entsteht vor den Augen */
+const LV = [
+ {id:'handwerk',b:'Handwerk',n:'Dein Handwerk',bg:'#1F4A48',ac:'#E3BF8C',pa:'#F3EEE4',ink:'#173533',c:'Gute Arbeit sieht man.',k:'Termin anfragen',nav:['Leistungen','Projekte','Kontakt'],f:'f-sans'},
+ {id:'restaurant',b:'Restaurant',n:'Dein Restaurant',bg:'#9E2F26',ac:'#F6D58E',pa:'#FBF0DA',ink:'#8E241C',c:'Heute Abend? Bei uns.',k:'Tisch reservieren',nav:['Karte','Über uns','Reservieren'],f:'f-ital'},
+ {id:'cafe',b:'Café',n:'Dein Café',bg:'#2F4A2C',ac:'#F4C4A5',pa:'#F8DCC8',ink:'#263D23',c:'Frisch gerührt. Jeden Morgen.',k:'Karte ansehen',nav:['Karte','Zum Mitnehmen','Kontakt'],f:'f-bold'},
+ {id:'beauty',b:'Beauty',n:'Deine Kosmetik',bg:'#96492F',ac:'#FAD9C6',pa:'#F8E8DE',ink:'#7A3720',c:'Eine Stunde nur für deine Haut.',k:'Termin buchen',nav:['Behandlungen','Preise','Termin'],f:'f-serif'},
+ {id:'studio',b:'Studio',n:'Dein Studio',bg:'#4B3D32',ac:'#E9D9C2',pa:'#EFE8DC',ink:'#3A2E25',c:'Stärker werden. In Ruhe.',k:'Kurs buchen',nav:['Kurse','Studio','Preise'],f:'f-light'}
+];
+const lvRoot = document.getElementById('top'), lvBg = document.getElementById('lvBg'), lvName = document.getElementById('lvName'), lvChips = document.getElementById('lvChips'), lvUrl = document.getElementById('lvUrl');
+const lvSites = [...document.querySelectorAll('[data-site]')];
+let lvI = 0, lvAuto = !reduce, lvSeen = true, lvReady = false;
+lvChips.innerHTML = LV.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${w.b}</button>`).join('');
+lvSites.forEach(s=>s.querySelector('.lv-pics').innerHTML = LV.map((w,i)=>`<img src="img/live/${w.id}.webp?v=1" alt="" data-w="${w.id}" decoding="async"${i?' loading="lazy"':' class="on"'}>`).join(''));
+const lvText = () => lvName.value.trim() || LV[lvI].n;
+/* Schrift so groß wie möglich, ohne dass ein Wort bricht oder der Text überläuft */
+const lvFit = el => { const max = el.clientWidth; let s = Math.min(max * .27, 120); el.style.fontSize = s+'px';
+  const lim = el.closest('.lv-site').clientHeight * (el.closest('.lv-phone') ? .26 : isMobile ? .3 : .42);
+  while (s > 13 && ([...el.children].some(o=>o.offsetWidth > max) || el.offsetHeight > lim)) { s *= .93; el.style.fontSize = s+'px'; } };
+function lvWrite(anim){ const t = lvText(), w = LV[lvI];
+  lvSites.forEach(s=>{ const el = s.querySelector('.lv-title');
+    el.innerHTML = ''; t.split(/\s+/).forEach((word,k)=>{ if (k) el.append(' '); const o = document.createElement('span'); o.className = 'lw';
+      [...word].forEach(ch=>{ const c = document.createElement('i'); c.textContent = ch; o.append(c); }); el.append(o); });
+    lvFit(el);
+    if (anim && !reduce) [...el.querySelectorAll('i')].forEach((c,n)=>c.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:700,delay:120+n*22,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})); });
+  lvUrl.textContent = lvName.value.trim() ? 'Vorschau · '+t : 'So könnte es aussehen'; }
+function lvShow(i, from){ lvI = i; const w = LV[i];
+  lvRoot.style.setProperty('--ac', w.ac);
+  lvChips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed', k===i));
+  { const b = lvChips.children[i]; lvChips.scrollTo({left:b.offsetLeft-lvChips.offsetLeft-60,behavior:reduce?'auto':'smooth'}); }
+  lvSites.forEach(s=>{ s.style.setProperty('--pa', w.pa); s.style.setProperty('--ink', w.ink); s.className = 'lv-site '+w.f;
+    s.querySelectorAll('.lv-pics img').forEach((im,k)=>{ const on = k===i; if (on){ im.loading='eager'; im.classList.remove('was'); im.classList.add('on'); } else { im.classList.toggle('was', im.classList.contains('on')); im.classList.remove('on'); } });
+    s.querySelector('.lv-claim').textContent = w.c; s.querySelector('.lv-btn').textContent = w.k;
+    const n = s.querySelector('.lv-nav'); if (n) n.innerHTML = w.nav.map(x=>`<span>${x}</span>`).join(''); });
+  if (!reduce && from){ const r = lvRoot.getBoundingClientRect(), x = from.left+from.width/2-r.left, y = from.top+from.height/2-r.top, R = Math.hypot(Math.max(x,r.width-x), Math.max(y,r.height-y));
+    const d = document.createElement('div'); d.style.background = w.bg; lvBg.append(d);
+    d.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:1100,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>{ lvBg.style.background = w.bg; d.remove(); }).catch(()=>d.remove());
+  } else lvBg.style.background = w.bg;
+  lvWrite(!!from); }
+const lvStop = () => { lvAuto = false; };
+lvChips.addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; lvStop(); lvShow(+b.dataset.i, b.getBoundingClientRect()); });
+lvName.addEventListener('focus', lvStop);
+lvName.addEventListener('input', ()=>{ lvStop(); lvWrite(false); });
+document.getElementById('lvForm').addEventListener('submit', e=>{ e.preventDefault(); lvName.blur(); });
+/* Anfrage: Firma und Branche gleich ins Formular übernehmen */
+document.getElementById('lvGo').addEventListener('click', ()=>{ const n = lvName.value.trim(); if (!n) return; const f = document.querySelector('.ct-form');
+  const u = f.elements.unternehmen, m = f.elements.nachricht; u.value = n+' · '+LV[lvI].b;
+  if (!m.value.trim() || m.dataset.auto){ m.value = `Ich habe den Live-Entwurf für „${n}“ ausprobiert und möchte wissen, wie meine Website aussehen könnte.`; m.dataset.auto = 1; } });
+/* Persönlicher Link: /#entwurf=Firmenname;handwerk */
+{ const h = /^#entwurf=([^;]*);?(\w*)/.exec(location.hash); if (h){ try { lvName.value = decodeURIComponent(h[1].replace(/\+/g,' ')).slice(0,28); } catch(_){} const k = LV.findIndex(w=>w.id===h[2]); if (k>=0) lvI = k; lvStop(); } }
+lvShow(lvI);
+addEventListener('resize', ()=>lvWrite(false));
+document.fonts && document.fonts.ready.then(()=>lvWrite(false));
+new IntersectionObserver(es=>es.forEach(e=>lvSeen = e.isIntersecting),{threshold:.3}).observe(lvRoot);
+setInterval(()=>{ if (lvAuto && lvReady && lvSeen && !document.hidden){ const i = (lvI+1)%LV.length; lvShow(i, lvChips.children[i].getBoundingClientRect()); } }, 3800);
+if (!touch && !reduce){ const t = document.getElementById('lvTilt');
+  lvRoot.addEventListener('pointermove', e=>{ t.style.transform = `rotateY(${(e.clientX/innerWidth-.5)*9}deg) rotateX(${-(e.clientY/innerHeight-.5)*6}deg)`; });
+  lvRoot.addEventListener('pointerleave', ()=>t.style.transform = ''); }
+window.__heroIn = () => { lvReady = true; };
 
 /* Websites */
 const webTrack = document.getElementById('webTrack');
 webTrack.innerHTML = WEB.map(w=>`<article class="wcase">
-  <div class="stage"><div class="laptop"><div class="screen">${[0,1,2,3].map(i=>`<img src="img/web/${w.id}-d${i}.webp?v=9" srcset="img/web/${w.id}-d${i}-720.webp?v=9 720w, img/web/${w.id}-d${i}.webp?v=9 1440w" sizes="(max-width: 900px) 82vw, 70vw" alt="${w.t}-Website, Ansicht ${i+1}" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div>
-  <div class="phone"><div class="pscreen">${[0,1,2,3].map(i=>`<img src="img/web/${w.id}-m${i}.webp?v=9" srcset="img/web/${w.id}-m${i}-300.webp?v=9 300w, img/web/${w.id}-m${i}.webp?v=9 600w" sizes="(max-width: 900px) 23vw, 14vw" alt="" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div></div>
+  <div class="stage"><div class="laptop"><div class="screen">${w.s.map(i=>`<img src="img/web/${w.id}-d${i}.webp?v=9" srcset="img/web/${w.id}-d${i}-720.webp?v=9 720w, img/web/${w.id}-d${i}.webp?v=9 1440w" sizes="(max-width: 900px) 82vw, 70vw" alt="${w.t}-Website, Ansicht ${i+1}" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div>
+  <div class="phone"><div class="pscreen">${w.s.map(i=>`<img src="img/web/${w.id}-m${i}.webp?v=9" srcset="img/web/${w.id}-m${i}-300.webp?v=9 300w, img/web/${w.id}-m${i}.webp?v=9 600w" sizes="(max-width: 900px) 23vw, 14vw" alt="" loading="lazy" decoding="async"${i===0?' class="on"':''}>`).join('')}</div></div></div>
   <div class="wmeta"><div class="wm-h"><h3>${w.t}</h3><span>${w.k}</span></div><p class="wm-d">${w.d}</p><ul class="wm-c">${w.c.map(x=>`<li>${x}</li>`).join('')}</ul>${w.u?`<a class="wm-l" href="${w.u}">Projekt-Einblick</a>`:''}</div></article>`).join('');
 /* Bildwechsel nur bei sichtbaren Websites, erst wenn das nächste Bild fertig geladen ist */
 const seen = new Set();
@@ -224,8 +243,8 @@ if (!touch){ let fx=0,fy=0,tx=0,ty=0;
 }
 
 /* Nav */
-const nav = document.querySelector('.nav'); let lastY = 0;
-function onScroll(y){ nav.classList.toggle('scrolled', y>40); nav.classList.toggle('hide', y>lastY && y>600 && !document.body.classList.contains('menu-open')); lastY = y; }
+const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('on-dark', scrollY<=40);
+function onScroll(y){ nav.classList.toggle('scrolled', y>40); nav.classList.toggle('on-dark', y<=40); nav.classList.toggle('hide', y>lastY && y>600 && !document.body.classList.contains('menu-open')); lastY = y; }
 
 /* Lenis nur am PC – auf dem Handy natives Scrollen */
 let lenis = null; window.__lenis = () => lenis;
@@ -238,9 +257,9 @@ if (!reduce && !touch && window.Lenis){
 
 function intro(){
  document.body.classList.add('is-ready');
- if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); hIntro=1; hApply(false); if(!reduce) hGo=true; document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
+ if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); lvReady=true; document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
  gsap.registerPlugin(ScrollTrigger);
- const tl = gsap.timeline({defaults:{ease:'expo.out'}});
+ const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.5);
  tl.to('.ring circle',{strokeDashoffset:0,duration:.7,ease:'power2.inOut'})
    .to('.loader-mono',{opacity:1,scale:1,duration:.5},'-=.4')
    .to('.loader-word',{opacity:.8,duration:.4},'-=.3')
@@ -268,7 +287,9 @@ function scrollFx(){
  gsap.from('.ct-title .line>span',{yPercent:110,duration:1.2,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 75%'}});
  gsap.from('.contact .seal',{opacity:0,scale:.7,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 80%'}});
 }
-if (document.readyState === 'complete') intro(); else addEventListener('load', intro);
+/* Nicht auf alle Bilder warten: Start, sobald die Schriften da sind (höchstens 1 s) */
+Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r=>setTimeout(r,1000))]).then(intro);
+addEventListener('load',()=>window.ScrollTrigger && ScrollTrigger.refresh());
 document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTrigger.refresh());
 })();
 
