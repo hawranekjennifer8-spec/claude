@@ -89,3 +89,4 @@ body:not(.kino-on) .b1 .rm-l,body:not(.kino-on) .b1 .rm-k{opacity:0}.b1 .rm-l{tr
 .sg{flex:none;width:54px!important;height:54px!important;display:block}.sg-l{width:112px!important;height:112px!important;margin:0 auto 34px}
 .kino .nav .nav-word{font-family:var(--serif);font-size:19px;letter-spacing:.22em}.kino .nav .nav-word em{font:300 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-left:8px}
 .kino .footer>img.ft-logo{filter:none;width:132px;height:auto}
+.b3-m video{object-position:50% 0}

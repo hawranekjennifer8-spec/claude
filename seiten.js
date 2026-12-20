@@ -8,7 +8,7 @@ if (!reduce){ const h=$('main h1'); if (h){ let n=0; const wrap=(node,into)=>{ [
  $$('main.lp>ul').forEach(e=>{ e.classList.add('ru'); io.observe(e); }); $$('.art-img,.gal img,.board,.pj-phones img').forEach((e,i)=>{ const p=document.createElement('div'); e.classList.add('rv'); e.style.setProperty('--d',([...e.parentElement.children].indexOf(e)%4)*.09+'s'); io.observe(e); }); }
 /* Filme: bis das erste Bild wirklich läuft, steht ein Standbild dahinter */
 const safe=v=>{ const p=v.parentElement.style; p.background=`#171112 url(${v.getAttribute('poster')}) 50% 0/cover no-repeat`; v.style.opacity=0; const ok=()=>{ if (v.currentTime>.04){ v.style.opacity=1; v.removeEventListener('timeupdate',ok); } }; v.addEventListener('timeupdate',ok); }, still=v=>{ if (v.style.opacity!=='1') v.parentElement.style.backgroundImage=`url(${v.dataset.end})`; }; $$('video').forEach(safe);
-const load=v=>{ if (v._l) return; v._l=1; if (reduce){ still(v); return; } v.src='buehne/'+v.dataset.v+'.mp4?v=n1'; v.load(); };
+const load=v=>{ if (v._l) return; v._l=1; if (reduce){ still(v); return; } v.src='buehne/'+v.dataset.v+('m' in v.dataset&&innerWidth*Math.min(devicePixelRatio,3)<1500?'-s':'')+'.mp4?v=n1'; v.load(); };
 const run=v=>{ load(v); if (!reduce&&!held){ const p=v.play(); p&&p.catch(e=>{ if (e.name==='NotAllowedError') still(v); }); } };
 /* Immer nur eine Arbeit bewegt sich, dann die nächste */
 const box=$$('.shw a>div,.shd'), vis=new Set(); let at=-1; box.forEach(b=>b._dn=false);
