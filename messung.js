@@ -28,6 +28,7 @@
   addEventListener('jh:anfrage', () => track('generate_lead', 'Lead'));
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a'); if (!a) return;
     if (a.href.startsWith('mailto:')) track('klick_email', 'Contact');
+    else if (a.href.startsWith('tel:')) track('klick_anruf', 'Contact');
     else if (a.href.includes('instagram.com')) track('klick_instagram');
     else if (a.getAttribute('href').endsWith('#kontakt')) track('klick_anfrage'); });
   const wipe = () => document.cookie.split(';').forEach(c => { const k = c.split('=')[0].trim(); if (/^(_ga|_fbp|_fbc)/.test(k)) ['', location.hostname, '.' + location.hostname].forEach(d => document.cookie = k + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + (d ? ';domain=' + d : '')); });
