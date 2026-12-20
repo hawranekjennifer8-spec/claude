@@ -1,6 +1,8 @@
-# Regie Startseite, Fassung „Ruhe in 4K“ (20.12.2026)
-Regel: Pro Bildschirm eine Sache. Es bewegt sich nur ein Element, danach steht alles. Text liegt nie auf einer Website.
-1 Einstieg: dunkler Raum, Laptop, ein klarer Satz, zwei Wege. 2 Das mache ich: sechs Leistungen auf einen Blick.
-3 Arbeiten: Laptop und Text fest, nur die Seite im Display wechselt, „1 von 4“, direkt anwählbar. Handy: untereinander.
-4 Marken, Ablauf, Immer dabei, Fragen, Anfrage.
-Schärfe: keine Videos, echte Aufnahmen in 3840 px, kein Filmkorn.
+# Regie Startseite, Fassung „Ruhige Bewegung“ (20.12.2026)
+Grundregel: Pro Bildschirm eine Sache, eine Bewegung nach der anderen, weich, mit klarem Ende. Text liegt nie auf einer Website. Alles lässt sich anhalten.
+1 Einstieg: Laptop geht an. Stamore-Startseite in echter Bewegung, danach ruhiger Wechsel zu Schmuck und Mode (9 bis 12 Sekunden je Arbeit).
+2 Das mache ich: Linien zeichnen sich, sechs Leistungen.
+3 Arbeiten: Laptop und Text fest. App läuft einmal durch (holen, stempeln, einlösen, empfehlen). Shops gleiten einmal weiter, zurück, dann Ruhe.
+4 Instagram: neun Kacheln bauen sich auf, vier Farbwelten, der Raum nimmt die Markenfarbe an.
+5 Marken, Ablauf, Immer dabei, Fragen, Anfrage.
+Schärfe: Filme 2400 px, Seiten 3840 px, kein Korn.

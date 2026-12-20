@@ -121,7 +121,7 @@ if (!reduce && !touch && window.Lenis){
  lenis = new Lenis({lerp:.1, smoothWheel:true});
  lenis.on('scroll', ({scroll})=>{ onScroll(scroll); window.ScrollTrigger && ScrollTrigger.update(); });
  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id==='#top'?0:id,{offset:id==='#arbeiten'?2:-70,duration:1.4}); } }));
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id==='#top'?0:id,{offset:id==='#arbeiten'||id==='#feeds'?2:-70,duration:1.4}); } }));
 } else { addEventListener('scroll',()=>onScroll(scrollY),{passive:true}); }
 
 function intro(){
@@ -142,7 +142,7 @@ function scrollFx(){
  gsap.utils.toArray('.slider').forEach(t=>gsap.from(t,{opacity:0,y:40,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 90%'}}));
  gsap.from('.std-grid li',{opacity:0,y:40,stagger:.07,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-grid',start:'top 88%'}});
  gsap.from('.std-for',{opacity:0,y:24,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-for',start:'top 94%'}});
- gsap.from('.b2 li',{opacity:0,y:36,stagger:.07,duration:1.1,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:'.b2 ul',start:'top 84%'}});
+ gsap.from('.b2 li',{opacity:0,y:36,'--l':0,stagger:.12,duration:1.1,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:'.b2 ul',start:'top 84%'}});
  const line = document.querySelector('.pc-line'); const steps = gsap.utils.toArray('.pc-steps li');
  const setLine = () => { const ol = document.querySelector('.pc-steps'); const r = ol.getBoundingClientRect(), pr = document.querySelector('.process').getBoundingClientRect();
    if (isMobile){ line.style.top=(r.top-pr.top+10)+'px'; line.style.height=(r.height-20)+'px'; } else { line.style.top=(r.top-pr.top+6)+'px'; } };
