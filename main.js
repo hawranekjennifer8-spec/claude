@@ -159,6 +159,8 @@ document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTr
 /* Kontaktformular (Netlify Forms) */
 (()=>{const f=document.querySelector('.ct-form'); if(!f) return;
  const err=f.querySelector('.cf-err'), ok=f.querySelector('.cf-ok'), btn=f.querySelector('.cf-send');
+ /* Aus „Website überarbeiten“ kommend: Thema vorwählen */
+ if(new URLSearchParams(location.search).get('thema')==='ueberarbeiten'){f.thema.value='Website überarbeiten'; f.nachricht.placeholder='Link zu deiner Website und was dich daran stört. Stichworte reichen.';}
  f.addEventListener('submit',async e=>{e.preventDefault(); if(btn.disabled) return; err.textContent='';
   const bad=[...f.querySelectorAll('[required]')].filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
   f.querySelectorAll('.cf-f').forEach(l=>l.classList.remove('bad')); bad.forEach(x=>x.closest('.cf-f')&&x.closest('.cf-f').classList.add('bad'));
