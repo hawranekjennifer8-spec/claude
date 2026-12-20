@@ -61,3 +61,4 @@
 @media (max-width:900px){.kino .std-grid{border-right:1px solid rgba(244,238,227,.14)}}
 @media (max-width:379px){.b1-c{gap:8px 16px}.kino .b1-c .btn{padding-left:20px;padding-right:20px}.b1-c .tx{font-size:16px}}
 @media (max-width:900px),(orientation:portrait){.rm-img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 73%,transparent 81%);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 73%,transparent 81%)}}
+.kino .ct-form select,.kino .ct-form input,.kino .ct-form textarea{color:#F4ECE2!important}.kino .ct-form select option{color:#171112;background:#F4ECE2}
