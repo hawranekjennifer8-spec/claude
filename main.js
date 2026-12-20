@@ -36,7 +36,7 @@ const WEB = [
  {id:'luminoso',t:'Schmuck',k:'Onlineshop · Gold & Silber',u:'/projekt-schmuck-onlineshop',d:'Edel wirken, Feingehalte verständlich erklären und Geschenk-Käufern schnell das passende Stück zeigen.',c:['Geschenke nach Budget','Materialkunde','Gewährleistungs-Hinweis']},
  {id:'magnifio',t:'Mode',k:'Onlineshop · Damenmode',u:'/projekt-mode-onlineshop',d:'Wie ein Modemagazin wirken – und trotzdem in wenigen Wischbewegungen zum Lieblingsteil führen.',c:['Editorial-Startseite','Wischbare Looks','Rabatt an der Kasse']},
  {id:'zoia',t:'Kinder',k:'Onlineshop · Spielzeug & Geschenke',u:'/projekt-kinder-onlineshop',d:'Herzlich statt bunt: Geschenkideen nach Anlass und die Namensgravur in drei einfachen Schritten.',c:['Geschenke nach Anlass','Gravur in 3 Schritten','Widerruf getestet']},
- {id:'elisa',t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Handy zuerst']},
+ {id:'elisa',t:'Pizzeria',k:'Website-Entwurf · Speisekarte',u:'',d:'Ein Entwurf, der zeigt, wie eine Pizzeria online aussehen kann: Karte, Atmosphäre und der kürzeste Weg zur Bestellung.',c:['Speisekarte','Atmosphäre','Kurzer Bestellweg']},
  {id:'stamore',t:'App',k:'Digitale Stempelkarte · Wallet',u:'/projekt-stempelkarte-app',d:'Eine Stempelkarte für Apple und Google Wallet – ohne App, ohne Konto, im Look des jeweiligen Ladens.',c:['QR & NFC','Selbst stempeln','Portal für Inhaber']}
 ];
 
@@ -181,7 +181,7 @@ function openSheet(i){
  let g = `<figure><img src="img/${p.id}-board.webp?v=9" alt="Feed-Pinnwand ${p.name}"></figure>`;
  for (let k=0;k<p.n;k++) g += `<figure><img src="img/${p.id}-${k}.webp?v=9" alt="${p.name} Bild ${k+1}" loading="lazy"></figure>`;
  if (p.web) g += `<figure><img src="img/lap_u.webp?v=9" alt="Website von ${p.name}" loading="lazy"></figure>`;
- document.getElementById('shGal').innerHTML = g;
+ document.getElementById('shGal').innerHTML = g + `<p style="margin:26px 0"><a class="btn" href="/projekt-branding-${P[i].id}">Projekt-Einblick lesen</a></p>`;
  sheet.hidden = false; panel.scrollTop = 0; lock(true);
  requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('open')));
  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{root:panel,threshold:.08});
@@ -281,6 +281,6 @@ document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTr
   if(bad.length){err.textContent='Bitte fülle alle Pflichtfelder aus und bestätige den Datenschutz-Hinweis.'; return;}
   btn.disabled=true; btn.textContent='Wird gesendet …';
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-   if(!r.ok) throw 0; [...f.children].forEach(c=>{if(c!==ok)c.hidden=true}); ok.hidden=false;}
+   if(!r.ok) throw 0; [...f.children].forEach(c=>{if(c!==ok)c.hidden=true}); ok.hidden=false; dispatchEvent(new Event('jh:anfrage'));}
   catch(_){err.textContent='Das hat leider nicht geklappt. Schreib mir gern direkt an info@jenniferhawranekdigitalatelier.de.'; btn.disabled=false; btn.textContent='Anfrage senden';}
  });})();
