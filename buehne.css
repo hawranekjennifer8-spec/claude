@@ -90,3 +90,7 @@ body:not(.kino-on) .b1 .rm-l,body:not(.kino-on) .b1 .rm-k{opacity:0}.b1 .rm-l{tr
 .kino .nav .nav-word{font-family:var(--serif);font-size:19px;letter-spacing:.22em}.kino .nav .nav-word em{font:300 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-left:8px}
 .kino .footer>img.ft-logo{filter:none;width:132px;height:auto}
 .b3-m video{object-position:50% 0}
+
+/* Leistungen: acht Punkte, 4 x 2 bzw. 2 x 4 */
+@media (min-width:901px) and (orientation:landscape){.b2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px) and (orientation:landscape){.b2 ul{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(26px,2.6vw,52px)}.b2 h3{font-size:clamp(23px,1.75vw,36px);hyphens:manual}}
