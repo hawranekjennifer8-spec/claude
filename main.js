@@ -41,20 +41,7 @@ const WEB = [
 ];
 
 /* Material-Bühne: siehe stage.js. Hier nur die Scroll-Story */
-function stageStory(){
- const S = window.__stage, hero = document.getElementById('top'); if (!S || !S.ok || reduce || !window.gsap) { hero.classList.add('static'); return; }
- const q = s => hero.querySelector(s), scr = q('.ms-screen'), P = q('.ms-pin'); const m = () => innerWidth < 900;
- const to = () => { const w = P.clientWidth, h = P.clientHeight; if (m()){ const s = Math.min(.42, (h*.43)/h); return {s, x: w*.062, y: h*.3}; } const s = Math.min(.5, .5); return {s, x: w*.055, y: h*.13}; };
- const tl = gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:touch?.35:.7,invalidateOnRefresh:true,onUpdate:s=>{ S.p = s.progress; hero.classList.toggle('told', s.progress>.1); document.querySelector('.nav').classList.toggle('cr', s.progress>.2); hero.classList.toggle('done', s.progress>.66); }}});
- tl.to('.ms-head',{opacity:0,y:-40,duration:.12},0).to('.ms-dock',{opacity:0,y:60,duration:.12},0).to('.ms-hint',{autoAlpha:0,duration:.06},0)
-   .fromTo(scr,{x:0,y:0,scale:1,borderRadius:0},{x:()=>to().x,y:()=>to().y,scale:()=>to().s,borderRadius:()=>(m()?22:14)/to().s,duration:.5,ease:'power2.inOut'},.04)
-   .fromTo('.ms-site',{opacity:0},{opacity:1,duration:.14},.4)
-   .fromTo('.ms-browser',{opacity:0,yPercent:-40,rotateX:38},{opacity:1,yPercent:0,rotateX:0,duration:.3,ease:'power3.out'},.36)
-   .fromTo('.ms-phone',{opacity:0,yPercent:70,rotateY:-48,z:-300},{opacity:1,yPercent:0,rotateY:0,z:0,duration:.32,ease:'power3.out'},.38)
-   .fromTo('.ms-card',{opacity:0,yPercent:120,rotateZ:-16,rotateX:50},{opacity:1,yPercent:0,rotateZ:0,rotateX:0,duration:.32,ease:'power3.out'},.46)
-   .fromTo('.ms-post',{opacity:0,yPercent:110,rotateZ:14,rotateY:40},{opacity:1,yPercent:0,rotateZ:0,rotateY:0,duration:.32,ease:'power3.out'},.53)
-   .fromTo('.ms-end>*',{opacity:0,y:50},{opacity:1,y:0,duration:.2,stagger:.05,ease:'power2.out'},.6).to({},{duration:.1});
-}
+
 
 /* Websites */
 const webTrack = document.getElementById('webTrack');
@@ -193,7 +180,7 @@ st.innerHTML = st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</
 
 /* Nav */
 const nav = document.querySelector('.nav'); let lastY = 0; nav.classList.toggle('in-hero', scrollY<innerHeight);
-function onScroll(y){ const he = document.getElementById('top').offsetHeight-80; nav.classList.toggle('scrolled', y>he); nav.classList.toggle('in-hero', y<=he); const kn=document.getElementById('leistungen').getBoundingClientRect(); nav.classList.toggle('dk', y>he && kn.top<40 && kn.bottom>40); nav.classList.toggle('hide', y>lastY && y>he+500 && !document.body.classList.contains('menu-open')); lastY = y; }
+function onScroll(y){ const he = document.getElementById('top').offsetHeight-80; nav.classList.toggle('scrolled', y>he); nav.classList.toggle('in-hero', y<=he); nav.classList.toggle('hide', y>lastY && y>he+500 && !document.body.classList.contains('menu-open')); lastY = y; }
 
 /* Lenis nur am PC – auf dem Handy natives Scrollen */
 let lenis = null; window.__lenis = () => lenis;
@@ -206,15 +193,15 @@ if (!reduce && !touch && window.Lenis){
 
 function intro(){
  document.body.classList.add('is-ready');
- if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); stageStory(); document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
+ if (reduce || !window.gsap){ const l=document.querySelector('.loader'); l&&l.remove(); window.__film&&__film.start(); document.body.classList.add('kino-on'); document.querySelectorAll('.reveal-up').forEach(e=>{e.style.opacity=1;e.style.transform='none'}); return; }
  gsap.registerPlugin(ScrollTrigger);
- const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.5);
+ const tl = gsap.timeline({defaults:{ease:'expo.out'}}); tl.timeScale(1.25);
  tl.to('.ring circle',{strokeDashoffset:0,duration:.7,ease:'power2.inOut'})
    .to('.loader-mono',{opacity:1,scale:1,duration:.5},'-=.4')
-   .to('.loader-word',{opacity:.8,duration:.4},'-=.3')
-   .to('.loader',{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.1')
-   .set('.loader',{display:'none'})
-   .from('.ms-head h1,.ms-head p,.ms-dock',{opacity:0,y:34,duration:1.1,stagger:.1,clearProps:'all',onComplete:stageStory},'-=.4');
+   .fromTo('.loader-word',{opacity:0,letterSpacing:'.02em'},{opacity:1,letterSpacing:'-.01em',duration:.7},'-=.35')
+   .to('.loader',{opacity:0,duration:.7,ease:'power2.inOut'},'+=.35')
+   .add(()=>{ window.__film&&__film.start(); },'-=.75')
+   .set('.loader',{display:'none'}).add(()=>document.body.classList.add('kino-on'),'-=.35');
  scrollFx();
 }
 function scrollFx(){
@@ -225,7 +212,7 @@ function scrollFx(){
  gsap.utils.toArray('.slider').forEach(t=>gsap.from(t,{opacity:0,y:40,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 90%'}}));
  gsap.from('.std-grid li',{opacity:0,y:40,stagger:.07,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-grid',start:'top 88%'}});
  gsap.from('.std-for',{opacity:0,y:24,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.std-for',start:'top 94%'}});
- gsap.utils.toArray('.k-row').forEach(r=>gsap.from(r.children,{opacity:0,y:60,stagger:.12,duration:1.2,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:r,start:'top 78%'}}));
+ gsap.utils.toArray('.lx-list li').forEach(r=>gsap.from(r.querySelector('.lx-t>span'),{yPercent:105,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%'}}));
  const line = document.querySelector('.pc-line'); const steps = gsap.utils.toArray('.pc-steps li');
  const setLine = () => { const ol = document.querySelector('.pc-steps'); const r = ol.getBoundingClientRect(), pr = document.querySelector('.process').getBoundingClientRect();
    if (isMobile){ line.style.top=(r.top-pr.top+10)+'px'; line.style.height=(r.height-20)+'px'; } else { line.style.top=(r.top-pr.top+6)+'px'; } };
@@ -235,7 +222,7 @@ function scrollFx(){
  gsap.from('.contact .seal',{opacity:0,scale:.7,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 80%'}});
 }
 /* Nicht auf alle Bilder warten: Start, sobald die Schriften da sind (höchstens 1 s) */
-Promise.race([new Promise(r=>addEventListener('jh:stage',r,{once:true})), new Promise(r=>setTimeout(r,2600))]).then(intro);
+Promise.race([new Promise(r=>addEventListener('jh:film',r,{once:true})), new Promise(r=>setTimeout(r,2600))]).then(intro);
 addEventListener('load',()=>window.ScrollTrigger && ScrollTrigger.refresh());
 document.fonts && document.fonts.ready.then(()=>window.ScrollTrigger && ScrollTrigger.refresh());
 })();
