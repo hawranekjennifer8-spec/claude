@@ -1,6 +1,6 @@
 import json,html,os,shutil,sys,urllib.parse as U
 from PIL import Image
-from sites import SITES
+from sites2 import SITES
 O='/home/claude/claude';F='/tmp/fs/node_modules/';Z=json.load(open('sizes.json'));e=html.escape
 NAV_A='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';NAV_N='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
 class S:

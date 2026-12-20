@@ -1,0 +1,12 @@
+/* Montage: Stahlfelder hängen am Kran, setzen nacheinander auf und werden zum nächsten Bauwerk */
+window.FX = (W, H, g) => {
+  const c = W > 620 ? 4 : 3, r = 2, w = W / c, h = H / r, b = Math.max(7, w * .045), M = []; for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) M.push({ i, j: r - 1 - j, o: (j * c + (j ? c - 1 - i : i)) / (c * r) * .62 });
+  const beam = (x1, y1, x2, y2, q) => { const a = Math.atan2(y2 - y1, x2 - x1), l = Math.hypot(x2 - x1, y2 - y1); g.save(); g.translate(x1, y1); g.rotate(a); const z = g.createLinearGradient(0, -q / 2, 0, q / 2); z.addColorStop(0, '#dfe6ea'); z.addColorStop(.18, '#9eabb3'); z.addColorStop(.2, '#6f7d86'); z.addColorStop(.78, '#87949c'); z.addColorStop(.82, '#c3ced4'); z.addColorStop(1, '#4d5a62'); g.fillStyle = z; g.fillRect(0, -q / 2, l, q); g.restore(); };
+  return (t, A, B) => { g.drawImage(A, 0, 0, W, H); g.fillStyle = `rgba(12,22,34,${.35 * Math.min(1, t * 4)})`; g.fillRect(0, 0, W, H);
+    for (const m of M) { const k = Math.min(1, Math.max(0, (t - m.o) / .3)); if (k <= 0) continue; const e = 1 - Math.pow(1 - k, 3), x = m.i * w, y = m.j * h - (1 - e) * (m.j * h + h * 1.35), sw = Math.sin(k * 7) * .05 * (1 - k), fr = Math.min(1, Math.max(0, (1 - t) / .16)) * Math.min(1, Math.max(.0, 1 - (t - m.o - .3) / .5));
+      g.save(); g.translate(x + w / 2, y - h); g.rotate(sw); g.translate(-(x + w / 2), -(y - h));
+      if (k < 1) { g.strokeStyle = 'rgba(16,20,24,.9)'; g.lineWidth = 2; const hy = y - h * .42; g.beginPath(); g.moveTo(x + b, y); g.lineTo(x + w / 2, hy); g.lineTo(x + w - b, y); g.moveTo(x + w / 2, hy); g.lineTo(x + w / 2, -H); g.stroke(); g.fillStyle = '#F2B200'; g.fillRect(x + w / 2 - b * .7, hy - b * 1.6, b * 1.4, b * 1.8); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 26; g.shadowOffsetY = 12; }
+      g.fillStyle = '#31404b'; g.fillRect(x - .5, y - .5, w + 1, h + 1); g.shadowColor = 'transparent'; g.save(); g.beginPath(); g.rect(x - .5, y - .5, w + 1, h + 1); g.clip(); g.drawImage(B, 0, y - m.j * h, W, H); g.restore();
+      if (fr > 0) { g.globalAlpha = fr; const q = b * .62; beam(x + b, y + h - b, x + w - b, y + b, q); beam(x, y + b / 2, x + w, y + b / 2, b); beam(x, y + h - b / 2, x + w, y + h - b / 2, b); beam(x + b / 2, y, x + b / 2, y + h, b); beam(x + w - b / 2, y, x + w - b / 2, y + h, b); g.fillStyle = '#39444b'; for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const px = x + b * 1.15 + u * (w - b * 2.3), py = y + b * 1.15 + v * (h - b * 2.3); g.beginPath(); g.arc(px, py, b * .2, 0, 7); g.fill(); } }
+      g.restore(); } };
+};

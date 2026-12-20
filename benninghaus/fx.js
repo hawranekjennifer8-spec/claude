@@ -1,0 +1,12 @@
+/* Durch den Ofenbogen: ein gemauerter Rundbogen öffnet sich, man geht hindurch und steht im nächsten Raum */
+window.FX = (W, H, g) => {
+  const n = 15, C = ['#a5502d', '#b96239', '#8f4325', '#c2703f', '#9c4a2a', '#ad5a35']; let s = 9; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, J = Array.from({ length: 60 }, rnd);
+  return (t, A, B) => { const e = Math.pow(t, 1.9), M = Math.max(W, H), R = M * (.02 + e * 1.32), cx = W / 2, cy = H * (.86 - .3 * t) , leg = R * 1.35, th = Math.max(16, R * .24) * Math.min(1, t * 7), z = 1.12 - .12 * Math.min(1, t * 1.15);
+    g.save(); g.translate(cx, H * .6); const q = 1 + t * .5; g.scale(q, q); g.translate(-cx, -H * .6); g.drawImage(A, 0, 0, W, H); g.restore(); g.fillStyle = `rgba(20,10,4,${.45 * t})`; g.fillRect(0, 0, W, H);
+    const arch = r => { const P = new Path2D(); P.moveTo(cx - r, cy + leg); P.lineTo(cx - r, cy); P.arc(cx, cy, r, Math.PI, 0); P.lineTo(cx + r, cy + leg); P.closePath(); return P; };
+    g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 40; g.fillStyle = '#d8c7b0'; g.fill(arch(R + th)); g.restore();
+    const gap = Math.max(1.5, th * .05); for (let i = 0; i < n; i++) { const a0 = Math.PI + i / n * Math.PI, a1 = a0 + Math.PI / n, m = gap / R / 2; g.beginPath(); g.arc(cx, cy, R + th - gap, a0 + m, a1 - m); g.arc(cx, cy, R, a1 - m, a0 + m, true); g.closePath(); g.fillStyle = C[(i * 5) % 6]; g.fill(); g.fillStyle = `rgba(${J[i] > .5 ? '255,220,180' : '30,8,0'},${.05 + J[i + 20] * .14})`; g.fill(); }
+    const bh = R * .3; for (let i = 0; cy + i * bh < H + bh && i < 12; i++) for (const d of [-1, 1]) { const x = d < 0 ? cx - R - th + gap : cx + R, y = cy + i * bh + gap; g.fillStyle = C[(i * 3 + (d > 0 ? 2 : 0)) % 6]; g.fillRect(x, y, th - gap, bh - gap); g.fillStyle = `rgba(30,8,0,${J[i + 30] * .18})`; g.fillRect(x, y, th - gap, bh - gap); }
+    g.save(); g.clip(arch(R)); g.save(); g.translate(cx, H * .6); g.scale(z, z); g.translate(-cx, -H * .6); g.drawImage(B, 0, 0, W, H); g.restore(); const f = Math.max(0, 1 - t * 1.25); if (f) { const q2 = g.createRadialGradient(cx, cy + R * .4, R * .1, cx, cy, R * 1.2); q2.addColorStop(0, `rgba(255,170,70,${.55 * f})`); q2.addColorStop(1, `rgba(120,30,0,${.6 * f})`); g.fillStyle = q2; g.fillRect(0, 0, W, H); } g.lineWidth = th * .3; g.strokeStyle = 'rgba(0,0,0,.35)'; g.stroke(arch(R)); g.restore();
+    if (t > .88) { g.globalAlpha = (t - .88) / .12; g.drawImage(B, 0, 0, W, H); } };
+};

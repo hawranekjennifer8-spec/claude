@@ -1,0 +1,12 @@
+/* Steinsäge: zwei Sandsteinplatten (Foto von Balz) schließen sich, das Sägeblatt trennt sie neu, dahinter steht der nächste Bau */
+const STEIN = new Image(); STEIN.src = 'img/sandstein.webp';
+window.FX = (W, H, g) => {
+  const L = Math.hypot(W, H) * 1.1, ez = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2, a1 = -.42, a2 = .62, far = L * .56;
+  const half = (side, ang, d) => { g.save(); g.translate(W / 2, H / 2); g.rotate(ang); g.translate(0, side * d); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 34; g.fillStyle = '#c9a064'; g.fillRect(-L / 2, side < 0 ? -L / 2 : 0, L, L / 2); g.shadowColor = 'transparent';
+    if (STEIN.naturalWidth) { const h = L / 2, w = L / 2; for (let i = 0; i < 2; i++) { g.save(); g.translate(-L / 2 + w * i + w / 2, side * h / 2); g.scale(i ? -1 : 1, side); g.drawImage(STEIN, -w / 2 - .5, -h / 2 - .5, w + 1, h + 1); g.restore(); } }
+    const y = side < 0 ? -9 : 0, q = g.createLinearGradient(0, y, 0, y + 9); q.addColorStop(0, side < 0 ? '#e9cf9b' : '#fff1cf'); q.addColorStop(1, side < 0 ? '#7d5a2c' : '#b98d52'); if (d > 1) { g.fillStyle = q; g.fillRect(-L / 2, y, L, 9); } g.restore(); };
+  return (t, A, B) => { const c = t < .4 ? 1 - ez(t / .4) : 0, o = t > .6 ? ez((t - .6) / .4) : 0; g.drawImage(t < .5 ? A : B, 0, 0, W, H); const an = t < .5 ? a1 : a2, d = (t < .5 ? c : o) * far;
+    half(-1, an, d); half(1, an, d);
+    if (t > .38 && t < .5) { g.save(); g.translate(W / 2, H / 2); g.rotate(a1); g.globalAlpha = 1 - (t - .38) / .12; g.fillStyle = 'rgba(70,44,16,.7)'; g.fillRect(-L / 2, -1, L, 2); g.restore(); }
+    if (t >= .42 && t < .64) { const k = Math.min(1, (t - .42) / .17), x = -L / 2 + L * k; g.save(); g.translate(W / 2, H / 2); g.rotate(a2); g.fillStyle = 'rgba(52,32,12,.85)'; g.fillRect(-L / 2, -1.6, L * k, 3.2); if (k < 1) { const r = Math.min(W, H) * .17; g.translate(x, 0); g.beginPath(); g.arc(0, 0, r, 0, 7); const m = g.createLinearGradient(-r, -r, r, r); m.addColorStop(0, '#f4f6f7'); m.addColorStop(.45, '#8f989e'); m.addColorStop(.55, '#dfe4e6'); m.addColorStop(1, '#6b747a'); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 22; g.fillStyle = m; g.fill(); g.shadowColor = 'transparent'; g.rotate(t * 60); g.strokeStyle = '#4d555a'; g.lineWidth = r * .07; g.setLineDash([r * .2, r * .07]); g.beginPath(); g.arc(0, 0, r * .965, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = '#333a3e'; g.beginPath(); g.arc(0, 0, r * .2, 0, 7); g.fill(); } g.restore(); } };
+};
