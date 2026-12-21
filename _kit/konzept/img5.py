@@ -15,6 +15,8 @@ S={
 'krenz':dict(hero=[(2,.55,.5,.5),(8,.5,.45,.5),(24,.5,.45,.5),(42,.45,.5,.45)],gal=[6,7,9,10,18,19,21,23,28,31,36,45,47,3,11,25,46,44]),
 'hagemann':dict(hero=[(0,.5,.4,.5),(1,.5,.5,.5),(8,.5,.25,.5)],gal=[13,14,15,16,17,18,19,20,21,22,23,25,26,27,30,34,35,37,38,40,41,42,43,45,46,47]),
 'borowiec':dict(hero=[(0,.5,.5,.5),(1,.5,.5,.5),(2,.5,.5,.5),(3,.5,.5,.5)],gal=[7,8,9,10,11,13,14,15,17,19,20,21,22,23,24,25,27,29,31,36,37,38,39]),
+'neher':dict(hero=[(10,.5,.5,.5),(9,.5,.5,.5),(5,.5,.5,.5),(0,.45,.5,.45)],gal=[1,2,3,4,6,7,8,11,12,14,16,17,18,19,20,21,22,23,25,26,28,29]),
+'wenzel':dict(hero=[(0,.5,.5,.5),(7,.45,.5,.45),(13,.55,.5,.5),(3,.4,.5,.4)],gal=[1,4,5,6,8,10,11,12,14,26,28,29,30,32,33,34,36,37,38]),
 'swh':dict(hero=[(0,.6,.5,.5),(1,.55,.5,.5),(10,.55,.5,.5),(2,.55,.5,.5)],gal=[3,5,6,8,9,11,13,14,16,17,18,19,20,22,24,28,29,30,32,33]),
 }
 D=json.load(open('sizes.json'))
@@ -45,7 +47,7 @@ def nobg(im,tol=40):
         if sum(abs(p[c]-bg[c]) for c in range(3))>tol: continue
         px[x,y]=(0,0,0,0);q.extend([(x+1,y),(x-1,y),(x,y+1),(x,y-1)])
     return im
-L={'werkstatt52':Image.open('/tmp/lg5/w52.png'),'gruenbau':nobg(Image.open('raw/gruenbau/4fdb865f.png').resize((400,90),Image.LANCZOS),40),'knofe':Image.open('raw/knofe/d462e7c5.png'),'krenz':Image.open('raw/krenz/a6450cb4.jpg').crop((284,143,596,246)).resize((624,206),Image.LANCZOS),'hagemann':Image.open('raw/hagemann/ec155183.jpg').resize((471,180),Image.LANCZOS),'borowiec':Image.open('raw/borowiec/192a7f6f.jpg'),'swh':Image.open('raw/swh/eb4700c0.png')}
+L={'werkstatt52':Image.open('/tmp/lg5/w52.png'),'gruenbau':nobg(Image.open('raw/gruenbau/4fdb865f.png').resize((400,90),Image.LANCZOS),40),'knofe':Image.open('raw/knofe/d462e7c5.png'),'krenz':Image.open('raw/krenz/a6450cb4.jpg').crop((284,143,596,246)).resize((624,206),Image.LANCZOS),'hagemann':Image.open('raw/hagemann/ec155183.jpg').resize((471,180),Image.LANCZOS),'borowiec':Image.open('raw/borowiec/192a7f6f.jpg'),'swh':Image.open('raw/swh/eb4700c0.png'),'neher':Image.open('raw/neher/e9c52f7b.png'),'wenzel':nobg(Image.open('/tmp/lg5/wenzel.png').convert('RGB'),40)}
 BG={}
 for k,im in L.items():
     if k not in S and len(sys.argv)>1 and k not in sys.argv[1:]: continue
