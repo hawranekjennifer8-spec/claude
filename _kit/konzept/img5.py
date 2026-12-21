@@ -1,5 +1,12 @@
 import sys,json,glob,os
 src0=open('img.py').read();exec(src0.split('# k: hero=')[0])
+# GERADE: schiefe Fotos begradigen (gerade/fix.json)
+from gerade import fix as _fix
+_F=json.load(open('gerade/fix.json'));_src=src
+def src(k,i):
+    im=_src(k,i);f=_F.get(f'{k}:{i}')
+    return _fix(im,*f) if f and not isinstance(i,str) else im
+
 # hero: (Index, y-Lage Desktop, x-Mitte Handy, y-Mitte Handy)
 S={
 'werkstatt52':dict(hero=[(87,.55,.5,.5),(27,.5,.5,.5),(34,.5,.5,.5),(36,.5,.5,.5)],gal=[0,2,3,5,7,8,10,12,13,14,16,19,22,24,30,32,33,35,37,38,23,28]),
