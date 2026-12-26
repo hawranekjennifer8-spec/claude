@@ -94,3 +94,17 @@ body:not(.kino-on) .b1 .rm-l,body:not(.kino-on) .b1 .rm-k{opacity:0}.b1 .rm-l{tr
 /* Leistungen: acht Punkte, 4 x 2 bzw. 2 x 4 */
 @media (min-width:901px) and (orientation:landscape){.b2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1200px) and (orientation:landscape){.b2 ul{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(26px,2.6vw,52px)}.b2 h3{font-size:clamp(23px,1.75vw,36px);hyphens:manual}}
+
+/* Sehr große Schrift und sehr schmale Displays: nichts wird abgeschnitten (26.12.2026) */
+@media (max-width:374px){.b4 .h2{font-size:clamp(16px,8.6vw,34px)}}
+@media (max-width:300px){
+.b1 h1{font-size:28px}.b1 h1 span{white-space:normal}
+.kino .h2,.kino .ct-title,.kino h3{overflow-wrap:anywhere;hyphens:auto}
+.b3-a,.b3-a h3,.kino li,.kino li>*{min-width:0;max-width:100%}
+.kino h3{font-size:22px}
+.kino ol,.kino ul{min-width:0}
+}
+@media (max-width:374px){main a[href^="mailto:"],main p,main li,main h1,main h2,main h3{overflow-wrap:anywhere}main h1,main h2,main h3{hyphens:auto}}
+@media (max-width:300px){main h1,main h2:not(.h2):not(.ct-title){font-size:clamp(24px,13vw,38px)}main table{display:block;overflow-x:auto}.btn{max-width:100%;white-space:normal}}
+@media (max-width:300px){main :has(>a.rv){grid-template-columns:minmax(0,1fr)!important}.sub .nav .btn-small{padding:0 12px;font-size:14px}}
+@media (max-width:300px){body #jhc .r{grid-template-columns:minmax(0,1fr)}body #jhc{padding:18px;overflow-wrap:anywhere}}

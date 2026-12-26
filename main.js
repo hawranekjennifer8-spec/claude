@@ -42,10 +42,11 @@ const WEB = [
 
 /* Marken */
 const track = document.getElementById('prTrack');
+const hov = matchMedia('(hover:hover)').matches;
 track.innerHTML = P.map((p,i)=>`
  <button class="card" data-i="${i}" aria-label="Marke ${p.name} öffnen">
   <span class="card-no">${String(i+1).padStart(2,'0')}</span>
-  <div class="card-img"><img src="img/t/${p.id}-0.webp?v=9" alt="${p.name} – ${p.kind}" decoding="async"><img class="alt" src="img/t/${p.id}-board.webp?v=9" alt="" decoding="async"><span class="card-open" aria-hidden="true">↗</span></div>
+  <div class="card-img"><img src="img/t/${p.id}-0.webp?v=9" alt="${p.name} – ${p.kind}" width="600" height="750" loading="lazy" decoding="async">${hov?`<img class="alt" src="img/t/${p.id}-board.webp?v=9" alt="" width="600" height="750" loading="lazy" decoding="async">`:''}<span class="card-open" aria-hidden="true">↗</span></div>
   <div class="card-meta"><span class="card-name">${p.name}</span><span class="card-kind">Konzeptmarke<br>${p.kind}</span></div>
  </button>`).join('') + `<div class="card-end"><p>Deine Marke als <em>nächstes</em>?</p><a href="#kontakt" class="btn">Projekt anfragen</a></div>`;
 
